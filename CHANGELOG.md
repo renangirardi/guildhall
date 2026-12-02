@@ -11,6 +11,25 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [agentTemplatesVersion 0.1.6] - 2026-12-01
+
+### Changed
+- **Sentinel, Warden, Quartermaster, Scribe** rewritten for the
+  three-phase model (second half of the agent rewrite, ADR 0008); all
+  seven agents now pass `guildhall check`.
+  - **Sentinel**: one permanent test per acceptance criterion, contract
+    tests, full suite classified against the baseline, never weakens an
+    existing test; reports the "Suite" block.
+  - **Warden**: reviews the impact list, not only the diff; blocking
+    findings for regressions, unjustified test changes, a stale codemap,
+    size/boundary violations; still flag-only (no Write/Edit).
+  - **Quartermaster**: full suite and every blocking check (now
+    including `lint:deps` and `guildhall check`) before deploy;
+    rollback gate unchanged and still instruction-only.
+  - **Scribe**: incremental README per `/quest-ship`, consistency
+    checks, and archives resolved entries to keep files within limits.
+- `templates/manifest.json` note no longer cites retired step numbers.
+
 ## [agentTemplatesVersion 0.1.5] - 2026-12-01
 
 ### Changed
