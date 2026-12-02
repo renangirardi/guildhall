@@ -1,0 +1,53 @@
+# Architecture Guild — Changelog
+
+> Annex of `guilds/architecture.md` (see its "Annexes" index). Read when:
+> tracing why a rule changed. Not part of the rules; newest first.
+> A section cited as "above" or "below" may live in `guilds/architecture.md` or
+> another annex; its "Annexes" index says where.
+
+- **0.1.12** (2026-12-01) — Split into a core file plus annexes in
+  `guilds/architecture/`, listed in the core file's new "Annexes" section. No
+  rule changed. Evidence: the file was over the 250-line limit.
+- **0.1.11** (2026-08-30) — Added "External dependencies — mocking and
+  the integration contract": when a Quest depends on another
+  application or service that doesn't exist yet (any direction — a
+  frontend needing a backend, an API needing another API, a CLI needing
+  a service), Loremaster decides the mocking strategy at `/quest-embark`
+  the same way it already decides persistence. Default strategy is
+  static fixtures at `mocks/` behind a thin `/lib` data-access wrapper,
+  not a network-interception library — a stated-reason deviation, same
+  pattern as "Default stack." Introduces `docs/integration-contract.md`,
+  written incrementally (a skeleton at `/quest-embark`, filled in per
+  feature at `/quest-forge` by Artificer, kept in sync with `mocks/` and
+  checked by Warden) and deliberately formatted to double as a ready
+  input for a future `/quest-embark` on the dependency itself. Updated
+  "Out of scope" 's "API contract conventions" bullet to note this new
+  rule narrows it only for the cross-Quest-dependency case, not this
+  Quest's own exposed API shape. Evidence: developer feedback that
+  Quests depending on another unbuilt application had no standard way to
+  stay independently testable, and no standard way to hand the
+  dependency's requirements to whoever builds it next, 2026-08-30.
+- **0.1.10** (2026-08-26) — Added "Extensibility over premature
+  optimization at `/quest-embark`": architecture is now designed once,
+  before any feature has a Feature Brief (AI/Agents Guild's
+  three-phase orchestration model — `/quest-embark`, `/quest-forge
+  <feature>`, `/quest-ship`), so decisions must favor extensibility
+  over optimizing for the handful of features already known in detail
+  at that point. Concretely: data models should not assume a closed
+  set of use cases, rigid couplings that only suit the first
+  implemented feature should be avoided, and Loremaster must flag in
+  `docs/architecture.md` itself when an early decision may need
+  revisiting once a specific backlog entry is detailed later. Also
+  replaced stale references to the retired step-numbered flow
+  ("development flow step 3," "the Checkpoint (step 4)") in Purpose,
+  "Default stack," "Type checking," and "Persistence decisions" with
+  the corresponding skill names, and cross-linked "Persistence
+  decisions" to the new rule. Evidence: process change following
+  calculator-quest retrospective, 2026-08-25.
+- **0.1.4** (2026-08-25) — Purpose now cross-references the AI/Agents
+  Guild's new "Standard agent output locations" (Loremaster row) for
+  where the Architect's design output is saved, instead of leaving the
+  location undefined. Evidence: calculator-quest, step 3 (Loremaster).
+  Tracked under the shared `guilds/manifest.json` version — see the root
+  `CHANGELOG.md` and the README's "Adding or editing a guild" section for
+  the versioning convention.

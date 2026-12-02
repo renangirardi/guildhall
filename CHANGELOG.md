@@ -11,6 +11,25 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.18] - 2026-12-01
+
+### Changed
+Five more Guilds split into a core file plus annexes in
+`guilds/<id>/`, each indexed in the core file's new "Annexes" section.
+No rule changed; every Guild core file is now under 250 lines.
+- **Architecture Guild** (`0.1.11` → `0.1.12`, 388 → 207 lines) —
+  annexes `external-dependencies.md`, `scope-and-maturity.md`,
+  `changelog.md`.
+- **UX/Frontend Guild** (`0.1.2` → `0.1.3`, 360 → 198 lines) — annexes
+  `default-tokens.md`, `scope-and-maturity.md`, `changelog.md`.
+- **Documentation Guild** (`0.1.12` → `0.1.13`, 321 → 227 lines) —
+  annexes `post-incident.md`, `scope-and-maturity.md`, `changelog.md`.
+- **Ops/Infra Guild** (`0.1.5` → `0.1.6`, 302 → 220 lines) — annexes
+  `vercel-preset.md`, `scope-and-maturity.md`, `changelog.md`.
+- **Code Style Guild** (263 → 209 lines) — annex
+  `scope-and-maturity.md`. This Guild has no changelog of its own; this
+  entry is its record.
+
 ## [0.1.17] - 2026-12-01
 
 ### Changed

@@ -17,6 +17,17 @@ step 5) and by the Ops agent at deploy time (step 10).
 
 ## Rules
 
+### Annexes
+Rules needed only in specific situations live in `guilds/ops-infra/`; read
+an annex when its trigger applies. A reference to a section of this
+Guild by name resolves to the file below.
+
+- **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
+  "Framework Preset: vercel.json and step-10 verification".
+- **`scope-and-maturity.md`** — proposing a change to this Guild.
+  Sections: "Out of scope", "Enforcement maturity".
+- **`changelog.md`** — this Guild's version history.
+
 ### CI/CD pipeline
 - CI runs on GitHub Actions (or equivalent), triggered on every push to a
   pull request and on every push to `main`.
@@ -90,48 +101,6 @@ step 5) and by the Ops agent at deploy time (step 10).
 > Enforcement: automated (custom) — a scaffold-time script checks the
 > Vercel project exists and is linked to the repo; the environment
 > variable content itself is agent-reviewed.
-
-### Framework Preset: vercel.json and step-10 verification
-Vercel auto-detects a project's Framework Preset from whatever code sits
-on `main` at the moment the Vercel project is first connected to the
-repo. If that connection happens before any real Next.js code exists —
-a Vercel project linked ahead of the Quest's first real commit, against
-an empty or pre-scaffold `main` — it auto-detects "no framework" and
-pins the preset to `Other`. That state does not self-correct once real
-code lands, and nothing in "CI/CD pipeline" or "What blocks a deploy"
-below is positioned to catch it: lint, type-check, tests, and
-`next build` all still pass, since none of them talk to Vercel's
-platform configuration. The project builds green through every CI job
-and still fails at Vercel's own deploy step, with "No Output Directory
-named 'public' found" — a platform-configuration failure, not a
-code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
-- **Fix, going forward** — the scaffold (development flow steps 5-6)
-  includes a committed `vercel.json` at the Quest root with
-  `{"framework": "nextjs"}` by default. This makes the Framework Preset
-  explicit in version control instead of inferred from auto-detection
-  timing, so it no longer matters whether the Vercel project was
-  connected before or after real application code exists.
-  > Enforcement: automated (custom) — a scaffold-time script checks
-  > `vercel.json` exists with `"framework": "nextjs"` at the Quest root.
-- **Check, for what the fix above can't retroactively cover** —
-  `vercel.json` only protects a Quest scaffolded after this rule
-  existed; it does nothing for a Vercel project that was already
-  connected and mis-detected earlier, or one where the preset was
-  changed by hand in the dashboard after connection. The Ops agent
-  (Quartermaster) closes that gap: the first time development flow
-  step 10 runs against a Quest that already has real application code in
-  `main` — not merely that the Vercel project exists and is linked,
-  which "Deploy platform"'s enforcement above already checks —
-  Quartermaster runs `vercel project inspect <name>` (read-only; it does
-  not modify the project) and confirms the reported Framework Preset is
-  `Next.js`. A mismatch is reported to the developer before the deploy
-  proceeds, instead of surfacing only when the deploy itself fails. This
-  is a one-time check per Quest, not something to repeat on every later
-  step-10 run — once confirmed (or corrected), `vercel.json` keeps it
-  pinned for every deploy after.
-  > Enforcement: agent-reviewed — a read-only inspection an agent
-  > performs and reports on, not a CI script; Vercel exposes no
-  > pre-deploy hook for this today.
 
 ### Environment variables and secrets in production
 - The Security Guild bans committing any `.env*` file. In production,
@@ -244,59 +213,8 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
 > `npm audit`/`gitleaks` re-check is automated once the rollback is
 > confirmed and executed.
 
-## Out of scope
-
-**Real gap, not a conscious decision:** none — every item previously
-listed in this section carries an explicit reason tied to this project's
-current scale or an already-chosen substitute, not silence born of never
-having gotten there (see below).
-
-**Conscious minimum-scope decisions:**
-- **Infrastructure as code** (Terraform or equivalent) — Vercel's own
-  dashboard/CLI configuration is the standard for now.
-- **A persistent staging environment** — preview-per-PR fills that role
-  at the current scale, per "Environment strategy" above, which already
-  states this directly as a Rule rather than leaving it only as a
-  deferral here.
-- **Multi-region deploys, CDN/caching strategy, blue-green or canary
-  releases** — not a need any Quest has surfaced yet.
-- **Alerting on production incidents** — owned by the Monitoring/
-  Observability Guild; this Guild stops at "the deploy succeeded." Unlike
-  the three items above, this one is a permanent ownership boundary, not
-  a temporary deferral — it isn't expected to ever move back into this
-  Guild's scope.
-
-The first three are candidates for a future revision of this Guild once
-real Quests surface a concrete need, not something to re-propose from
-scratch via `guild-proposals.md`. The fourth already has a home — the
-Monitoring/Observability Guild — so there's nothing left to revisit here.
-
-## Enforcement maturity
-The most likely `agent-reviewed` candidate to mature into `automated`
-(per the master spec, section 10) is the environment-variable placement
-judgment in "Environment variables and secrets in production" — deciding
-whether a given variable belongs in Production, Preview, or both. Most
-Quests will draw that line the same mechanical way (e.g. anything named
-or tagged as a test/sandbox key defaults to Preview-only, everything else
-goes to both), which is exactly the kind of narrow, repeatable judgment
-that matured into a script for the "component has a test file" check in
-the Testing/QA Guild. The rollback confirmation gate, by contrast, is not
-a maturity candidate — it stays a human checkpoint by design, not by
-current tooling limitation.
-
 ## Proposal log
 See the master spec, section 6.
 
 ## Changelog
-- **0.1.5** (2026-08-25) — Added "Framework Preset: vercel.json and
-  step-10 verification": the scaffold now includes a committed
-  `vercel.json` (`{"framework": "nextjs"}`) by default so the Framework
-  Preset no longer depends on Vercel's auto-detection timing relative to
-  when real Next.js code lands in `main`, and the Ops agent
-  (Quartermaster) now runs a read-only `vercel project inspect <name>`
-  the first time step 10 runs against a Quest with real application
-  code already present, to catch a project mis-detected before this fix
-  existed. Evidence: calculator-quest, step 10 (Quartermaster). Tracked
-  under the shared `guilds/manifest.json` version — see the root
-  `CHANGELOG.md` and the README's "Adding or editing a guild" section for
-  the versioning convention.
+See `guilds/ops-infra/changelog.md`.

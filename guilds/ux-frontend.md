@@ -48,6 +48,17 @@ assertions this Guild requires inside those same test files.
 
 ## Rules
 
+### Annexes
+Rules needed only in specific situations live in `guilds/ux-frontend/`; read
+an annex when its trigger applies. A reference to a section of this
+Guild by name resolves to the file below.
+
+- **`default-tokens.md`** — scaffolding or changing design tokens.
+  Sections: "Default token values".
+- **`scope-and-maturity.md`** — proposing a change to this Guild.
+  Sections: "Out of scope", "Enforcement maturity".
+- **`changelog.md`** — this Guild's version history.
+
 ### Design tokens
 Colors, spacing, and typography are objective values sourced from one
 file, never loose literals scattered across components — this is what
@@ -91,105 +102,6 @@ preference.
 > required shape (the five exports and their minimum keys) is checked by
 > a scaffold-time script; whether a chosen palette or scale is *good* is
 > not this Guild's concern.
-
-### Default token values
-`tokens.ts` is not scaffolded empty. This Guild ships a concrete default
-palette and scale, extracted from a real Expo/React Native + NativeWind
-app whose visual identity the developer had already built and validated
-in production use — not guessed at, the same "a rule is promoted from
-real evidence, not speculation" discipline used everywhere else in this
-project (see the master spec, section 6, and this Guild's own "Design
-system / reusable component library" line in "Out of scope"). A Quest
-scaffold starts with these values already in `tokens.ts`; nothing here
-requires copying them by hand.
-
-- **`colors`** (hex, source app's dark-only palette — see "Dark mode /
-  theming strategy" in "Out of scope"):
-  `{ background: "#18181b", surface: "#27272a", text: "#f4f4f5",
-  textMuted: "#a1a1aa", border: "#3f3f46", primary: "#2563eb",
-  danger: "#991b1b", success: "#16a34a", warning: "#ca8a04" }`
-  - Every role above maps to a color the source app actually uses for
-    that purpose (its primary action buttons, its destructive/danger
-    button variant, its "mark complete" success action) — **except**
-    `warning`: the source app has no warning role anywhere in its UI. The
-    value above is the closest available color in that app's palette
-    (the accent used for its "Market" section), not a role that app
-    actually treats as a warning. Flagged here, not silently promoted as
-    equally evidenced — the next Quest that needs a real warning state
-    (a destructive-but-not-yet-confirmed action, a stale-data notice) is
-    the first real evidence for this specific role, the same way any
-    other gap in this project waits for a real instance before it's
-    trusted as more than a placeholder.
-  - **Known gap: `border` (`#3f3f46`) against `background` (`#18181b`)
-    measures roughly 1.7:1 contrast — below the 3:1 non-text contrast
-    floor "Accessibility baseline (WCAG AA)" requires for UI components
-    (WCAG 1.4.11) below.** Kept as shipped rather than changed, because
-    the source app's real usage never relies on this pair alone to mark a
-    component boundary (it pairs `border` with elevation/spacing cues,
-    not contrast) — but that means the token itself carries no such
-    guarantee out of the box. A Quest that depends on a visible border as
-    a component's boundary (e.g. an input's resting-state outline, a card
-    edge on a busy background) must check the `border`/`background` pair
-    against the 3:1 floor independently and adjust locally; do not assume
-    this default clears "Accessibility baseline" just because it ships as
-    a default.
-- **`spacing`** (px): `{ xs: 4, sm: 8, md: 16, lg: 24, xl: 32, "2xl": 48 }`
-  — the source app's own spacing values (margin, padding, gap) fall
-  cleanly on this scale in every component read; nothing in between was
-  observed.
-- **`typography`**:
-  - `fontFamily`: the system default font stack, not a bundled custom
-    font — the source app never loads one (no `expo-font`/`useFonts`
-    usage). This is a platform translation, not an invented value: the
-    source app's actual decision ("use the platform's native font, ship
-    nothing extra") carries over as-is; only the syntax changes for a web
-    target, since a Next.js Quest has no equivalent to React Native's
-    `System` font identifier. The concrete default is the standard
-    system-ui stack: `-apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif`.
-  - Type scale (`fontSize`/`lineHeight`, px): `{ xs: [12, 16],
-    sm: [14, 20], md: [16, 24], lg: [18, 28], xl: [20, 28],
-    "2xl": [24, 32] }` — a 1:1 match with the source app's own
-    `text-xs`…`text-2xl` usage (NativeWind resolves to the same default
-    Tailwind type scale a Next.js Quest's Tailwind config would). One
-    larger size (`text-3xl`, a single page-title heading) was observed
-    but only once, in one component — not promoted into the base scale,
-    the same "not a value used once" bar this Guild already applies
-    elsewhere.
-- **`radius`** (px) — an extension to the token *format* this Guild
-  defines, not just a value fill-in. The source app has no single
-  `borderRadius` scalar; it has a genuinely consistent **role-based**
-  pattern repeated across dozens of components: one radius for
-  pressable controls, a larger one for cards/inputs/containers, a larger
-  one still for modals and bottom-sheet-style surfaces, and a pill radius
-  for circular icon buttons and progress bars. That's consistent enough,
-  and general enough, to pass this Guild's own promotion test (would this
-  hold for any Quest with a UI, not just this one app) — most
-  component-driven UIs distinguish "control" from "card" from "sheet"
-  radii the same way. `{ control: 6, surface: 8, sheet: 12, pill: 9999 }`.
-- **`sizing`** (px) — also a format extension, evidenced more thinly than
-  `radius`: the source app consistently sizes every pressable/interactive
-  element (its primary Button, its icon-only buttons) to a 48px minimum
-  height/width. That number isn't idiosyncratic to this app either — it
-  matches the minimum touch-target size both Apple's and Google's mobile
-  platform guidelines recommend, which is why it's promoted as a default
-  rather than held back as a one-app coincidence despite the smaller
-  number of distinct components it was observed in. `{ touchTarget: 48 }`.
-
-**Deviation**: these are defaults, not a permanent requirement. A Quest
-may ship a different palette, scale, or set of radius/sizing values when
-its Quest Brief states a specific technical or visual-identity reason the
-defaults don't fit — the same "stated reason, not silent default"
-discipline the Architecture Guild's "Default stack" and the Data Guild's
-"Default database" rules already use. What stays fixed either way is the
-*shape*: whatever values a Quest chooses still live in `tokens.ts`, as
-these same five exports, referenced by role — not the specific hex codes
-or pixel numbers above.
-> Enforcement: the shape and the hardcoded-value scan above are
-> `automated (custom)`, unchanged by this section. Whether a stated
-> deviation in a Quest Brief is genuinely justified is `agent-reviewed`,
-> the same judgment call the Architecture and Data Guilds' own deviation
-> clauses already require.
 
 ### Accessibility baseline (WCAG AA)
 Automated checks, run via `eslint-plugin-jsx-a11y` (layered on top of the
@@ -279,82 +191,8 @@ in the Brief" item.
 > Builder and Reviewer confirm the shipped UI actually meets the baseline
 > during implementation and review (steps 5-6, 8).
 
-## Out of scope
-
-**Real gap, not a conscious decision:**
-- **A concrete screen-reader testing protocol** — "Accessibility baseline"
-  above names the spot check but not which tool/browser combination is
-  standard or what a pass/fail bar looks like beyond "makes sense." No
-  real Quest with a UI has been built under the full system yet (the MVP
-  predates this Guild) to validate a concrete protocol against. Worth a
-  `guild-proposals.md` entry once a web-app Quest actually exercises this
-  check, not guessed at now.
-- **A breakpoint/responsive token scale** — "Design tokens" defines
-  color, spacing, and typography scales but no breakpoint scale, since no
-  Quest has surfaced a concrete responsive-layout requirement to validate
-  one against.
-
-**Conscious minimum-scope decisions**, by contrast — deliberately not yet
-covered:
-- **Design system / reusable component library** — the decision the
-  master spec (section 11) already made and this Guild's Purpose restates
-  rather than reopens: start with tokens only. A component (Button,
-  Input, Card…) is only worth extracting into a design system once it
-  repeats consistently across 2-3 Quests with a UI — the same
-  generalization test used to promote a `guild-proposals.md` entry into a
-  Guild rule (spec section 6). Revisit once that repetition is real, not
-  before.
-- **Dark mode / theming strategy** — no Quest has needed one yet. The
-  default palette in "Default token values" above is itself dark-only
-  (sourced from a dark-only app) — it is not this Guild taking a stance
-  on light/dark theming, just the color values one real app happened to
-  validate. A Quest needing a light theme, or both, still designs that
-  strategy itself.
-- **A wireframing/mockup tool or format** (Figma or equivalent) — the
-  Quest Brief captures acceptance criteria against this Guild's baseline
-  (see "Visual requirements in the Quest Brief"), not a visual mockup;
-  no tool is standardized.
-- **Lighthouse's Performance, Best Practices, and SEO categories** — only
-  the Accessibility category is this Guild's concern (see "Accessibility
-  baseline"); a performance budget is not opinionated here.
-
-These are candidates for a future revision of this Guild once real Quests
-surface a concrete need, not something to re-propose from scratch via
-`guild-proposals.md` — the same generalization discipline the
-Architecture, Security, and Data Guilds' own "Out of scope" sections
-already apply to their deferred items.
-
-## Enforcement maturity
-The hardcoded-value scan in "Design tokens," the `jsx-a11y` rule
-promotion and Lighthouse CI threshold in "Accessibility baseline," and
-the file-presence check in "Accessibility documentation" were all
-implemented directly as `automated`/`automated (custom)` above rather
-than left as future candidates — each is a mechanical, script-able check,
-the same reasoning the Data Guild applied to its point-in-time-recovery
-flag and the AI/Agents Guild applied to its cross-guild forward-reference
-scan. Of the rules that stay `agent-reviewed`, "Visual requirements in
-the Quest Brief" has a partial near-term candidate: whether an acceptance
-criterion *cites* this Guild by name (versus restating contrast/ARIA
-requirements in prose) is a mechanical presence check, the same shape as
-the Product/Ideation Guild's own vague-term lexicon scan for acceptance
-criteria — well before the deeper judgment of whether the criterion draws
-the baseline-versus-Quest-specific line correctly ever automates. The
-screen-reader/keyboard spot check, by contrast, is a poor maturity
-candidate: judging whether a resulting experience genuinely makes sense
-to a screen-reader or keyboard-only user is exactly the kind of
-real-usability judgment automated tooling structurally can't reach —
-it stays a human/agent check by design, not by current tooling
-limitation.
-
 ## Proposal log
 See the master spec, section 6.
 
 ## Changelog
-- **0.1.2** (2026-08-25) — Documented that the default `border` token
-  (`#3f3f46`) does not clear the 3:1 non-text contrast floor
-  "Accessibility baseline (WCAG AA)" requires against `background`
-  (`#18181b`) — flagged in "Default token values" rather than changing
-  the shipped value. Evidence: calculator-quest, step 6 (Artificer).
-  Tracked under the shared `guilds/manifest.json` version — see the root
-  `CHANGELOG.md` and the README's "Adding or editing a guild" section for
-  the versioning convention.
+See `guilds/ux-frontend/changelog.md`.

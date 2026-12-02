@@ -24,6 +24,17 @@ decision or incident actually happens, rather than waiting for the next
 
 ## Rules
 
+### Annexes
+Rules needed only in specific situations live in `guilds/documentation/`; read
+an annex when its trigger applies. A reference to a section of this
+Guild by name resolves to the file below.
+
+- **`post-incident.md`** — writing up an incident. Sections:
+  "Post-incident documentation".
+- **`scope-and-maturity.md`** — proposing a change to this Guild.
+  Sections: "Out of scope", "Enforcement maturity".
+- **`changelog.md`** — this Guild's version history.
+
 ### README format
 Every Quest ships a `README.md` at its root with these sections, in
 order. A section is omitted only when it plainly doesn't apply (e.g. no
@@ -168,44 +179,6 @@ Proposed | Accepted | Superseded by ADR-000X
 > numbering (a script checks `/docs/adr/` files are numbered without
 > gaps or duplicates).
 
-### Post-incident documentation
-Closes the Monitoring Guild's "Post-incident documentation format" item.
-Applies only to Quests with a deploy target (web-app, api) — matching
-the Monitoring Guild's own scope, since a CLI/script Quest has no running
-process to have an incident in.
-
-- **Trigger** — any incident the Monitoring Guild's "Incident response"
-  rule detected and diagnosed, whether or not it ultimately required a
-  human-confirmed corrective action.
-- **What to document**, in one file:
-  - **Timeline** — when it was detected, when it was diagnosed, when a
-    corrective action was taken (if any), when it resolved.
-  - **Root cause** — one paragraph: what actually broke and why, per the
-    Ops agent's diagnosis.
-  - **Impact** — what was affected and for how long (e.g. "healthcheck
-    failing for 12 minutes; no user-facing downtime, since stale cached
-    responses kept serving").
-  - **Follow-up** — the fix that shipped, and whether the incident
-    surfaced a gap worth a `guild-proposals.md` entry under the
-    AI/Agents Guild's generalization test (e.g. a Guild rule that would
-    have caught this earlier).
-- **Level of detail** — personal-project scale, not an enterprise
-  postmortem: a single markdown file is enough. No blameless-culture
-  ceremony, no stakeholder sign-off section — just enough for future-you
-  to understand what broke and why without re-diagnosing it from scratch.
-- **Where it lives** — `/docs/incidents/YYYY-MM-DD-short-title.md`,
-  inside the Quest's own repository (not the guildhall repository) —
-  it's part of that Quest's production history and stays with it even if
-  the Quest is later archived.
-- **Who writes it, and when** — the Ops agent, immediately after the
-  incident resolves, using this Guild's format. It is not deferred to
-  Scribe's next `/quest-ship` documentation pass (see "Incremental
-  updates" above): an incident can happen at any point after a deploy,
-  not only right before the next `/quest-ship` run happens, and the
-  diagnosis is freshest immediately after resolution.
-> Enforcement: agent-reviewed — both whether an incident clears the
-> trigger and whether the write-up is complete enough are judgment calls.
-
 ### Code documentation
 This Guild does not introduce a separate commenting policy — it applies
 the Code Style Guild's "no dead code" rule and general philosophy
@@ -247,75 +220,8 @@ existing authoring process already is one.
 > Enforcement: agent-reviewed — the same judgment the AI/Agents Guild
 > already applies to that authoring loop.
 
-## Out of scope
-
-**Real gap, not a conscious decision:**
-- **Diagramming conventions** (architecture diagrams, sequence diagrams)
-  — no standard tool or format has been chosen. Nothing here says why;
-  it just hasn't been picked yet.
-
-Worth a `guild-proposals.md` entry once a real Quest's architecture is
-complex enough that a diagram would actually help a reader, rather than
-guessed at now with nothing to validate against.
-
-**Conscious minimum-scope decisions:**
-- **Documentation site generators** (Docusaurus, VitePress, or
-  equivalent) — a Quest's docs live as plain markdown in its own repo;
-  no rendered site is standard yet.
-- **Auto-generated API reference docs** (OpenAPI/Swagger UI, TypeDoc) —
-  not needed at the current scale of a personal-project API surface.
-- **A CHANGELOG.md convention** per Quest — commit history (Conventional
-  Commits, per the Code Style Guild) is the record for now.
-- **Translation / i18n of documentation** — the language policy (master
-  spec, section 8) is English-only; there is no multi-language docs need
-  to address.
-
-These four are candidates for a future revision of this Guild once real
-Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md`.
-
-## Enforcement maturity
-The README section-presence check already matured directly into
-`automated (custom)` above, the same way the "component has a test file"
-check did in the Testing/QA Guild — checking that a heading exists is
-mechanical, even though the content under it stays agent-reviewed. Of the
-rules still fully `agent-reviewed`, "Post-incident documentation" is the
-next-best partial candidate: whether an incident cleared the Monitoring
-Guild's detection/diagnosis path at all is a mechanical presence check
-(did an alert fire, did a healthcheck fail) that could be scripted to
-remind the Ops agent a write-up is due, before the deeper judgment of
-whether that write-up is *complete enough* ever automates. The ADR-worthy
-test, by contrast, is a poor maturity candidate: deciding whether a
-technical alternative was a "real tradeoff" depends on reading intent
-behind a specific decision, the same way the Data Guild's expand/contract
-compatibility judgment does.
-
 ## Proposal log
 See the master spec, section 6.
 
 ## Changelog
-- **0.1.12** (2026-08-30) — "README format," "Getting started," now
-  notes when this Quest depends on another not-yet-built application,
-  pointing at `mocks/` and `docs/integration-contract.md` rather than
-  restating them — cross-guild synchronization with the Architecture
-  Guild's new "External dependencies — mocking and the integration
-  contract" (`0.1.11`). Evidence: developer feedback that Quests
-  depending on another unbuilt application had no standard way to
-  surface that to a developer running the Quest for the first time,
-  2026-08-30.
-- **0.1.11** (2026-08-26) — Added "Incremental updates — Scribe's cadence
-  at `/quest-ship`": since `/quest-ship` is repeatable and on-demand
-  (AI/Agents Guild's three-phase orchestration model —
-  `/quest-embark`, `/quest-forge <feature>`, `/quest-ship`), Scribe no
-  longer produces one final documentation pass at a single step. Each
-  `/quest-ship` run now scopes its README (and other governed docs)
-  update to only the features that run's `.quest-progress.json` `deploys`
-  entry lists in `featuresIncluded`, updates the existing document in
-  place rather than rewriting it from scratch, and never assumes it's the
-  last such pass the Quest will see. "README format" itself — the
-  required sections, their order, and their content — is unchanged; only
-  the cadence and scope of updating it are. Also replaced stale
-  references to the retired step-numbered flow with the corresponding
-  skill names throughout Purpose, "ADR format," "Post-incident
-  documentation," and "Code documentation." Evidence: process change
-  following calculator-quest retrospective, 2026-08-25.
+See `guilds/documentation/changelog.md`.

@@ -1,0 +1,18 @@
+# UX/Frontend Guild — Changelog
+
+> Annex of `guilds/ux-frontend.md` (see its "Annexes" index). Read when:
+> tracing why a rule changed. Not part of the rules; newest first.
+> A section cited as "above" or "below" may live in `guilds/ux-frontend.md` or
+> another annex; its "Annexes" index says where.
+
+- **0.1.3** (2026-12-01) — Split into a core file plus annexes in
+  `guilds/ux-frontend/`, listed in the core file's new "Annexes" section. No
+  rule changed. Evidence: the file was over the 250-line limit.
+- **0.1.2** (2026-08-25) — Documented that the default `border` token
+  (`#3f3f46`) does not clear the 3:1 non-text contrast floor
+  "Accessibility baseline (WCAG AA)" requires against `background`
+  (`#18181b`) — flagged in "Default token values" rather than changing
+  the shipped value. Evidence: calculator-quest, step 6 (Artificer).
+  Tracked under the shared `guilds/manifest.json` version — see the root
+  `CHANGELOG.md` and the README's "Adding or editing a guild" section for
+  the versioning convention.
