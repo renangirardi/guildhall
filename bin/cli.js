@@ -11,6 +11,14 @@ const TEMPLATES_DIR = path.join(GUILDHALL_ROOT, "templates");
 const AGENTS_DIR = path.join(TEMPLATES_DIR, "claude", "agents");
 const SKILLS_DIR = path.join(TEMPLATES_DIR, "claude", "skills");
 const AGENT_MANIFEST_PATH = path.join(TEMPLATES_DIR, "manifest.json");
+const CLI_VERSION = require(path.join(GUILDHALL_ROOT, "package.json")).version;
+const REPO = "github:renangirardi/guildhall";
+
+// A Quest's CI runs the same CLI version that installed its Guilds, pinned
+// to the matching git tag (Ops/Infra Guild, "CI/CD pipeline", step 4).
+function ciCheckCommand(cliVersion) {
+  return `npx --yes ${REPO}#v${cliVersion} check .`;
+}
 
 function loadManifest() {
   const raw = fs.readFileSync(MANIFEST_PATH, "utf-8");
@@ -146,6 +154,7 @@ function cmdInit({ positional, flags }) {
       {
         guildhallVersion: manifest.version,
         agentTemplatesVersion: agentManifest.version,
+        cliVersion: CLI_VERSION,
         questType,
         installedGuilds: selected.map((g) => g.id),
         installedAgents: selectedAgents.map((a) => a.id),
@@ -230,6 +239,26 @@ function cmdInit({ positional, flags }) {
     );
   }
 
+  // docs/codemap.md: Loremaster fills it at /quest-embark, Artificer keeps
+  // it current (Architecture Guild, "Codebase map and module granularity").
+  const codemapPath = path.join(docsDir, "codemap.md");
+  if (!fs.existsSync(codemapPath)) {
+    fs.writeFileSync(
+      codemapPath,
+      "# Codebase map\n\n" +
+        "Index of this Quest's modules. Written by Loremaster during\n" +
+        "`/quest-embark`, updated by Artificer in every change that adds,\n" +
+        "moves or removes a module. Format: `guilds/architecture/codemap.md`.\n\n" +
+        "## Modules\n\n" +
+        "| Path | Responsibility | Depends on |\n" +
+        "| --- | --- | --- |\n\n" +
+        "## Entry points\n\n" +
+        "(none yet — populated by `/quest-embark`)\n\n" +
+        "## External boundaries\n\n" +
+        "(none yet)\n"
+    );
+  }
+
   const featuresReadmePath = path.join(featuresDir, "README.md");
   if (!fs.existsSync(featuresReadmePath)) {
     fs.writeFileSync(
@@ -250,10 +279,11 @@ function cmdInit({ positional, flags }) {
   console.log(`Initialized ${selected.length} guild(s) for quest type "${questType}" in ${outGuildsDir}`);
   selected.forEach((g) => console.log(`  - ${g.id} (${g.type})`));
   console.log(`Installed ${selectedAgents.length} agent(s) in ${outAgentsDir}`);
-  selectedAgents.forEach((a) => console.log(`  - ${a.id} (step ${a.step})`));
+  selectedAgents.forEach((a) => console.log(`  - ${a.id}`));
   console.log(`Installed ${installedSkills.length} skill(s) in ${outSkillsDir}`);
   installedSkills.forEach((s) => console.log(`  - ${s}`));
   console.log(`Wrote agent manifest to ${path.join(outClaudeDir, "quest-manifest.json")}`);
+  console.log(`CI markdown size check: ${ciCheckCommand(CLI_VERSION)}`);
 }
 
 function cmdUpdate({ positional }) {
@@ -273,7 +303,15 @@ function cmdUpdate({ positional }) {
   const guildsOutdated = lock.guildhallVersion !== manifest.version;
   const agentsOutdated = lock.agentTemplatesVersion !== agentManifest.version;
 
+  const cliOutdated = lock.cliVersion !== CLI_VERSION;
+  if (cliOutdated) {
+    console.log(`CLI v${lock.cliVersion || "(unrecorded)"} -> v${CLI_VERSION}. Update the CI step to:`);
+    console.log(`  ${ciCheckCommand(CLI_VERSION)}`);
+    lock.cliVersion = CLI_VERSION;
+  }
+
   if (!guildsOutdated && !agentsOutdated) {
+    if (cliOutdated) fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2));
     console.log(
       `Already up to date (guilds v${manifest.version}, agent templates v${agentManifest.version}).`
     );

@@ -14,6 +14,16 @@ npm link
 This makes the `guildhall` command available globally, pointing at this
 local checkout.
 
+Without a local checkout (e.g. in a Quest's CI), run a tagged version
+straight from GitHub — the repository must be readable from there:
+
+```bash
+npx --yes github:renangirardi/guildhall#v0.6.0 check .
+```
+
+Every CLI version bump gets a matching `v<version>` git tag;
+`.guildhall-lock.json` records the `cliVersion` a Quest was set up with.
+
 ## The Quest workflow
 
 A **Quest** is a project scaffolded by this CLI. Once initialized, it's

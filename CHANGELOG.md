@@ -11,6 +11,24 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.24 / cli 0.6.0] - 2026-12-01
+
+### Changed
+- **`bin/cli.js`** (`package.json` `0.5.1` → `0.6.0`) — `init` scaffolds
+  `docs/codemap.md` (empty Modules / Entry points / External boundaries)
+  and records `cliVersion` in `.guildhall-lock.json`; `init` and
+  `update` print the pinned CI command
+  `npx --yes github:renangirardi/guildhall#v<cliVersion> check .`
+  (`update` also refreshes `cliVersion`). Agent list output no longer
+  shows retired step numbers.
+- **`package.json`** — `files` now includes `templates/` (needed for
+  installs from git/npm, which previously shipped without agents and
+  skills); `license` corrected to `MIT` to match `LICENSE`.
+- **Ops/Infra Guild** (`0.1.7` → `0.1.8`) — CI step 4 names the pinned
+  `npx` command for the markdown size check.
+- **README / `docs/spec.md`** — how to run the CLI without a local
+  checkout; every CLI version gets a `v<version>` git tag.
+
 ## [agentTemplatesVersion 0.1.7] - 2026-12-01
 
 ### Changed

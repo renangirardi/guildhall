@@ -1,14 +1,15 @@
 {
   "name": "guildhall",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "AetherForge — guild standards distributed as an installable CLI",
   "bin": {
     "guildhall": "./bin/cli.js"
   },
   "files": [
     "bin",
-    "guilds"
+    "guilds",
+    "templates"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "private": true
 }

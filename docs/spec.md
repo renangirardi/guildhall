@@ -32,8 +32,8 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.23`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.7`**, CLI (`package.json`) **`0.5.1`**.
+  **`0.1.24`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.7`**, CLI (`package.json`) **`0.6.0`**.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
@@ -275,25 +275,28 @@ resolvidas vão para um arquivo de arquivo morto ao lado (seção 10).
 Guilds distribuídas como **pacote/CLI instalável** (`bin/cli.js`, sem
 dependências externas) — motivo e alternativas em ADR 0001.
 
-- **`init <dir> --type=<t>`** — copia Guilds core + condicionais (núcleo e anexos) do
-  tipo, agentes aplicáveis (`.claude/agents/`), as três skills
+- **`init <dir> --type=<t>`** — copia Guilds core + condicionais
+  (núcleo e anexos) do tipo, agentes aplicáveis (`.claude/agents/`), as três skills
   (`.claude/skills/`), o manifesto de agentes
   (`.claude/quest-manifest.json`) e escreve uma vez os arquivos vivos:
   `guild-proposals.md`, `process-gaps.md`, `docs/feature-backlog.md`,
-  `docs/features/README.md`.
+  `docs/features/README.md`, `docs/codemap.md`.
 - **`update <dir>`** — re-copia Guilds e templates de agente, cada um
   checado de forma independente; nunca toca os arquivos vivos.
 - **`review-proposals <dirs…>`** — imprime `guild-proposals.md` e
   `process-gaps.md` de cada Quest, em seções separadas.
 - **`check [dir]`** — falha se algum markdown lido por agentes passa do
-  seu limite de linhas ou de 100 caracteres por linha (seção 10).
+  seu limite de linhas ou de 100 caracteres por linha (seção 10). No
+  CI de uma Quest roda via `npx github:renangirardi/guildhall#v<versão>`,
+  fixado na versão do CLI registrada no lock.
 
 **Versionamento** — três números independentes, rastreados na Quest em
 `.guildhall-lock.json`:
 
 - `guilds/manifest.json` → `guildhallVersion` (Guilds).
 - `templates/manifest.json` → `agentTemplatesVersion` (agentes e skills).
-- `package.json` → versão do próprio CLI.
+- `package.json` → `cliVersion` (o próprio CLI); cada versão ganha uma
+  tag git `v<versão>`.
 
 Toda mudança de Guild: bump no manifesto + changelog da Guild +
 `CHANGELOG.md` da raiz (convenção no README, "Adding or editing a

@@ -41,8 +41,10 @@ Guild by name resolves to the file below.
      Guild's Conventional Commits pattern (`commitlint` or equivalent).
   3. Install dependencies (cached).
   4. Lint — `eslint` and `npm run lint:deps` (dependency-cruiser), plus
-     `guildhall check .` for markdown size limits (Code Style and
-     AI/Agents Guilds).
+     the markdown size check (AI/Agents Guild): `npx --yes
+     github:renangirardi/guildhall#v<cliVersion> check .`, with
+     `<cliVersion>` from `.guildhall-lock.json` (`init`/`update` print
+     the exact line). Pinned so CI checks the same rules the Quest has.
   5. Format check — `prettier --check` (Code Style Guild).
   6. Type check — `tsc --noEmit`. This Guild only defines *where* this
      check runs in the pipeline; the rule itself — that types must be
