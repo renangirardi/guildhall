@@ -1,33 +1,20 @@
 ---
 name: quest-ship
 description: >-
-  Repeatable, on demand — invoke whenever there's something ready to
-  publish, without waiting for the whole feature backlog to reach
-  `done`. Runs a pre-deploy scope Checkpoint reviewing every feature in
-  `.quest-progress.json`'s `features` array not yet covered by a prior
-  `deploys[].featuresIncluded` entry, then Quartermaster (deploy +
-  monitoring, with its own Checkpoint once done) and Scribe (incremental
-  documentation update, scoped to this run's shipped features, also with
-  its own Checkpoint) — the third of three Quest-phase skills (AI/Agents
-  Guild, "Orchestration model — three Quest-phase skills" and "Per-agent
-  Checkpoints"). Appends a new entry to `.quest-progress.json`'s
-  `deploys` array, with a `steps` object per agent, recording which
-  features this run included. Requires `.quest-progress.json`'s
-  `foundation` to already be `done`; if it isn't, or if there is nothing
-  new to ship since the last deploy, this skill says so rather than
-  deploying anyway. Do not use it to establish the Quest's foundation
-  (that's `/quest-embark`) or to detail/build a single feature (that's
-  `/quest-forge <feature>`).
+  Repeatable, on demand. Deploys what's been built since the last
+  deploy: a scope Checkpoint first, then Quartermaster (deploy and
+  monitoring) and Scribe (docs), each with its own Checkpoint (AI/Agents
+  Guild, "Orchestration model" and "Per-agent Checkpoints"). Appends
+  to `.quest-progress.json` `deploys`. Requires `foundation` `done` and
+  something new to ship, otherwise says so. Not for the foundation
+  (`/quest-embark`) or a single feature (`/quest-forge <feature>`).
 argument-hint: "[nothing — reviews whatever is ready since the last deploy]"
 ---
 
 # Quest Ship — deploy orchestrator
 
 ## Naming note
-Same rule as `/quest-embark`, `/quest-forge`, and the retired
-`/quest-flow`: the slash-command name comes from this skill's directory
-name (`.claude/skills/quest-ship/SKILL.md` → `/quest-ship`), never from
-this file's `name:` frontmatter.
+Maintainers only — see `references/naming-note.md`.
 
 ## Purpose and scope
 Orchestrates the third of three Quest-phase skills (AI/Agents Guild,
@@ -47,14 +34,10 @@ are the newer kind — approving Quartermaster's and Scribe's completed
 work, each in turn, before the next step proceeds or this run's `deploys`
 entry is considered finished.
 
-**Known gap this skill inherits**: same as `/quest-embark` and
-`/quest-forge` — the `quartermaster` and `scribe` subagent templates
-(`.claude/agents/quartermaster.md`, `scribe.md`) still describe the
-retired step-numbered flow (a single deploy at "step 10", a single
-"final documentation" pass at "step 12") and haven't been rewritten for
-a repeatable `/quest-ship`. Brief both explicitly with this skill's
-terms when delegating (named below); this is logged in guildhall's own
-`guild-proposals.md`, not silently worked around.
+**Known gap (being fixed)**: the subagent templates in
+`.claude/agents/` still describe the retired step-numbered flow. When
+delegating, brief each subagent explicitly in this skill's terms (named
+below). Tracked in guildhall: ADR 0008 and `guild-proposals-archive.md`.
 
 ## Prerequisites
 Same three-file expectation as the other two skills, for the
@@ -179,7 +162,7 @@ By the time this section applies, the `deploys` entry already exists
     "scribe": { "status": "done", "checkpoint": "approved" }
   },
   "featuresIncluded": ["<slug>", "..."],
-  "note": "<optional — anything a future /quest-ship or a human needs, e.g. 'cli Quest, no real deploy target'>"
+  "note": "<optional — e.g. 'cli Quest, no real deploy target'>"
 }
 ```
 per the AI/Agents Guild's `.quest-progress.json` schema.

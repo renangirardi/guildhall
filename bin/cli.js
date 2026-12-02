@@ -378,6 +378,7 @@ const SIZE_LIMITS = [
   { pattern: /^guilds\/[^/]+\/[^/]+\.md$/, maxLines: 200 }, // Guild annex
   { pattern: /^(templates\/claude|\.claude)\/agents\/[^/]+\.md$/, maxLines: 120 },
   { pattern: /^(templates\/claude|\.claude)\/skills\/[^/]+\/SKILL\.md$/, maxLines: 200 },
+  { pattern: /^(templates\/claude|\.claude)\/skills\/[^/]+\/references\/[^/]+\.md$/, maxLines: 200 },
   { pattern: /^docs\/adr\/[^/]+\.md$/, maxLines: 80 },
   { pattern: /^CHANGELOG\.md$/, maxLines: 300 },
   { pattern: /^(guild-proposals|process-gaps)\.md$/, maxLines: 200 },

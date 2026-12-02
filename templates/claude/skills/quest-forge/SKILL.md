@@ -1,37 +1,21 @@
 ---
 name: quest-forge
 description: >-
-  Repeatable — invoke once per feature, as many times as the Quest
-  needs. Orchestrates Herald (Feature Brief Mode), Artificer, Sentinel,
-  and Warden for exactly one feature — either an existing
-  `docs/feature-backlog.md` entry or a feature described fresh that was
-  never in the backlog — the second of three Quest-phase skills
-  (AI/Agents Guild, "Orchestration model — three Quest-phase skills").
-  Each of those four agents gets its own human Checkpoint immediately
-  after it finishes, including every pass through the Artificer/
-  Sentinel/Warden fix-retry cycle if Warden flags something (AI/Agents
-  Guild, "Per-agent Checkpoints") — this skill no longer chains the four
-  agents straight through to a single end-of-turn report. Requires
-  `.quest-progress.json`'s `foundation` to already be `done`; if it
-  isn't, this skill says so and tells the developer to run
-  `/quest-embark` first instead of guessing at a Brief or architecture
-  that doesn't exist yet. Appends a new entry to `.quest-progress.json`'s
-  `features` array, with a `steps` object per agent, and updates the
-  matching `docs/feature-backlog.md` status. Ends the turn at every
-  Checkpoint — no new pause mechanism; resuming mid-feature, or forging
-  the next one, is the developer's next message. Do not use it to
-  establish the Quest's foundation (that's `/quest-embark`) or to deploy
-  (that's `/quest-ship`).
+  Repeatable, once per feature. Orchestrates Herald (Feature Brief
+  Mode), Artificer, Sentinel and Warden for one feature (a
+  `docs/feature-backlog.md` entry or a new one), with a human
+  Checkpoint after every agent, including each Warden fix-retry pass
+  (AI/Agents Guild, "Per-agent Checkpoints"). Requires
+  `.quest-progress.json` `foundation` to be `done`, otherwise tells the
+  developer to run `/quest-embark` first. Not for the foundation
+  (`/quest-embark`) or deploying (`/quest-ship`).
 argument-hint: "<feature name or slug — from docs/feature-backlog.md, or a new one>"
 ---
 
 # Quest Forge — single-feature orchestrator
 
 ## Naming note
-Same rule as `/quest-embark` and the retired `/quest-flow`: the
-slash-command name comes from this skill's directory name
-(`.claude/skills/quest-forge/SKILL.md` → `/quest-forge`), never from
-this file's `name:` frontmatter.
+Maintainers only — see `references/naming-note.md`.
 
 ## Purpose and scope
 Orchestrates the second of three Quest-phase skills (AI/Agents Guild,
@@ -54,14 +38,10 @@ back a step — and, once the feature's own last Checkpoint clears,
 whether to forge another feature or run `/quest-ship` to publish what's
 ready.
 
-**Known gap this skill inherits**: same as `/quest-embark` — the
-`herald`, `artificer`, `sentinel`, and `warden` subagent templates
-(`.claude/agents/*.md`) still describe the retired step-numbered flow
-and haven't been rewritten for Feature Brief Mode or the three-phase
-model. Brief each subagent explicitly with this skill's terms when
-delegating (named below); this is a real, acknowledged gap, logged in
-guildhall's own `guild-proposals.md`, not something this skill silently
-works around.
+**Known gap (being fixed)**: the subagent templates in
+`.claude/agents/` still describe the retired step-numbered flow. When
+delegating, brief each subagent explicitly in this skill's terms (named
+below). Tracked in guildhall: ADR 0008 and `guild-proposals-archive.md`.
 
 ## Prerequisites
 Same three-file expectation as `/quest-embark`, for the `herald`,
@@ -89,19 +69,9 @@ proceeding without them means Herald's and Loremaster's work would have
 to be guessed at here, which isn't this skill's job.
 
 ## Resolving the feature argument
-This skill's argument is a feature name or slug. Resolve it, in order:
-1. If `docs/feature-backlog.md` has an entry whose slug or name
-   matches, use that entry — this is the common case.
-2. If the developer's argument names something not in the backlog,
-   that's an explicitly supported path, not an error (Product/Ideation
-   Guild, "Herald's two modes" — "a developer describing a brand new
-   feature at `/quest-forge` invocation time ... is an expected and
-   supported path"). Herald adds it to the backlog as part of writing
-   its Feature Brief, below.
-3. If the argument is ambiguous (matches multiple backlog entries, or
-   is too vague to identify a single feature), ask the developer to
-   clarify before delegating to Herald — don't guess which one was
-   meant.
+Before step 1, read `references/feature-argument-and-turn-end.md`:
+how to match the argument to a backlog entry or a new feature, and
+what every Checkpoint turn-end must contain.
 
 ## Step-by-step orchestration
 
@@ -187,29 +157,9 @@ below.
 **Checkpoint (Warden).** Present Warden's findings in full — even (and
 especially) when it flagged something — note `steps.warden.checkpoint`
 as `pending`, write the progress file, and **end your turn**. On the
-developer's next message, exactly one of:
-- **Warden's review was clean, and the developer approves** → set
-  `steps.warden.checkpoint` to `approved`, and proceed to "Record
-  completion" below in the same reply.
-- **Warden flagged something, and the developer wants it fixed** → set
-  `steps.warden.checkpoint` to `approved` (the developer has reviewed
-  and agreed with the finding — this Checkpoint's job is done; the fix
-  itself is new work), reset `steps.artificer`, `steps.sentinel`, and
-  `steps.warden` to `{ "status": "pending", "checkpoint": "pending" }`
-  (Warden included — it hasn't re-reviewed anything yet), write the
-  progress file, and re-enter the cycle at Artificer (fix) → its own
-  Checkpoint → Sentinel (re-test) → its own Checkpoint → Warden
-  (re-review) → its own Checkpoint — same fix-cycle discipline the
-  retired `/quest-flow` skill used at its step-9 Checkpoint, now with a
-  human Checkpoint after every step of the retry too, not just the first
-  pass (AI/Agents Guild, "Per-agent Checkpoints": "each step's own
-  state, not a retry history" — these resets overwrite the prior pass's
-  recorded state rather than appending a new one).
-- **The developer explicitly accepts a flagged item as-is** → state that
-  explicitly in the progress file's note (or equivalent), set
-  `steps.warden.checkpoint` to `approved`, and proceed to "Record
-  completion" below — an accepted flag is not the same as a fix, and
-  does not re-enter the cycle.
+developer's next message, apply exactly one of the three outcomes in
+`references/warden-checkpoint.md` (approve a clean review; reset and
+re-enter the fix cycle at Artificer; or record an explicit accept-as-is).
 
 **Record completion.** Once Warden's Checkpoint clears (clean-and-
 approved, or explicitly-accepted-as-is — never merely "Warden's review
@@ -218,21 +168,7 @@ came back"), set this feature's `.quest-progress.json` entry `status` to
 done`. Write the progress file.
 
 ## Ending the turn
-This skill introduces no new pause *mechanism* (AI/Agents Guild,
-"Orchestration model — three Quest-phase skills") — every Checkpoint
-above is the same "present, then end the turn" pattern — but it now
-applies after each of the four agents (and after each pass through the
-fix-retry cycle), not once at the very end. Resuming mid-feature (e.g.
-if Artificer's implementation spans multiple sessions, or a Checkpoint
-is still pending) follows the same "Resuming" discipline `/quest-embark`
-uses: re-read `.quest-progress.json`, find this feature's entry, locate
-the first `steps.<agent>` that isn't `{ "status": "done", "checkpoint":
-"approved" }`, and continue exactly there — delegating to that agent if
-its `status` is still `pending`, or re-presenting its already-finished
-output fresh (per `/quest-embark`'s same "a `/clear` or a new session
-wipes the developer's context too" caution) if its `status` is `done`
-but its `checkpoint` is still `pending` — rather than re-deriving what's
-left from conversation memory.
+See `references/feature-argument-and-turn-end.md`.
 
 ## Respecting gates that live inside the subagents
 Same rule as `/quest-embark`: this skill's own gates are the per-agent

@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.13** (2026-12-01) — "Size limits for agent-read markdown": new
+  row for skill reference files (200 lines), and archives are named
+  `<name>-archive.md` next to the active file.
 - **0.1.12** (2026-12-01) — Split into a core file (rules every agent
   needs on every task) plus six annexes in `guilds/ai-agents/`, listed
   in the core file's new "Annexes" section with when to read each. No
@@ -18,7 +21,7 @@
   a limit (move history out, split detail into annexes, archive
   resolved entries). Enforced by `guildhall check`.
   "Out of scope" 's token-budget gap now notes what this rule covers.
-  Evidence: `guild-proposals.md`, "Hard size limits for every markdown
+  Evidence: `guild-proposals-archive.md`, "Hard size limits for every markdown
   file agents read" (2026-12-01).
 - **0.1.10** (2026-08-30) — "Standard agent output locations" gained two
   rows for the Architecture Guild's new "External dependencies —

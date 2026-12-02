@@ -19,6 +19,7 @@ longer lines). Blank lines count.
 | Guild annex (`guilds/<id>/<annex>.md`, linked from the core file) | 200 |
 | Agent template (`templates/claude/agents/*.md`) | 120 |
 | Skill (`templates/claude/skills/*/SKILL.md`) | 200 |
+| Skill reference file (`templates/claude/skills/*/references/*.md`) | 200 |
 | ADR (`docs/adr/NNNN-short-title.md`) | 80 |
 | `CHANGELOG.md`, active part | 300 |
 | `guild-proposals.md`, `process-gaps.md`, active entries | 200 each |
@@ -37,7 +38,8 @@ never by dropping a rule or cramming text:
   agent reads an annex only when its task needs it. A skill does the
   same with reference files next to its `SKILL.md`.
 - **Resolved entries are archived.** Accepted, rejected or closed
-  entries move to an archive file next to the active one, which agents
+  entries move to `<name>-archive.md` next to the active file (e.g.
+  `CHANGELOG-archive.md`, `guild-proposals-archive.md`), which agents
   don't read by default and which has no limit.
 > Enforcement: automated (custom) — `guildhall check` fails when any
 > file exceeds its line limit or the line-width limit, in guildhall and

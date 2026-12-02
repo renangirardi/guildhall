@@ -32,8 +32,8 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.18`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.3`**, CLI (`package.json`) **`0.5.0`**.
+  **`0.1.19`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.4`**, CLI (`package.json`) **`0.5.1`**.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
