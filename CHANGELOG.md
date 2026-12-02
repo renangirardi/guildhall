@@ -11,6 +11,24 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.21] - 2026-12-01
+
+### Added
+- **Code Style Guild** — new rule "File size, function size and module
+  boundaries": source files at most 300 lines, functions at most 50
+  (test files exempt from the function limit), enforced by ESLint
+  `max-lines` / `max-lines-per-function`; `dependency-cruiser` forbids
+  circular imports and `/lib` importing from `/components` or `/app`.
+  Exact config in new annex `guilds/code-style/lint-config.md`.
+
+### Changed
+- **Architecture Guild** (`0.1.13` → `0.1.14`) — "Separation of
+  concerns" enforcement points to the new blocking `lib-stays-pure`
+  rule instead of an agent-review-only flag (cross-guild sync).
+
+The CI step for `depcruise` is added to the Ops/Infra Guild in a later
+step of the same change (ADR 0008).
+
 ## [0.1.20] - 2026-12-01
 
 ### Added

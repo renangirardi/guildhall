@@ -1,0 +1,67 @@
+# Code Style Guild — Lint config for size and boundaries
+
+> Annex of `guilds/code-style.md` (see its "Annexes" index). Read when:
+> scaffolding a Quest, or changing its ESLint or dependency-cruiser config.
+> A section cited as "above" or "below" may live in `guilds/code-style.md` or
+> another annex; its "Annexes" index says where.
+
+## ESLint
+Add these entries to the flat config (`eslint.config.mjs`) the scaffold
+generates, after `eslint-config-next` and before `eslint-config-prettier`:
+
+```js
+{
+  rules: {
+    "max-lines": ["error", { max: 300, skipBlankLines: true, skipComments: true }],
+    "max-lines-per-function": [
+      "error",
+      { max: 50, skipBlankLines: true, skipComments: true },
+    ],
+  },
+},
+{
+  files: ["**/*.test.*", "**/*.spec.*"],
+  rules: { "max-lines-per-function": "off" },
+},
+```
+
+Generated code stays in the config's `ignores` (e.g. the Prisma client
+output directory), so the limits apply only to code people and agents
+write.
+
+## dependency-cruiser
+Install `dependency-cruiser` as a dev dependency and commit
+`.dependency-cruiser.cjs` at the Quest root:
+
+```js
+module.exports = {
+  forbidden: [
+    {
+      name: "no-circular",
+      severity: "error",
+      from: {},
+      to: { circular: true },
+    },
+    {
+      name: "lib-stays-pure",
+      comment: "Architecture Guild, Separation of concerns",
+      severity: "error",
+      from: { path: "^lib/" },
+      to: { path: "^(components|app)/" },
+    },
+  ],
+  options: {
+    doNotFollow: { path: "node_modules" },
+    tsConfig: { fileName: "tsconfig.json" },
+  },
+};
+```
+
+And a script in `package.json`, which CI runs as its own step:
+
+```json
+"lint:deps": "depcruise lib components app --config .dependency-cruiser.cjs"
+```
+
+Folders that don't exist yet are dropped from the script until they do;
+`depcruise` fails on a missing path.

@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.14** (2026-12-01) — "Separation of concerns" enforcement now
+  points to the Code Style Guild's blocking `lib-stays-pure`
+  dependency-cruiser rule (was: flagged for agent review only).
 - **0.1.13** (2026-12-01) — Added "Codebase map and module granularity":
   every Quest keeps `docs/codemap.md` (format in new annex `codemap.md`);
   Loremaster writes it, Artificer keeps it current, Warden fails a stale

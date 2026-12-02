@@ -56,6 +56,8 @@ Rules needed only in specific situations live in `guilds/code-style/`; read
 an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
+- **`lint-config.md`** — scaffolding a Quest or changing its lint config.
+  Sections: "ESLint", "dependency-cruiser".
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 
@@ -85,6 +87,31 @@ Guild by name resolves to the file below.
   service.
 > Enforcement: automated — `eslint` + `prettier --check` in CI (Ops/Infra
 > Guild's pipeline, steps 4-5); both are in that Guild's blocking list.
+
+### File size, function size and module boundaries
+- A source file has at most **300 lines** and a function at most **50
+  lines**, blank lines and comments not counted. Test files are exempt
+  from the function limit (a `describe` block is a function), not from
+  the file limit. Generated files (e.g. the Prisma client) are ignored.
+- Module boundaries are checked with `dependency-cruiser`: no circular
+  imports, and `/lib` never imports from `/components` or `/app`
+  (Architecture Guild, "Separation of concerns").
+- Exact ESLint and dependency-cruiser config: annex `lint-config.md`.
+  Artificer adds both at the scaffold; they are never loosened to make
+  a change pass — a file over the limit is split by responsibility
+  (Architecture Guild, "Codebase map and module granularity").
+- **Why these numbers**: an agent reads a whole file to change it; a
+  300-line file fits in a read with room left for its callers, and a
+  50-line function can be reviewed at once. They match the markdown
+  limits' intent (AI/Agents Guild, "Size limits for agent-read
+  markdown"): keep every unit an agent reads small enough to read whole.
+- For a Quest not on the default stack, the same limits apply through
+  that stack's linter; the exact config is undefined until such a Quest
+  exists (see "Out of scope").
+> Enforcement: automated — ESLint `max-lines` / `max-lines-per-function`
+> run inside the existing blocking `eslint` CI step; `depcruise` as its
+> own blocking CI step (Ops/Infra Guild). Evidence: guildhall,
+> 2026-12-01 — no rule capped code size; developer decision (ADR 0008).
 
 ### Naming conventions
 - **Components**: PascalCase (`Calculator.tsx`), one component per file.

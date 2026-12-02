@@ -147,9 +147,10 @@ Business logic must live in `/lib`, never directly inside a UI component
   meaningful in the first place: coverage on pure functions is a real
   signal, coverage on rendering-heavy UI code is a much weaker one, which
   is why that Guild does not impose the same blanket threshold there.
-> Enforcement: automated (custom) — a dependency-cruiser rule forbidding
-> `/components` files from containing non-trivial computation (flagged
-> for agent review, not a hard block yet).
+> Enforcement: automated — `/lib` importing from `/components` or `/app`
+> fails the `lib-stays-pure` dependency-cruiser rule in CI (Code Style
+> Guild, "File size, function size and module boundaries"). Logic
+> written directly inside a component is still agent-reviewed (Warden).
 
 ### Codebase map and module granularity
 Every Quest, of any `type`, keeps `docs/codemap.md`: a short index of
