@@ -11,6 +11,33 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.15] - 2026-12-01
+
+### Changed
+- **AI/Agents Guild** (`0.1.10` → `0.1.11`) — added "Size limits for
+  agent-read markdown": a hard maximum line count for every markdown
+  file agents read (spec 400, Guild core 250, Guild annex 200, agent
+  template 120, skill 200, ADR 80, active changelog 300, active
+  `guild-proposals.md`/`process-gaps.md` 200 each,
+  `docs/integration-contract.md` 200, `docs/feature-backlog.md` and
+  `docs/codemap.md` 150 each), a 100-character line-width limit, and
+  how to get back under a limit without dropping rules. Enforced by
+  `guildhall check` (blocking, not advisory). Most current files exceed
+  these limits; later steps of the same change bring them back under.
+- **`bin/cli.js`** (`package.json` `0.3.0` → `0.4.0`) — new
+  `guildhall check [dir]` command: finds every markdown file in `dir`
+  (skipping `.git` and `node_modules`) whose path matches a row of the
+  size-limit table, reports files over their line limit or with lines
+  over 100 characters (counted in code points, so accented text isn't
+  over-counted), and exits 1 if any fail. The same path table covers
+  guildhall itself (`templates/claude/...`) and an installed Quest
+  (`.claude/...`). Guild annexes are expected at
+  `guilds/<id>/<annex>.md`; markdown matching no row (archives,
+  READMEs) is not checked.
+
+No agent-template or skill change in this entry, so
+`agentTemplatesVersion` is untouched.
+
 ## [0.1.14] - 2026-08-30
 
 ### Changed

@@ -354,6 +354,47 @@ convention.
 > location for output this table doesn't yet cover is a judgment call
 > until that row is filled in.
 
+### Size limits for agent-read markdown
+Every file below is loaded into an agent's context, often several at
+once, before the agent does any work. Without a hard cap these files
+only grow, so each type has a maximum line count, and every line in
+them is at most 100 characters (so the line cap can't be met by writing
+longer lines). Blank lines count.
+
+| File | Max lines |
+|---|---|
+| `docs/spec.md` (guildhall) | 400 |
+| Guild core file (`guilds/<id>.md`) | 250 |
+| Guild annex (`guilds/<id>/<annex>.md`, linked from the core file) | 200 |
+| Agent template (`templates/claude/agents/*.md`) | 120 |
+| Skill (`templates/claude/skills/*/SKILL.md`) | 200 |
+| ADR (`docs/adr/NNNN-short-title.md`) | 80 |
+| `CHANGELOG.md`, active part | 300 |
+| `guild-proposals.md`, `process-gaps.md`, active entries | 200 each |
+| `docs/integration-contract.md` | 200 |
+| `docs/feature-backlog.md`, `docs/codemap.md` | 150 each |
+
+The limits apply both in guildhall and inside every Quest that installs
+these files.
+
+When a file would exceed its limit, shrink it by moving content out,
+never by dropping a rule or cramming text:
+- **History leaves.** How or why a rule was adopted goes to an ADR or
+  `CHANGELOG.md`; the file keeps only the rule as it stands now.
+- **Detail splits.** A Guild keeps its rules in the core file and moves
+  long examples, schemas and rationale to annexes it links to, so an
+  agent reads an annex only when its task needs it. A skill does the
+  same with reference files next to its `SKILL.md`.
+- **Resolved entries are archived.** Accepted, rejected or closed
+  entries move to an archive file next to the active one, which agents
+  don't read by default and which has no limit.
+> Enforcement: automated (custom) — `guildhall check` fails when any
+> file exceeds its line limit or the line-width limit, in guildhall and
+> in an installed Quest, so it can gate a commit or CI run. Evidence:
+> guildhall, 2026-12-01 — `docs/spec.md` had reached 1143 lines and
+> this Guild 680; developer decision to make the limits blocking rather
+> than advisory.
+
 ### When to apply `agent-recommended, human-confirmed`
 The tag already appears twice — the Ops/Infra Guild's rollback and the
 Monitoring Guild's incident response — always in the same shape: an
@@ -551,8 +592,9 @@ Guild-authoring one — should include:
 ## Out of scope
 
 **Real gap, not a conscious decision:**
-- **Cost or token budget management** per agent — nothing here explains
-  why this was left out; it simply hasn't been addressed.
+- **Cost or token budget management** per agent — "Size limits for
+  agent-read markdown" above caps what an agent reads, but there is
+  still no budget for what an agent spends on a task.
 - **Arbitration when two agents' outputs conflict** (e.g. the Architect's
   design and the Data Guild's default disagree in a specific case) — no
   resolution rule is defined, and nothing states this was deliberate.
@@ -591,6 +633,15 @@ how good the classification tooling gets.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.11** (2026-12-01) — Added "Size limits for agent-read
+  markdown": a maximum line count per file type (spec, Guild core and
+  annex, agent template, skill, ADR, changelog, and the growing Quest
+  files), a 100-character line-width limit, and how to get back under
+  a limit (move history out, split detail into annexes, archive
+  resolved entries). Enforced by `guildhall check`.
+  "Out of scope" 's token-budget gap now notes what this rule covers.
+  Evidence: `guild-proposals.md`, "Hard size limits for every markdown
+  file agents read" (2026-12-01).
 - **0.1.10** (2026-08-30) — "Standard agent output locations" gained two
   rows for the Architecture Guild's new "External dependencies —
   mocking and the integration contract": Loremaster's

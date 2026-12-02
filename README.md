@@ -81,6 +81,17 @@ into an actual guild file is always manual — this command only surfaces
 proposals and process gaps for human review, per the master spec
 (section 6).
 
+Check that every markdown file agents read stays within its size limit
+(works on guildhall itself and on an installed Quest):
+
+```bash
+guildhall check ./my-quest
+```
+
+Exits with an error listing each file over its line limit or with lines
+over 100 characters — see `guilds/ai-agents.md`, "Size limits for
+agent-read markdown."
+
 ## Adding or editing a guild
 
 1. Edit or add a file under `guilds/`.

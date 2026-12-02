@@ -364,6 +364,75 @@ function cmdReviewProposals({ positional }) {
   }
 }
 
+// AI/Agents Guild, "Size limits for agent-read markdown". Paths are
+// relative to the checked directory, so the same table covers guildhall
+// itself (templates/claude/...) and an installed Quest (.claude/...).
+// Markdown files that match no pattern — archives, READMEs — are unchecked.
+const SIZE_LIMITS = [
+  { pattern: /^docs\/spec\.md$/, maxLines: 400 },
+  { pattern: /^guilds\/[^/]+\.md$/, maxLines: 250 },
+  { pattern: /^guilds\/[^/]+\/[^/]+\.md$/, maxLines: 200 }, // Guild annex
+  { pattern: /^(templates\/claude|\.claude)\/agents\/[^/]+\.md$/, maxLines: 120 },
+  { pattern: /^(templates\/claude|\.claude)\/skills\/[^/]+\/SKILL\.md$/, maxLines: 200 },
+  { pattern: /^docs\/adr\/[^/]+\.md$/, maxLines: 80 },
+  { pattern: /^CHANGELOG\.md$/, maxLines: 300 },
+  { pattern: /^(guild-proposals|process-gaps)\.md$/, maxLines: 200 },
+  { pattern: /^docs\/integration-contract\.md$/, maxLines: 200 },
+  { pattern: /^docs\/(feature-backlog|codemap)\.md$/, maxLines: 150 },
+];
+const MAX_LINE_WIDTH = 100;
+const CHECK_SKIP_DIRS = new Set([".git", "node_modules"]);
+
+function listMarkdownFiles(rootDir, relDir = "") {
+  const files = [];
+  for (const entry of fs.readdirSync(path.join(rootDir, relDir), { withFileTypes: true })) {
+    const rel = relDir ? `${relDir}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      if (!CHECK_SKIP_DIRS.has(entry.name)) files.push(...listMarkdownFiles(rootDir, rel));
+    } else if (entry.name.endsWith(".md")) {
+      files.push(rel);
+    }
+  }
+  return files;
+}
+
+function checkFile(rootDir, rel, maxLines) {
+  const content = fs.readFileSync(path.join(rootDir, rel), "utf-8");
+  const lines = content.replace(/\r?\n$/, "").split(/\r?\n/);
+  const problems = [];
+  if (lines.length > maxLines) {
+    problems.push(`${lines.length} lines (limit ${maxLines})`);
+  }
+  // Count code points, not UTF-16 units, so accented text isn't over-counted.
+  const wide = [];
+  lines.forEach((line, i) => {
+    if ([...line].length > MAX_LINE_WIDTH) wide.push(i + 1);
+  });
+  if (wide.length > 0) {
+    const shown = wide.slice(0, 10).join(", ") + (wide.length > 10 ? ", ..." : "");
+    problems.push(`${wide.length} line(s) over ${MAX_LINE_WIDTH} chars: ${shown}`);
+  }
+  return problems;
+}
+
+function cmdCheck({ positional }) {
+  const rootDir = path.resolve(positional[0] || ".");
+  let checked = 0;
+  let failed = 0;
+  for (const rel of listMarkdownFiles(rootDir).sort()) {
+    const limit = SIZE_LIMITS.find((l) => l.pattern.test(rel));
+    if (!limit) continue;
+    checked++;
+    const problems = checkFile(rootDir, rel, limit.maxLines);
+    if (problems.length === 0) continue;
+    failed++;
+    console.log(`FAIL ${rel}`);
+    problems.forEach((p) => console.log(`     ${p}`));
+  }
+  console.log(`\n${checked} file(s) checked, ${failed} over a limit.`);
+  if (failed > 0) process.exit(1);
+}
+
 function main() {
   const { command, positional, flags } = parseArgs(process.argv.slice(2));
 
@@ -376,6 +445,9 @@ function main() {
       break;
     case "review-proposals":
       cmdReviewProposals({ positional, flags });
+      break;
+    case "check":
+      cmdCheck({ positional, flags });
       break;
     default:
       console.log(
@@ -391,6 +463,9 @@ function main() {
           "  guildhall review-proposals [quest-dir...]",
           "    prints guild-proposals.md and process-gaps.md from each Quest,",
           "    in separate sections",
+          "  guildhall check [dir]",
+          "    fails if any agent-read markdown file exceeds its size limit",
+          "    (guilds/ai-agents.md, \"Size limits for agent-read markdown\")",
         ].join("\n")
       );
       process.exit(command ? 1 : 0);
