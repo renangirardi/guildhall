@@ -121,7 +121,9 @@ explicit request for changes that routes back to the agent that needs to
 redo something (which may be the one that just finished, or an earlier
 one, if the issue traces upstream). Never inferred from silence or from
 the developer moving on to a different topic — the same standing rule
-every Checkpoint in this project already carries.
+every Checkpoint in this project already carries. An approval also
+flips any `Proposed` ADR that agent wrote to `Accepted` (Documentation
+Guild, "ADR format").
 
 **Each step's own state, not a retry history**: a step's `status`/
 `checkpoint` pair (schema below) reflects that agent's most recent pass

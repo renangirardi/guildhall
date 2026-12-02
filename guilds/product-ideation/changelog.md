@@ -5,6 +5,11 @@
 > A section cited as "above" or "below" may live in `guilds/product-ideation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.13** (2026-12-02) — A Feature Brief has its own Checkpoint (the
+  stale "no Checkpoint of its own" line is gone). Feature Brief Mode
+  drafts bounded open calls with proposed defaults instead of asking
+  first. New rule "Amending an approved Quest Brief from a
+  `/quest-forge` Checkpoint" closes that real gap. From storva.
 - **0.1.12** (2026-12-01) — Split into a core file (rules for both of
   Herald's modes) plus four annexes in `guilds/product-ideation/`,
   listed in the core file's new "Annexes" section. No rule changed.

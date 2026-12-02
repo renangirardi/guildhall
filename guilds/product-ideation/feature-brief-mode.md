@@ -58,6 +58,14 @@ would be overkill for a one-line feature request.
   - It's open-ended enough that a meaningful "Out of scope" section for
     just that feature can't be written without Herald unilaterally
     picking an iteration boundary the developer never stated.
+- **Feature Brief Mode drafts with proposed defaults** for every other
+  open product call — e.g. an architecture item tagged
+  `[REVISIT: <feature>]` — whose alternatives are few and bounded: it
+  picks one, writes the Brief on it, and lists each such call under
+  "Open questions / assumptions" with the alternatives it set aside.
+  The Feature Brief's own Checkpoint is where the developer confirms or
+  overrides them, so asking first would only add a second pause.
+  Evidence: storva, `/quest-forge pwa-offline-shell`, 2026-12.
   `type` itself is never asked here — it's already settled by Vision
   Mode's intake round (see "`type` as a default to confirm" below, which
   applies unchanged regardless of mode).
@@ -79,3 +87,27 @@ would be overkill for a one-line feature request.
 > actually happened before the Brief was drafted, checkable at Herald's
 > own Checkpoint (AI/Agents Guild, "Per-agent Checkpoints") by whether
 > the developer recalls being asked.
+
+## Amending an approved Quest Brief from a `/quest-forge` Checkpoint
+When the developer, at a Checkpoint inside `/quest-forge`, decides a
+change to something the approved Quest Brief states (its Scope, an
+app-level acceptance criterion), the Quest Brief is edited in place in
+the same change as the Feature Brief:
+- The amended text carries an inline note naming the Checkpoint that
+  decided it (`/quest-forge <slug>`, <agent>, <date>) and quoting the
+  wording it replaced.
+- If the point was listed under the Quest Brief's "Open questions /
+  assumptions", that entry says it was resolved there.
+- The matching `docs/feature-backlog.md` entry is updated in the same
+  change, if its description no longer holds.
+- No ADR, unless the change is also architectural (Documentation Guild,
+  "ADR format"). `/quest-embark` is not re-run: the Checkpoint that
+  decided the change is already the human approval.
+
+Only a change the developer decided counts; Herald never amends the
+Quest Brief on its own initiative — it proposes the change under the
+Feature Brief's "Open questions / assumptions" instead.
+Evidence: storva, `/quest-forge workout-session`, 2026-12.
+> Enforcement: agent-reviewed — the Checkpoint that presents the
+> amended Quest Brief is the backstop: a Quest Brief edit with no
+> Checkpoint note is sent back before approval.

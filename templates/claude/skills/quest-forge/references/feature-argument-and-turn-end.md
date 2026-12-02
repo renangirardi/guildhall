@@ -24,8 +24,10 @@ This skill introduces no new pause *mechanism* (AI/Agents Guild,
 "Orchestration model — three Quest-phase skills") — every Checkpoint
 above is the same "present, then end the turn" pattern — but it now
 applies after each of the four agents (and after each pass through the
-fix-retry cycle), not once at the very end. Resuming mid-feature (e.g.
-if Artificer's implementation spans multiple sessions, or a Checkpoint
+fix-retry cycle), not once at the very end. When a Checkpoint is
+approved, any `Proposed` ADR that agent wrote becomes `Accepted` with
+its confirmation line (Documentation Guild, "ADR format").
+Resuming mid-feature (e.g. if Artificer's implementation spans multiple sessions, or a Checkpoint
 is still pending) follows the same "Resuming" discipline `/quest-embark`
 uses: re-read `.quest-progress.json`, find this feature's entry, locate
 the first `steps.<agent>` that isn't `{ "status": "done", "checkpoint":

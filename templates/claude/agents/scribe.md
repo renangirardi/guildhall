@@ -45,7 +45,8 @@ write them retroactively.
    (`web-app` only, pointer to `docs/accessibility.md`). Link, never
    restate, the Quest Brief.
 2. **Consistency checks**: ADRs numbered without gaps or duplicates and
-   with a valid status; incident docs in the Guild's format;
+   with a valid status (an `Accepted` ADR carries its confirmation
+   line); incident docs in the Guild's format;
    `docs/codemap.md` still listing the modules the README mentions.
 3. **Size limits**: run `guildhall check .`. A file over its limit gets
    its resolved entries archived to `<name>-archive.md` (e.g. `done`

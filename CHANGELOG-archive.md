@@ -5,6 +5,64 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.17] - 2026-12-01
+
+### Changed
+- **Product/Ideation Guild** (`0.1.11` → `0.1.12`) — split into a core
+  file (`guilds/product-ideation.md`, 595 → 220 lines: both modes,
+  verifiable acceptance criteria, explicit out-of-scope, too-vague
+  ideas) plus four annexes in `guilds/product-ideation/`:
+  `vision-mode.md`, `feature-brief-mode.md`, `scope-and-maturity.md`,
+  `changelog.md`. No rule changed.
+- **AI/Agents Guild** annexes (no version change) — every annex header
+  of both split Guilds now says that a section cited as "above" or
+  "below" may live in the core file or another annex, and to use the
+  core file's "Annexes" index to find it.
+
+## [0.1.16] - 2026-12-01
+
+### Changed
+- **AI/Agents Guild** (`0.1.11` → `0.1.12`) — split into a core file
+  (`guilds/ai-agents.md`, 731 → under 200 lines) plus six annexes in
+  `guilds/ai-agents/`: `orchestration.md`, `quest-progress-schema.md`,
+  `output-locations.md`, `proposals-and-gaps.md`,
+  `guild-maintenance.md`, `changelog.md`. The core file's "Annexes"
+  section says when each is read and which named sections it holds, so
+  existing references by section name still resolve. No rule changed.
+- **`bin/cli.js`** (`package.json` `0.4.0` → `0.5.0`) — `init` and
+  `update` now install a Guild's annex directory (`guilds/<id>/`)
+  alongside its core file; `update` replaces the directory wholesale so
+  annexes removed upstream don't linger in the Quest.
+
+## [0.1.15] - 2026-12-01
+
+### Changed
+- **AI/Agents Guild** (`0.1.10` → `0.1.11`) — added "Size limits for
+  agent-read markdown": a hard maximum line count for every markdown
+  file agents read (spec 400, Guild core 250, Guild annex 200, agent
+  template 120, skill 200, ADR 80, active changelog 300, active
+  `guild-proposals.md`/`process-gaps.md` 200 each,
+  `docs/integration-contract.md` 200, `docs/feature-backlog.md` and
+  `docs/codemap.md` 150 each), a 100-character line-width limit, and
+  how to get back under a limit without dropping rules. Enforced by
+  `guildhall check` (blocking, not advisory). Most current files exceed
+  these limits; later steps of the same change bring them back under.
+- **`bin/cli.js`** (`package.json` `0.3.0` → `0.4.0`) — new
+  `guildhall check [dir]` command: finds every markdown file in `dir`
+  (skipping `.git` and `node_modules`) whose path matches a row of the
+  size-limit table, reports files over their line limit or with lines
+  over 100 characters (counted in code points, so accented text isn't
+  over-counted), and exits 1 if any fail. The same path table covers
+  guildhall itself (`templates/claude/...`) and an installed Quest
+  (`.claude/...`). Guild annexes are expected at
+  `guilds/<id>/<annex>.md`; markdown matching no row (archives,
+  READMEs) is not checked.
+
+No agent-template or skill change in this entry, so
+`agentTemplatesVersion` is untouched.
+
+Older entries (`0.1.14` and earlier): `CHANGELOG-archive.md`.
+
 ## [0.1.14] - 2026-08-30
 
 ### Changed

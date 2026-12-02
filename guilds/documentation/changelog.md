@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/documentation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.14** (2026-12-02) — "ADR format": an agent-written ADR starts
+  `Proposed` and becomes `Accepted`, with a confirmation line, only
+  when the developer approves its Checkpoint. From storva.
 - **0.1.13** (2026-12-01) — Split into a core file plus annexes in
   `guilds/documentation/`, listed in the core file's new "Annexes" section. No
   rule changed. Evidence: the file was over the 250-line limit.

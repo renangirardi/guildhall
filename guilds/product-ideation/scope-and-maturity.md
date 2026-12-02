@@ -8,23 +8,11 @@
 ## Out of scope
 
 **Real gap, not a conscious decision:**
-- **Amending a Quest Brief after its Checkpoint approval** — the
-  Documentation Guild's ADR rule assumes a Brief is settled "at or before
-  the Checkpoint" that closes `/quest-embark`, but no Guild, including
-  this one, defines what happens when a later `/quest-forge` or
-  `/quest-ship` invocation surfaces a needed change to the Quest Brief
-  itself — a missed piece of the app's vision, an app-level acceptance
-  criterion that turns out to be wrong. This is narrower than it was
-  under the old flow, since feature-level detail no longer lives in the
-  Quest Brief at all (it lives in `docs/features/<slug>.md`, which each
-  `/quest-forge` invocation is free to write fresh), but the gap for the
-  Quest Brief's own vision-level content is real and still open. Whether
-  amending it requires re-running `/quest-embark`'s Checkpoint, is
-  captured as an ADR instead (Documentation Guild), or is simply edited
-  in place isn't decided anywhere yet. No real Quest built with the full
-  flow has hit this case yet (master spec, section 1); worth a
-  `guild-proposals.md` entry once one does, not guessed at here with
-  nothing to validate it against.
+- **Amending a Quest Brief from `/quest-ship`** — amending it from a
+  `/quest-forge` Checkpoint is now a rule ("Amending an approved Quest
+  Brief from a `/quest-forge` Checkpoint"); no real Quest has needed a
+  vision-level change surfaced at deploy time yet. Worth a
+  `guild-proposals.md` entry once one does.
 
 **Conscious minimum-scope decisions**, by contrast — deliberately not yet
 covered:

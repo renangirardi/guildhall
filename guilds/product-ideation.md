@@ -41,10 +41,9 @@ Architecture Guild to close, not this one.
 
 Consulted by Herald when drafting either brief, and by the developer at
 `/quest-embark`'s Checkpoint as the standard the Quest Brief is read
-against before it's approved. A Feature Brief has no Checkpoint of its
-own — see the AI/Agents Guild's "Orchestration model — three Quest-phase
-skills" for why: its review happens through Warden inside the same
-`/quest-forge` invocation, not a human pause.
+against before it's approved. A Feature Brief gets its own Checkpoint,
+right after Herald inside `/quest-forge` (AI/Agents Guild, "Per-agent
+Checkpoints"), before Artificer implements anything.
 
 ## Rules
 
@@ -61,7 +60,8 @@ below.
   not a decision made from scratch".
 - **`feature-brief-mode.md`** — Feature Brief Mode (`/quest-forge`).
   Sections: "Feature Brief format — Feature Brief Mode's output",
-  "Herald's authority: what it infers versus what it asks".
+  "Herald's authority: what it infers versus what it asks", "Amending
+  an approved Quest Brief from a `/quest-forge` Checkpoint".
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 - **`changelog.md`** — this Guild's version history.

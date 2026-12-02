@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.16** (2026-12-02) — "Per-agent Checkpoints": an approval also
+  flips the agent's `Proposed` ADRs to `Accepted` (Documentation
+  Guild, "ADR format").
 - **0.1.15** (2026-12-01) — `.quest-progress.json` schema gains
   `features[].baseline` (suite result at the start of `/quest-forge`);
   escaped regressions are always logged in `process-gaps.md`. Both from

@@ -67,7 +67,9 @@ if the two ever disagree). As each agent finishes, set its
 `steps.<agent>.status` to `done` and present its Checkpoint; only set
 `steps.<agent>.checkpoint` to `approved` once the developer actually
 approves that specific Checkpoint — never earlier, never for an agent
-that hasn't run yet. Set `foundation.status` to `done` and
+that hasn't run yet. On that approval, any `Proposed` ADR the agent
+wrote becomes `Accepted` with its confirmation line (Documentation
+Guild, "ADR format"). Set `foundation.status` to `done` and
 `foundation.completedAt` to now only once **all three** entries in
 `foundation.steps` read `{ "status": "done", "checkpoint": "approved" }`
 — that's Artificer's Checkpoint, not Artificer merely finishing.

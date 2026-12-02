@@ -157,6 +157,13 @@ same decision can warrant both — write the ADR for this Quest's record,
 and separately apply the generalization test to decide if it also belongs
 in the proposal log.
 
+An ADR an agent writes starts as `Proposed`: no agent marks its own
+decision `Accepted`. When the developer approves the Checkpoint that
+covers it, the orchestrating skill sets it to `Accepted` and adds one
+line under Status: "Confirmed by the developer at <skill, agent>
+Checkpoint, <date>." An ADR never says `Accepted` while it is still
+waiting for that review.
+
 Format, stored at `/docs/adr/NNNN-short-title.md` (zero-padded sequential
 number, e.g. `0001-use-sqlite-for-cache.md`):
 ```markdown
@@ -177,7 +184,9 @@ Proposed | Accepted | Superseded by ADR-000X
 > Enforcement: agent-reviewed for whether a given decision clears the
 > bar above; automated (custom) for file placement and sequential
 > numbering (a script checks `/docs/adr/` files are numbered without
-> gaps or duplicates).
+> gaps or duplicates). The `Proposed` → `Accepted` flip is
+> agent-reviewed: Scribe flags an `Accepted` ADR with no confirmation
+> line.
 
 ### Code documentation
 This Guild does not introduce a separate commenting policy — it applies
