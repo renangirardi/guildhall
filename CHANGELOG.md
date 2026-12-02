@@ -11,6 +11,24 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.22] - 2026-12-01
+
+### Added
+- **Testing/QA Guild** (`0.1.1` → `0.1.2`) — new rule "Regression
+  prevention": full suite before every closing Checkpoint and before
+  deploy; a baseline recorded at the start of `/quest-forge`; existing
+  tests never edited to pass without a justifying Feature Brief line;
+  bug fixes start with a failing test; impact analysis from
+  `docs/codemap.md`; acceptance criteria become permanent tests;
+  escaped regressions go to `process-gaps.md`. Procedure and the
+  Checkpoint report format in new annex `guilds/testing-qa/regression.md`.
+  Purpose now names the three-phase skills instead of retired steps.
+
+### Changed
+- **AI/Agents Guild** (`0.1.14` → `0.1.15`) — `.quest-progress.json`
+  schema gains `features[].baseline`; "Logging a `process-gaps.md`
+  entry" says escaped regressions are always logged (cross-guild sync).
+
 ## [0.1.21] - 2026-12-01
 
 ### Added

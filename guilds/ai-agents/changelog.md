@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.15** (2026-12-01) — `.quest-progress.json` schema gains
+  `features[].baseline` (suite result at the start of `/quest-forge`);
+  escaped regressions are always logged in `process-gaps.md`. Both from
+  the Testing/QA Guild's "Regression prevention" (cross-guild sync).
 - **0.1.14** (2026-12-01) — Annex `output-locations.md`: new entry for
   `docs/codemap.md` (Loremaster first, then Artificer). Evidence: ADR 0008.
 - **0.1.13** (2026-12-01) — "Size limits for agent-read markdown": new

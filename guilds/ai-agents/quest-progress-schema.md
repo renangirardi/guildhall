@@ -45,6 +45,11 @@ phase/feature/deploy involves, individually:
       "brief": "docs/features/password-reset.md",
       "status": "in-progress",
       "forgedAt": "2026-08-24T00:00:00Z",
+      "baseline": {
+        "recordedAt": "2026-08-24T00:00:00Z",
+        "passing": 42,
+        "failing": []
+      },
       "steps": {
         "herald": { "status": "done", "checkpoint": "approved" },
         "artificer": { "status": "done", "checkpoint": "approved" },
@@ -85,6 +90,11 @@ phase/feature/deploy involves, individually:
   as `foundation` — only reaches `done` once every entry in that
   feature's own `steps` reaches `{ "status": "done", "checkpoint":
   "approved" }`.
+- **`features[].baseline`** — written by `/quest-forge` before Herald
+  runs: the full suite's result at that moment (`passing` count, ids of
+  `failing` tests). Never rewritten by a later pass of the same run; a
+  test passing here and failing later is a regression (Testing/QA Guild,
+  "Regression prevention").
 - **`deploys`** — an array, one entry appended per `/quest-ship`
   invocation. Top-level `checkpoint` is the pre-deploy *scope* Checkpoint
   — approving which features go in *before* Quartermaster acts — kept

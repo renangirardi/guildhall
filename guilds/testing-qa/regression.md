@@ -1,0 +1,63 @@
+# Testing/QA Guild — Regression procedure
+
+> Annex of `guilds/testing-qa.md` (see its "Annexes" index). Read when:
+> running `/quest-forge` or `/quest-ship`, writing tests, or reviewing.
+> A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
+> another annex; its "Annexes" index says where.
+
+## Recording the baseline
+At the start of `/quest-forge`, before Herald runs:
+1. Run the full suite once (`npm test` or the Quest's equivalent, with
+   the JSON reporter where the runner has one, e.g.
+   `vitest run --reporter=json`).
+2. Write `features[].baseline` in `.quest-progress.json`:
+   `recordedAt`, `passing` (count) and `failing` (ids of failing tests,
+   as `<file> > <test name>`).
+3. If `failing` is not empty, tell the developer before Herald starts:
+   the feature begins on a red suite, and those failures are not this
+   feature's regressions. The developer decides whether to fix them
+   first.
+On the first `/quest-forge` of a Quest the suite may be empty; record
+`passing: 0` and move on.
+
+## Classifying a failure
+For every test failing when the suite runs before a Checkpoint:
+- **Already failing** — its id is in `baseline.failing`. Report it, but
+  it doesn't block this feature unless this feature was meant to fix it.
+- **New test failing** — the test didn't exist at baseline (added in
+  this run; check with `git diff` against the baseline commit). Normal
+  red-green work; it blocks until fixed.
+- **Regression** — the test existed at baseline and wasn't in
+  `failing`. Always blocks. Artificer fixes the code, not the test
+  (rule 3), unless the Feature Brief changed the expected behavior.
+
+## Reporting at the Checkpoint
+Every Checkpoint from Artificer on opens with one block:
+
+```markdown
+**Suite**: 47 passing, 1 failing (baseline: 42 passing, 0 failing)
+- Regressions: `lib/cart.test.ts > applies discount once` — <cause>
+- New tests failing: none
+- Already failing: none
+- Existing tests changed: `lib/price.test.ts > rounds half up` —
+  Feature Brief "Rounding", line 3: totals now round half-even
+- Impact list reviewed: `lib/pricing/`, `lib/cart/` (depends on pricing)
+```
+
+A Checkpoint whose block shows a regression, or an existing-test change
+without a justifying Brief line, cannot be approved.
+
+## Acceptance criteria to tests
+Sentinel lists, in its Checkpoint summary, each acceptance criterion of
+the Feature Brief next to the test that covers it. A criterion with no
+test is a gap Warden flags. Those tests are never deleted when a later
+feature lands; if a later Brief supersedes a criterion, that Brief says
+so and the test changes under rule 3.
+
+## Escaped regressions
+When a regression is found after its feature was marked `done` (by the
+developer, in production, or by a later run's suite), the agent that
+finds it:
+1. Adds a failing test that reproduces it (rule 4), then the fix.
+2. Logs a `process-gaps.md` entry naming which rule should have caught it
+   and why it didn't.

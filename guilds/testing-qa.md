@@ -5,11 +5,21 @@
 
 ## Purpose
 Defines how a Quest is tested: framework, file organization, minimum
-coverage, and what counts as a good enough test. Consulted by the QA agent
-when generating tests (development flow step 7) and by the Reviewer agent
-during code review (step 8), ahead of the pre-deploy Checkpoint (step 9).
+coverage, what counts as a good enough test, and how regressions are
+prevented. Consulted by Sentinel when writing tests and by Warden when
+reviewing, both inside each `/quest-forge` run, and by `/quest-ship`
+before it deploys.
 
 ## Rules
+
+### Annexes
+Rules needed only in specific situations live in `guilds/testing-qa/`;
+read an annex when its trigger applies.
+
+- **`regression.md`** — running `/quest-forge` or `/quest-ship`, writing
+  tests, or reviewing. Sections: "Recording the baseline", "Classifying
+  a failure", "Reporting at the Checkpoint", "Acceptance criteria to
+  tests", "Escaped regressions".
 
 ### Default framework
 - Vitest is the standard test runner and assertion library for all Quests.
@@ -121,6 +131,42 @@ A test is good enough when it satisfies all of the following:
   say what broke without needing to open the source file.
 > Enforcement: agent-reviewed.
 
+### Regression prevention
+Every feature must leave every earlier feature working. Procedure,
+report format and examples: annex `regression.md`.
+1. **Full suite before every Checkpoint that closes work** — the whole
+   suite, not just the new feature's tests, runs before each
+   `/quest-forge` Checkpoint from Artificer on, and before `/quest-ship`
+   deploys. Any failure blocks the Checkpoint from being approved.
+2. **Baseline at the start of `/quest-forge`** — before Herald runs, the
+   skill records the suite's result in `.quest-progress.json`
+   (`features[].baseline`). A test that existed and passed at baseline
+   and fails now is a **regression**, reported apart from new tests.
+3. **Existing tests are not edited to pass** — Artificer never changes
+   or deletes an existing test to make it pass. When a Feature Brief
+   genuinely changes expected behavior, the test change is listed at
+   the Checkpoint with the Brief line that justifies it.
+4. **Bug fixes start with a failing test** — one that reproduces the bug
+   and fails before the fix, and stays in the suite after it.
+5. **Impact analysis before implementing** — Artificer lists the modules
+   it will touch and the modules that depend on them, from
+   `docs/codemap.md` (Architecture Guild). Warden reviews that whole
+   list, not only the new code.
+6. **Acceptance criteria become permanent tests** — each criterion of a
+   delivered Feature Brief maps to at least one test that stays in the
+   suite; Sentinel names the test for each criterion.
+7. **Escaped regressions are logged** — a regression found after a
+   feature was marked `done` gets a `process-gaps.md` entry (AI/Agents
+   Guild, "Logging a `process-gaps.md` entry") plus a test per rule 4.
+- Automated gates outside the skills (pre-push hook, CI, coverage that
+  may not drop, contract tests against mocks) belong to the Ops/Infra
+  Guild.
+> Enforcement: agent-reviewed (Warden at every `/quest-forge` review;
+> the skills block the Checkpoint on a red suite). CI makes rule 1
+> automated for anything pushed (Ops/Infra Guild). Evidence: guildhall,
+> 2026-12-01 — no Guild or template mentioned regressions; developer
+> decision accepting all rules (ADR 0008).
+
 ## Out of scope
 
 **Real gap, not a conscious decision:**
@@ -167,6 +213,9 @@ test, not just detecting its existence — ever does.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.2** (2026-12-01) — Added "Regression prevention" (seven rules) and
+  annex `regression.md`; Purpose now names the three-phase skills.
+  Evidence: ADR 0008.
 - **0.1.1** (2026-08-25) — Added the `vite-tsconfig-paths` plugin and the
   explicit `afterEach(() => cleanup())` requirement to "Default
   framework" for web-app Quests. Evidence: calculator-quest, step 7

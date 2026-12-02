@@ -62,6 +62,10 @@ is effectively lost the moment the Quest moves past that step.
   incident. Folding the second question into the first would force
   every real-but-out-of-scope finding through a generalization test it
   was never trying to pass.
+- **Escaped regressions are always logged**: a regression found after
+  its feature was marked `done` (Testing/QA Guild, "Regression
+  prevention", rule 7) gets an entry regardless of the agent's scope
+  conclusion, naming the rule that should have caught it.
 - **Not yet decided**: whether an entry needs a severity tag (e.g.
   distinguishing an incident-shaped finding from a low-stakes note) is
   explicitly left open, to be revisited once the mechanism has seen real
