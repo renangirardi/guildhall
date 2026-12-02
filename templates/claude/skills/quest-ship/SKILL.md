@@ -34,11 +34,6 @@ are the newer kind — approving Quartermaster's and Scribe's completed
 work, each in turn, before the next step proceeds or this run's `deploys`
 entry is considered finished.
 
-**Known gap (being fixed)**: the subagent templates in
-`.claude/agents/` still describe the retired step-numbered flow. When
-delegating, brief each subagent explicitly in this skill's terms (named
-below). Tracked in guildhall: ADR 0008 and `guild-proposals-archive.md`.
-
 ## Prerequisites
 Same three-file expectation as the other two skills, for the
 `quartermaster` and `scribe` subagent templates at
@@ -110,7 +105,8 @@ that's this Quest's type, say so, set `steps.quartermaster.status` to
 `done` with a note that there was no real deploy target, and still
 present Quartermaster's own Checkpoint below before moving to Scribe —
 see "Recording the deploy" for what the empty-deploy case looks like.
-Otherwise, Quartermaster verifies every blocking check, deploys, and
+Otherwise, Quartermaster runs the full suite (a regression blocks the
+deploy), verifies every blocking check, deploys, and
 begins post-deploy monitoring exactly as its own template already
 describes. On completion, set `steps.quartermaster.status` to `done`,
 write the progress file, and proceed to Quartermaster's own Checkpoint

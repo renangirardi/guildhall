@@ -47,11 +47,6 @@ skill's only job is: know what comes next, hand off to the right agent
 with the right context, record what happened, and stop cleanly at every
 Checkpoint it owns — three of them now, not one.
 
-**Known gap (being fixed)**: the subagent templates in
-`.claude/agents/` still describe the retired step-numbered flow. When
-delegating, brief each subagent explicitly in this skill's terms (named
-below). Tracked in guildhall: ADR 0008 and `guild-proposals-archive.md`.
-
 ## How a Checkpoint actually "pauses" — read this before anything else
 Read `references/checkpoints-and-progress.md` in full before acting, on
 every invocation: it defines how a Checkpoint pauses (it ends your
@@ -82,25 +77,15 @@ See `references/checkpoints-and-progress.md`.
 doing anything else — this is not an agent invocation, just the
 developer's own message.
 
-**Herald — Vision Mode.** Delegate to the `herald` subagent. Brief it
-explicitly, in your delegation, that it is running in **Vision Mode**
-(Product/Ideation Guild, "Herald's two modes: Vision Mode and Feature
-Brief Mode") — its own template text still describes a single-mode,
-step-numbered Herald and hasn't been updated for this distinction yet
-(see "Known gap" above). Also brief it explicitly, every time, that
-before drafting anything it must run the Product/Ideation Guild's
-"Vision Mode intake — a fixed round of questions before drafting": ask
-the developer all six points (problem/audience, type, v1 boundaries,
-definition of done, known constraints, explicit non-goals) as a single
-short numbered list, then end your turn and wait for the developer's
-answers before Herald writes a single line of `docs/quest-brief.md` or
-`docs/feature-backlog.md` — herald.md's own text still says "never a
-full intake form," which described the old ambiguity-only default this
-Guild rule now supersedes for Vision Mode specifically; this delegation
-brief is what overrides that stale line until the template itself is
-rewritten (same known gap as above). Once the developer answers, resume
-in the same reply. In Vision Mode Herald produces *two* files in the
-same invocation, per that Guild's rules:
+**Herald — Vision Mode, intake.** Delegate to `herald` in **Vision
+Mode** with the developer's idea. Without answers in the delegation it
+returns only the six intake questions (Product/Ideation Guild, "Vision
+Mode intake"). Relay them to the developer as one numbered list and
+**end your turn** — nothing is drafted yet.
+
+**Herald — Vision Mode, drafting.** On the developer's answers, delegate
+to `herald` again in Vision Mode with the idea and the answers. It
+produces two files:
 - `docs/quest-brief.md` — deliberately incomplete: overall vision,
   `type`, general app-level acceptance criteria, no feature-by-feature
   detail ("Quest Brief format — Vision Mode's output").
@@ -141,9 +126,10 @@ and proceed to Loremaster's own Checkpoint below — do not proceed to
 Artificer in the same reply.
 
 **Checkpoint (Loremaster).** Present a short summary of
-`docs/architecture.md` (point at the file, don't re-paste it), flag any
-deviation from the Architecture/Data Guild defaults Loremaster called
-out (including any extensibility risk it flagged for later revisiting),
+`docs/architecture.md` and the planned modules in `docs/codemap.md`
+(point at the files, don't re-paste them), flag any deviation from the
+Architecture/Data Guild defaults Loremaster called out (including any
+extensibility risk it flagged for later revisiting),
 note `foundation.steps.loremaster.checkpoint` as `pending`, write the
 progress file, and **end your turn**. On the developer's next message: if
 they approve, set that field to `approved` and proceed to Artificer in
@@ -154,7 +140,7 @@ and leave the Checkpoint unresolved.
 **Artificer — scaffold only.** Delegate to `artificer`, only after
 Loremaster's Checkpoint above is `approved`, pointed at the now-approved
 Brief and architecture, and tell it explicitly that this invocation is
-scaffold-only — no feature implementation happens here, since no
+**scaffold mode** — no feature implementation happens here, since no
 Feature Brief exists yet for anything in the backlog (Feature Briefs are
 Feature Brief Mode's job, run later by `/quest-forge <feature>`). On
 completion, set `foundation.steps.artificer.status` to `done`, write the

@@ -38,11 +38,6 @@ back a step — and, once the feature's own last Checkpoint clears,
 whether to forge another feature or run `/quest-ship` to publish what's
 ready.
 
-**Known gap (being fixed)**: the subagent templates in
-`.claude/agents/` still describe the retired step-numbered flow. When
-delegating, brief each subagent explicitly in this skill's terms (named
-below). Tracked in guildhall: ADR 0008 and `guild-proposals-archive.md`.
-
 ## Prerequisites
 Same three-file expectation as `/quest-embark`, for the `herald`,
 `artificer`, `sentinel`, and `warden` subagent templates at
@@ -74,6 +69,19 @@ how to match the argument to a backlog entry or a new feature, and
 what every Checkpoint turn-end must contain.
 
 ## Step-by-step orchestration
+
+**Baseline.** For a feature with no entry yet, run the full suite once
+before Herald and store the result as the entry's `baseline` when you
+create it (`recordedAt`, `passing`, `failing` ids —
+`guilds/testing-qa/regression.md`). Never rewrite it in the same run.
+
+**Suite gate (every Checkpoint from Artificer's on).** Each Checkpoint
+summary for Artificer, Sentinel and Warden opens with the agent's
+"Suite" block (regression annex). A regression, a new failing test, or
+an existing test changed without a cited Feature Brief line means the
+Checkpoint cannot be approved as-is: say so and offer to route back to
+Artificer. The developer may still explicitly accept a known failure;
+record that in the feature's entry.
 
 **Herald — Feature Brief Mode.** Delegate to `herald`, telling it
 explicitly it is running in **Feature Brief Mode** for the one resolved
@@ -116,15 +124,15 @@ Checkpoint unresolved.
 
 **Artificer — implementation.** Delegate to `artificer`, only after
 Herald's Checkpoint above is `approved`, pointed at the Feature Brief
-just written, `docs/architecture.md`, and `docs/quest-brief.md` for
-overall context. Same lib-first-then-UI split within the feature the
-Architecture Guild already requires — Artificer's own template enforces
-this; you don't need to police it. On completion, set this feature's
+just written, `docs/architecture.md`, `docs/codemap.md` and
+`docs/quest-brief.md`, in **implementation mode**. Its template covers
+the impact list, lib-first, size limits, codemap updates and the full
+suite run. On completion, set this feature's
 `steps.artificer.status` to `done`, write the progress file, and proceed
 to Artificer's own Checkpoint below.
 
-**Checkpoint (Artificer).** Present a short summary of what Artificer
-implemented (point at the actual files changed, don't re-paste them),
+**Checkpoint (Artificer).** Present Artificer's "Suite" block and impact
+list, then a short summary of what it implemented (point at the files),
 note `steps.artificer.checkpoint` as `pending`, write the progress file,
 and **end your turn**. On the developer's next message: if they approve,
 set that field to `approved` and proceed to Sentinel in the same reply;
@@ -132,8 +140,8 @@ if they ask for changes, route back to Artificer and leave the
 Checkpoint unresolved.
 
 **Sentinel — tests.** Delegate to `sentinel`, only after Artificer's
-Checkpoint above is `approved`, pointed at this feature's code and its
-Feature Brief's acceptance criteria and edge cases. On completion, set
+Checkpoint above is `approved`, pointed at this feature's code, its
+Feature Brief, and Artificer's impact list. On completion, set
 `steps.sentinel.status` to `done`, write the progress file, and proceed
 to Sentinel's own Checkpoint below.
 

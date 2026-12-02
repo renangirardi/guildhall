@@ -11,6 +11,26 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [agentTemplatesVersion 0.1.7] - 2026-12-01
+
+### Changed
+- **Skills** — the three "Known gap" notes are gone (agents were
+  rewritten in 0.1.5/0.1.6), and so are the delegation instructions that
+  compensated for stale templates.
+  - `/quest-embark`: Herald's Vision Mode runs as two delegations
+    (intake questions, end of turn; then drafting with the answers);
+    Loremaster's Checkpoint presents `docs/codemap.md`; Artificer runs
+    in scaffold mode.
+  - `/quest-forge`: records `features[].baseline` before Herald; new
+    "Suite gate" — Artificer, Sentinel and Warden Checkpoints open with
+    the "Suite" block, and a regression, new failure or unjustified test
+    edit blocks approval unless the developer explicitly accepts it.
+    Artificer runs in implementation mode with the codemap; Warden gets
+    the impact list.
+  - `/quest-ship`: Quartermaster runs the full suite before deploying.
+- **`docs/spec.md`** — section 4's known-gap note removed; section 1's
+  cycle status updated.
+
 ## [agentTemplatesVersion 0.1.6] - 2026-12-01
 
 ### Changed

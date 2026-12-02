@@ -33,14 +33,15 @@ missões, por isso o nome comporta as duas funções.
   `/quest-forge <feature>`, `/quest-ship` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
   **`0.1.23`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.6`**, CLI (`package.json`) **`0.5.1`**.
+  **`0.1.7`**, CLI (`package.json`) **`0.5.1`**.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
 - **Ciclo em andamento (ADR 0008):** limites de tamanho para todo
   markdown lido por agentes, mapa do código (`docs/codemap.md`),
   prevenção de regressões e reescrita dos sete agentes para o modelo de
-  três fases. Propostas aceitas em `guild-proposals.md` (2026-12-01).
+  três fases. Regras, agentes e skills já entregues; falta a
+  distribuição pelo CLI (`init`) e a validação final.
 
 ---
 
@@ -85,11 +86,8 @@ missões, por isso o nome comporta as duas funções.
 | Ops       | **Quartermaster** | `/quest-ship`                                         |
 | Docs      | **Scribe**        | `/quest-ship` (atualização incremental)               |
 
-Cada nome é também o arquivo do subagente em `templates/claude/agents/`.
-**Gap conhecido:** os sete templates ainda descrevem o fluxo linear
-antigo ("step 2", "step-4 Checkpoint"); as skills contornam isso
-explicando o modo correto na delegação. A reescrita faz parte do ciclo
-em andamento (seção 1).
+Cada nome é também o arquivo do subagente em `templates/claude/agents/`,
+escrito para o modelo de três fases (`agentTemplatesVersion` 0.1.7).
 
 ---
 
