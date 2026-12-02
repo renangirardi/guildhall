@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.13** (2026-12-01) — Added "Codebase map and module granularity":
+  every Quest keeps `docs/codemap.md` (format in new annex `codemap.md`);
+  Loremaster writes it, Artificer keeps it current, Warden fails a stale
+  one; modules have one responsibility. Evidence: ADR 0008.
 - **0.1.12** (2026-12-01) — Split into a core file plus annexes in
   `guilds/architecture/`, listed in the core file's new "Annexes" section. No
   rule changed. Evidence: the file was over the 250-line limit.

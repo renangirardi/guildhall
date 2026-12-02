@@ -34,6 +34,8 @@ Rules needed only in specific situations live in `guilds/architecture/`; read
 an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
+- **`codemap.md`** — writing, updating or reviewing `docs/codemap.md`.
+  Section: "Format" of the codebase map.
 - **`external-dependencies.md`** — the Quest depends on a not-yet-built
   external application or service. Sections: "External dependencies —
   mocking and the integration contract".
@@ -148,6 +150,35 @@ Business logic must live in `/lib`, never directly inside a UI component
 > Enforcement: automated (custom) — a dependency-cruiser rule forbidding
 > `/components` files from containing non-trivial computation (flagged
 > for agent review, not a hard block yet).
+
+### Codebase map and module granularity
+Every Quest, of any `type`, keeps `docs/codemap.md`: a short index of
+its modules, what each one is responsible for, and what it depends on.
+Agents read the map before exploring code, then open only the modules
+their task touches and the modules that depend on them, instead of
+reading the whole tree. Format: annex `codemap.md`.
+- **Ownership**: Loremaster writes the first map at `/quest-embark`,
+  from the architecture it designed (planned modules count). Artificer
+  updates it in the same change that adds, moves, renames or removes a
+  module, or changes what a module depends on — at the scaffold and in
+  every `/quest-forge` run. Warden fails the review when the map and the
+  code disagree (a module missing from the map, a path that no longer
+  exists, an undeclared dependency).
+- **Granularity**: a module is a folder with one responsibility, which
+  its map row states in one line. If that line needs "and", the module
+  is a candidate to split. Files and functions stay under the Code
+  Style Guild's size limits; a file near its limit is split by
+  responsibility, never by cutting it at an arbitrary line.
+- **Size**: the map is capped at 150 lines (AI/Agents Guild, "Size
+  limits for agent-read markdown"). When it nears that, list parent
+  folders instead of every sub-module; never drop the "Depends on"
+  column to save room.
+> Enforcement: automated (custom) for size (`guildhall check`);
+> agent-reviewed (Warden) for whether the map matches the code. A
+> script that checks every path in the map exists is the next maturity
+> candidate. Evidence: guildhall, 2026-12-01 — no Guild covered code
+> structure or file size; developer decision to give it to the existing
+> agents instead of a new one (ADR 0008).
 
 ### Client vs Server Components
 Mark a component `"use client"` only where interactivity (state, event

@@ -32,6 +32,10 @@ convention.
   Defined by: This row — formalized here; evidence: calculator-quest,
   step 3 (Loremaster). See the Architecture Guild's Purpose for the
   cross-reference back to this section.
+- **Loremaster** (Architect, `/quest-embark`) — `docs/codemap.md`, first
+  version (planned modules). Updated afterwards by Artificer in every
+  change that alters modules. Defined by: Architecture Guild, "Codebase
+  map and module granularity"
 - **Loremaster** (Architect, `/quest-embark`) —
   `docs/integration-contract.md` — skeleton only; only written at all
   when Herald's intake flagged an external dependency. Defined by:
