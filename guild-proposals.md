@@ -324,7 +324,8 @@ story of how they were adopted.
   file exceeds its limit (`automated (custom)`, spec section 10), both
   in this repository and inside an installed Quest.
 - `docs/spec.md` holds only the current state. Decision history moves
-  to short ADRs in `docs/decisions/`, and adoption history leaves the
+  to short ADRs in `docs/adr/` (the path the Documentation Guild already
+  sets for Quests), and adoption history leaves the
   Guild text for the ADRs or `CHANGELOG.md`.
 - Guilds split into a core file (rules only) plus annexes read on
   demand; the manifest states which parts each agent reads per phase.
