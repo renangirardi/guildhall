@@ -11,6 +11,22 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.20] - 2026-12-01
+
+### Added
+- **Architecture Guild** (`0.1.12` → `0.1.13`) — new rule "Codebase map
+  and module granularity": every Quest keeps `docs/codemap.md` (modules,
+  responsibility, dependencies, entry points, external boundaries;
+  format in new annex `guilds/architecture/codemap.md`). Loremaster
+  writes the first version at `/quest-embark`, Artificer updates it in
+  every change that alters modules, Warden fails a review when it no
+  longer matches the code. A module has one responsibility.
+- **AI/Agents Guild** (`0.1.13` → `0.1.14`) — annex
+  `output-locations.md` lists `docs/codemap.md`.
+
+Agent templates and `init` scaffolding pick this up in later steps of
+the same change (ADR 0008).
+
 ## [0.1.19 / agentTemplatesVersion 0.1.4 / cli 0.5.1] - 2026-12-01
 
 ### Changed
