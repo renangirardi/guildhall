@@ -6,7 +6,7 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
-## Framework Preset: vercel.json and step-10 verification
+## Framework Preset: vercel.json and first-deploy verification
 Vercel auto-detects a project's Framework Preset from whatever code sits
 on `main` at the moment the Vercel project is first connected to the
 repo. If that connection happens before any real Next.js code exists —
@@ -20,7 +20,7 @@ platform configuration. The project builds green through every CI job
 and still fails at Vercel's own deploy step, with "No Output Directory
 named 'public' found" — a platform-configuration failure, not a
 code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
-- **Fix, going forward** — the scaffold (development flow steps 5-6)
+- **Fix, going forward** — the scaffold (the `/quest-embark` scaffold and `/quest-forge`)
   includes a committed `vercel.json` at the Quest root with
   `{"framework": "nextjs"}` by default. This makes the Framework Preset
   explicit in version control instead of inferred from auto-detection
@@ -33,8 +33,8 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   existed; it does nothing for a Vercel project that was already
   connected and mis-detected earlier, or one where the preset was
   changed by hand in the dashboard after connection. The Ops agent
-  (Quartermaster) closes that gap: the first time development flow
-  step 10 runs against a Quest that already has real application code in
+  (Quartermaster) closes that gap: the first time `/quest-ship` deploys
+  against a Quest that already has real application code in
   `main` — not merely that the Vercel project exists and is linked,
   which "Deploy platform"'s enforcement above already checks —
   Quartermaster runs `vercel project inspect <name>` (read-only; it does
@@ -42,7 +42,7 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   `Next.js`. A mismatch is reported to the developer before the deploy
   proceeds, instead of surfacing only when the deploy itself fails. This
   is a one-time check per Quest, not something to repeat on every later
-  step-10 run — once confirmed (or corrected), `vercel.json` keeps it
+  first deploy — once confirmed (or corrected), `vercel.json` keeps it
   pinned for every deploy after.
   > Enforcement: agent-reviewed — a read-only inspection an agent
   > performs and reports on, not a CI script; Vercel exposes no

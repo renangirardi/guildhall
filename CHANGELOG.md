@@ -11,6 +11,24 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.25] - 2026-12-01
+
+### Changed
+- **Code Style, Data, Monitoring, Security, Testing/QA, UX/Frontend,
+  Ops/Infra Guilds** — wording only: every remaining reference to the
+  retired numbered flow ("development flow step N", "(step 8)",
+  "step-10 verification") now names the skill or agent. Ops/Infra's
+  "Framework Preset: vercel.json and step-10 verification" is renamed
+  "... first-deploy verification". Historical evidence lines
+  ("calculator-quest, step N") are kept as written. No rule changed.
+- **ADR 0008** marked implemented; `docs/spec.md` section 1 reports the
+  cycle as closed.
+
+Validated: `guildhall check` passes on guildhall (65 files); `init` for
+`web-app`, `api`, `cli` and `script` produces Quests that pass `check`;
+`update` and `review-proposals` run clean; the packed tarball contains
+`bin/`, `guilds/` and `templates/` and its CLI works.
+
 ## [0.1.24 / cli 0.6.0] - 2026-12-01
 
 ### Changed

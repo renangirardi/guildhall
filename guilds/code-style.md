@@ -33,7 +33,7 @@ rather than restating them:
   own commenting philosophy — it explicitly builds on this Guild's
   comment-the-WHY-never-the-WHAT rule below, adding only the narrower
   question of when a `/lib` doc-comment is warranted.
-- The AI/Agents Guild's Reviewer role (step 8) is defined as "Security +
+- The AI/Agents Guild's Reviewer role (Warden) is defined as "Security +
   Code Style checklist, **including the language check**" — that's the
   Language rule below. Its "Logging a `guild-proposals.md` entry" rule
   also points here directly: a Quest-specific decision gets documented
@@ -45,9 +45,9 @@ rather than restating them:
   points at.
 
 Consulted by the Builder agent during scaffold and implementation
-(development flow steps 5-6, alongside the Ops/Infra and Security
+(the `/quest-embark` scaffold and `/quest-forge`, alongside the Ops/Infra and Security
 Guilds) and by the Reviewer agent as part of its code-review checklist
-(step 8), per the AI/Agents Guild's role definitions.
+(Warden, `/quest-forge`), per the AI/Agents Guild's role definitions.
 
 ## Rules
 
@@ -195,10 +195,10 @@ Conventional Commits above (e.g. `feat/session-history`,
   with no exception carved out for a guild document just because its own
   authoring discussion wasn't.
 - The Reviewer agent checks for leaked Portuguese in code, comments, and
-  docs as an explicit line item of its code-review checklist (development
-  flow step 8) — named directly in the AI/Agents Guild's role definition
-  for Reviewer ("Security + Code Style checklist, including the language
-  check") and in the master spec (section 5, step 8).
+  docs as an explicit line item of its code-review checklist (Warden,
+  `/quest-forge`) — named directly in the AI/Agents Guild's role
+  definition for Reviewer ("Security + Code Style checklist, including the language
+  check") and in the master spec (section 5).
 > Enforcement: automated (custom) — a CI script flags non-ASCII
 > characters (catching accented Portuguese letters like `ã`, `ç`, `õ`) and
 > a short list of common Portuguese stopwords (`não`, `que`, `para`, `é`)

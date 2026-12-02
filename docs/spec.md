@@ -32,16 +32,16 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.24`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.25`**, `agentTemplatesVersion` (`templates/manifest.json`)
   **`0.1.7`**, CLI (`package.json`) **`0.6.0`**.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
-- **Ciclo em andamento (ADR 0008):** limites de tamanho para todo
+- **Último ciclo concluído (ADR 0008, 2026-12-01):** limites de tamanho para todo
   markdown lido por agentes, mapa do código (`docs/codemap.md`),
   prevenção de regressões e reescrita dos sete agentes para o modelo de
-  três fases. Regras, agentes e skills já entregues; falta a
-  distribuição pelo CLI (`init`) e a validação final.
+  três fases. Validado com `init` nos quatro tipos de Quest e
+  `guildhall check` passando no guildhall inteiro (tag `v0.6.0`).
 
 ---
 

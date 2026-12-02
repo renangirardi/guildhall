@@ -41,9 +41,10 @@ testing rule (Testing Library, one test per stateful/interactive
 component) is where this Guild's accessibility assertions get added, not
 a separate test layer.
 
-Consulted by the Builder agent during implementation (development flow
-steps 5-6) for token conformance and the accessibility baseline, and by
-the QA agent when generating UI tests (step 7) for the accessibility
+Consulted by the Builder agent during implementation (the
+`/quest-embark` scaffold and `/quest-forge`) for token conformance and
+the accessibility baseline, and by the QA agent when generating UI
+tests (`/quest-forge`) for the accessibility
 assertions this Guild requires inside those same test files.
 
 ## Rules
@@ -187,9 +188,9 @@ in the Brief" item.
   produce wireframes or mockups, and no wireframing tool or format is
   chosen (see "Out of scope").
 > Enforcement: agent-reviewed — the Product agent applies this split when
-> drafting a Brief's acceptance criteria (development flow step 2); the
+> drafting a Brief's acceptance criteria (Herald, `/quest-embark` and `/quest-forge`); the
 > Builder and Reviewer confirm the shipped UI actually meets the baseline
-> during implementation and review (steps 5-6, 8).
+> during implementation and review (Artificer and Warden).
 
 ## Proposal log
 See the master spec, section 6.

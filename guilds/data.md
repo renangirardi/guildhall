@@ -15,7 +15,7 @@ storage. This Guild also closes two items explicitly deferred here by
 other Guilds: the Ops/Infra Guild's "Database migrations" (Out of scope)
 and the Monitoring Guild's "Dependency-aware healthchecks" (Out of
 scope) — both are now real rules below, not placeholders. Consulted by
-the Architect agent during architecture design (development flow step 3)
+the Architect agent during architecture design (`/quest-embark`)
 whenever the Quest Brief calls for persistence.
 
 ## Rules
@@ -98,7 +98,7 @@ Closes the Ops/Infra Guild's "Database migrations" item.
   at a schema it doesn't match.
 - Preview deployments run migrations against an isolated preview branch
   database (not production), so a schema change can be reviewed at the
-  pre-deploy Checkpoint (development flow step 9) without touching real
+  pre-deploy Checkpoint (`/quest-ship`'s scope Checkpoint) without touching real
   data.
 > Enforcement: automated — the migration job is part of the CI/CD
 > pipeline defined by the Ops/Infra Guild; its failure blocks merge and

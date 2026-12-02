@@ -11,7 +11,7 @@ what triggers an alert, and how an agent is allowed to react to an
 incident. This is where the Ops/Infra Guild's "Out of scope" line — it
 stops at "the deploy succeeded" — gets picked up: this Guild covers
 everything from that point on, while the Quest is actually running.
-Consulted by the Ops agent post-deploy (development flow step 11).
+Consulted by the Ops agent post-deploy (`/quest-ship`).
 
 ## Rules
 
@@ -42,7 +42,7 @@ Consulted by the Ops agent post-deploy (development flow step 11).
   invocation/error/duration metrics (dashboard, no setup) plus Vercel Web
   Analytics and Speed Insights for response time and traffic.
 - **Scaffold-time integration, not a dashboard toggle.** The scaffold
-  (development flow steps 5-6) installs `@vercel/analytics` and
+  (the `/quest-embark` scaffold and `/quest-forge`) installs `@vercel/analytics` and
   `@vercel/speed-insights` as dependencies and adds `<Analytics />`
   (from `@vercel/analytics/next`) and `<SpeedInsights />` (from
   `@vercel/speed-insights/next`) to the root layout. This is code the
@@ -132,7 +132,7 @@ Consulted by the Ops agent post-deploy (development flow step 11).
   Guild's "Post-incident documentation" rule — timeline, root cause,
   impact, and follow-up. The Ops agent writes it immediately after
   resolution, the same agent that diagnosed and responded to the
-  incident, not deferred to the Docs agent's step-12 pass in the
+  incident, not deferred to the Docs agent's (Scribe) pass at `/quest-ship` in the
   development flow.
 > Enforcement: agent-reviewed for the diagnosis; agent-recommended,
 > human-confirmed for proposing and taking any corrective action.
@@ -181,8 +181,10 @@ tooling to automate it is missing.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.7** (2026-12-01) — Wording only: references to the retired
+  numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.6** (2026-08-25) — "Metrics" now specifies that the scaffold
-  (steps 5-6, Artificer) installs `@vercel/analytics` and
+  (Artificer's scaffold) installs `@vercel/analytics` and
   `@vercel/speed-insights` and renders `<Analytics />`/`<SpeedInsights />`
   in the root layout, replacing the previous "one toggle at scaffold
   time" description that had no actual package install or code

@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/ux-frontend.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.4** (2026-12-01) — Wording only: references to the retired
+  numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.3** (2026-12-01) — Split into a core file plus annexes in
   `guilds/ux-frontend/`, listed in the core file's new "Annexes" section. No
   rule changed. Evidence: the file was over the 250-line limit.

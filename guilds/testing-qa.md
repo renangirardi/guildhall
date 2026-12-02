@@ -107,7 +107,7 @@ separately:
   guidance above.
   > Enforcement: agent-reviewed — the QA agent applies this per file when
   > generating tests; the Reviewer agent checks for gaps during code
-  > review (step 8).
+  > review (Warden, `/quest-forge`).
 
 ### Error and edge cases are required, not optional
 Every test suite for a function, component, or handler must include at
@@ -117,7 +117,7 @@ right. This is the testing-side enforcement of the Security Guild's input
 validation rule: if input must be validated, there must be a test proving
 the validation actually rejects bad input.
 > Enforcement: agent-reviewed — checked by the QA agent at test-generation
-> time and by the Reviewer agent during code review (step 8).
+> time and by the Reviewer agent during code review (Warden, `/quest-forge`).
 
 ### What makes a test good enough
 A test is good enough when it satisfies all of the following:
@@ -215,6 +215,8 @@ test, not just detecting its existence — ever does.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.4** (2026-12-01) — Wording only: references to the retired
+  numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.3** (2026-12-01) — "Minimum coverage": 80% is a floor that
   ratchets up; regression gates point to Ops/Infra (cross-guild sync).
 - **0.1.2** (2026-12-01) — Added "Regression prevention" (seven rules) and

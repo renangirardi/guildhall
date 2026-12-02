@@ -32,8 +32,8 @@ restating it:
   really enforced, just stated.
 
 Consulted by the Builder agent during scaffold and implementation
-(development flow steps 5-6) and by the Reviewer agent as part of its
-security checklist during code review (step 8), per the AI/Agents Guild's
+(the `/quest-embark` scaffold and `/quest-forge`) and by the Reviewer agent as part of its
+security checklist during code review (Warden, `/quest-forge`), per the AI/Agents Guild's
 role definitions.
 
 ## Rules

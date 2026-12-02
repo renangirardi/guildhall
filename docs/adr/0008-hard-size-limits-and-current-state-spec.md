@@ -1,7 +1,8 @@
 # ADR 0008: Hard size limits, a current-state spec, and history in ADRs
 
 ## Status
-Accepted
+Accepted — implemented 2026-12-01 (guildhallVersion 0.1.25,
+agentTemplatesVersion 0.1.7, CLI 0.6.0, tag `v0.6.0`).
 
 ## Context
 Decided 2026-12-01. The markdown agents read kept growing: `docs/spec.md`

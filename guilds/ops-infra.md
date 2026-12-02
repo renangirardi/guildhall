@@ -23,7 +23,7 @@ an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
 - **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
-  "Framework Preset: vercel.json and step-10 verification".
+  "Framework Preset: vercel.json and first-deploy verification".
 - **`rationale.md`** — questioning why the pipeline is shaped as it is.
   Sections: "Where the branch-naming and commit-format checks run",
   "Why PR hygiene is a separate tier".
@@ -111,7 +111,7 @@ the skills enforce the rest at each Checkpoint.
   (validated in the MVP), connected directly to the Quest's GitHub repo.
 - Required configuration per Quest, done at scaffold time:
   - Framework preset pinned explicitly via a committed `vercel.json` —
-    see "Framework Preset: vercel.json and step-10 verification" below
+    see "Framework Preset: vercel.json and first-deploy verification" below
     for why this isn't left to Vercel's auto-detection.
   - Production environment variables entered in the Vercel project
     dashboard (see "Environment variables and secrets in production").
@@ -146,7 +146,7 @@ the skills enforce the rest at each Checkpoint.
 - **Preview** — every pull request gets an automatic preview deployment
   via Vercel's GitHub integration, with its own URL, at no extra
   configuration. This is the artifact used for the pre-deploy Checkpoint
-  (development flow step 9) — review the actual preview URL, not just the
+  (`/quest-ship`'s scope Checkpoint) — review the actual preview URL, not just the
   diff.
 - There is no separate persistent staging environment — preview-per-PR
   already covers that need at this project's scale (see "Out of scope").
@@ -200,8 +200,8 @@ the skills enforce the rest at each Checkpoint.
 - The Ops agent can detect the problem and recommend a rollback, but
   cannot execute it unilaterally: rolling back production is a
   developer-facing action that requires explicit confirmation before it
-  runs, the same way the flow's Checkpoints (spec section 5, steps 4 and
-  9) gate other production-impacting decisions. The agent proposes which
+  runs, the same way the skills' Checkpoints (spec section 5) gate other
+  production-impacting decisions. The agent proposes which
   deployment to promote and why; the developer confirms before it
   happens.
 - A promoted rollback can silently reintroduce a dependency
