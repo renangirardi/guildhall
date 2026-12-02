@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.7** (2026-12-01) — Added "Regression gates" (pre-push test
+  hook, ratcheting `/lib` coverage, contract tests); CI step 4 adds
+  `lint:deps` and `guildhall check`; blocking list updated. Two rationale
+  paragraphs moved to annex `rationale.md`. Evidence: ADR 0008.
 - **0.1.6** (2026-12-01) — Split into a core file plus annexes in
   `guilds/ops-infra/`, listed in the core file's new "Annexes" section. No
   rule changed. Evidence: the file was over the 250-line limit.

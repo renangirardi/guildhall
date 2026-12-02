@@ -11,6 +11,27 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.23] - 2026-12-01
+
+### Added
+- **Ops/Infra Guild** (`0.1.6` → `0.1.7`) — new rule "Regression gates":
+  a `husky` pre-push hook runs the full suite (fast feedback; CI stays
+  the gate); `/lib` coverage thresholds ratchet up via Vitest
+  `coverage.thresholds.autoUpdate` and CI fails below them; one contract
+  test per `docs/integration-contract.md` entry validates its mock
+  fixture. CI step 4 now also runs `npm run lint:deps` and
+  `guildhall check .`; both join the deploy-safety blocking list. The
+  two long rationale paragraphs moved to new annex `rationale.md`.
+
+### Changed
+- **Testing/QA Guild** (`0.1.2` → `0.1.3`) — 80% `/lib` coverage is a
+  floor that ratchets up (cross-guild sync).
+- **Architecture Guild** (`0.1.14` → `0.1.15`) — "External
+  dependencies" names the contract test per entry (cross-guild sync).
+
+`guildhall check` in a Quest's CI needs the CLI available there; that
+distribution question is handled with the `init` changes (ADR 0008).
+
 ## [0.1.22] - 2026-12-01
 
 ### Added

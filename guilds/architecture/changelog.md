@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.15** (2026-12-01) — "External dependencies": each contract entry
+  gets a contract test (Ops/Infra "Regression gates"; cross-guild sync).
 - **0.1.14** (2026-12-01) — "Separation of concerns" enforcement now
   points to the Code Style Guild's blocking `lib-stays-pure`
   dependency-cruiser rule (was: flagged for agent review only).

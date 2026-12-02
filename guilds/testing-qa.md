@@ -71,6 +71,8 @@ read an annex when its trigger applies.
   is little excuse for it to be undertested. 100% is not required because
   it tends to reward testing trivial branches (e.g. simple getters) at the
   same cost as testing the branches that actually carry risk.
+- The 80% is a floor: the committed threshold ratchets up as coverage
+  rises and never goes back down (Ops/Infra Guild, "Regression gates").
 > Enforcement: automated — `vitest --coverage` as a CI job, failing the
 > build if `/lib` drops below threshold.
 
@@ -160,7 +162,7 @@ report format and examples: annex `regression.md`.
    Guild, "Logging a `process-gaps.md` entry") plus a test per rule 4.
 - Automated gates outside the skills (pre-push hook, CI, coverage that
   may not drop, contract tests against mocks) belong to the Ops/Infra
-  Guild.
+  Guild, "Regression gates".
 > Enforcement: agent-reviewed (Warden at every `/quest-forge` review;
 > the skills block the Checkpoint on a red suite). CI makes rule 1
 > automated for anything pushed (Ops/Infra Guild). Evidence: guildhall,
@@ -213,6 +215,8 @@ test, not just detecting its existence — ever does.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.3** (2026-12-01) — "Minimum coverage": 80% is a floor that
+  ratchets up; regression gates point to Ops/Infra (cross-guild sync).
 - **0.1.2** (2026-12-01) — Added "Regression prevention" (seven rules) and
   annex `regression.md`; Purpose now names the three-phase skills.
   Evidence: ADR 0008.

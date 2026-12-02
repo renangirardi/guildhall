@@ -78,7 +78,9 @@ feature-backlog.md` already uses:
   the two must never drift apart. Warden's review (Testing/QA and
   Security checklist, per feature) checks this: a feature that touches
   the dependency but only updated one of the two is incomplete, the same
-  as a feature missing required test coverage.
+  as a feature missing required test coverage. A contract test per
+  entry checks the fixture against the type the code consumes (Ops/Infra
+  Guild, "Regression gates").
 - **Written for a future `/quest-embark`, not just as a spec** — each
   entry gives enough context (what the operation is *for*, not only its
   shape) that a developer could hand this file to Herald as the "idea"
