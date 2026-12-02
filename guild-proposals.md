@@ -259,3 +259,163 @@ Verified with a real `guildhall init` run against scratch directories
 for both a `web-app` type (all 7 agents installed, including
 Quartermaster) and a `cli` type (6 agents, Quartermaster correctly
 omitted), plus an `update` run confirming independent version tracking.
+
+---
+
+## Proposal: Rewrite the seven agent templates for the three-phase model
+
+**Affected Guild**: AI/Agents Guild (agent authoring); all seven
+`templates/claude/agents/*.md`.
+
+**Context**: The 2026-08-25/26 restructuring replaced `/quest-flow` with
+`/quest-embark`, `/quest-forge` and `/quest-ship`, but the agent
+templates still describe the retired 12-step flow: `quartermaster.md`
+and `scribe.md` refer to "step 10/11/12", and Herald doesn't know it has
+a Vision Mode and a Feature Brief Mode. `herald.md` line 79 still says
+"never a full intake form", the opposite of the fixed Vision Mode intake
+round the Product/Ideation Guild has required since 2026-08-30. Each
+skill works around this by re-briefing the agent at delegation time.
+`quest-forge` and `quest-ship` claim this gap is "logged in guildhall's
+own `guild-proposals.md`", but no entry existed until this one.
+
+**Proposed rule**: Each agent template describes its role in the
+three-phase model directly (which skill invokes it, in which mode, and
+what Checkpoint follows it), so delegation briefings only carry the
+Quest-specific details. Remove the step-numbered references and the
+workaround notes in the three `SKILL.md` files once the templates match.
+
+**Evidence**: `docs/spec.md` section 11 ("Atualizar os sete templates de
+subagente"); `templates/claude/agents/herald.md:79`; the "acknowledged
+gap" notes in all three `SKILL.md` files.
+
+**Generalization test**: Every Quest uses these templates, so every Quest
+pays for the mismatch: an agent whose own instructions contradict the
+Guild relies on the delegation briefing to win that conflict.
+
+**Status**: Accepted (2026-12-01), implementation pending. Ships in the
+same change cycle as the three proposals below, since all four rewrite
+the same agent templates.
+
+---
+
+## Proposal: Hard size limits for every markdown file agents read
+
+**Affected Guild**: AI/Agents Guild (authoring rules); the guildhall CLI
+(`bin/cli.js`); `docs/spec.md`; the growing per-Quest files.
+
+**Context**: An agent's working context is filled by the skill, its own
+template and several Guilds before it writes any code, and these files
+only grow. Measured 2026-12-01: `docs/spec.md` 1143 lines (70 KB),
+`guilds/ai-agents.md` 680, `guilds/product-ideation.md` 595,
+`guilds/architecture.md` 388, `quest-embark/SKILL.md` 315. Much of that
+is history rather than current rules: `docs/spec.md` section 9 is a
+decision log that overlaps `CHANGELOG.md`, and Guild rules carry the
+story of how they were adopted.
+
+**Proposed rule**:
+- A line limit per file type, plus a 100-character line-width limit so
+  the line limit can't be dodged with long lines. Proposed limits:
+  spec 400; Guild core file 250; each Guild annex 200; agent template
+  120; `SKILL.md` 200; ADR 80; active `CHANGELOG.md` 300; a Quest's
+  active `guild-proposals.md`, `process-gaps.md` and
+  `integration-contract.md` 200 each; `feature-backlog.md` and
+  `docs/codemap.md` 150 each.
+- Enforced, not advisory: a `guildhall check` command fails when any
+  file exceeds its limit (`automated (custom)`, spec section 10), both
+  in this repository and inside an installed Quest.
+- `docs/spec.md` holds only the current state. Decision history moves
+  to short ADRs in `docs/decisions/`, and adoption history leaves the
+  Guild text for the ADRs or `CHANGELOG.md`.
+- Guilds split into a core file (rules only) plus annexes read on
+  demand; the manifest states which parts each agent reads per phase.
+- Resolved entries in growing files are moved to an archive file instead
+  of accumulating in the active file.
+
+**Evidence**: The measurements above (guildhall, 2026-12-01); developer
+decision of the same date to make the limits blocking.
+
+**Generalization test**: Every Quest installs these Guilds and templates,
+and its own growing files are written by the same agents, so every
+Quest's context grows the same way without a hard limit.
+
+**Status**: Accepted (2026-12-01), implementation pending.
+
+---
+
+## Proposal: A codebase map and granular modules, owned by existing agents
+
+**Affected Guild**: Architecture Guild, Code Style Guild; Loremaster,
+Artificer and Warden templates.
+
+**Context**: No Guild limits the size of a Quest's source files or
+functions, and nothing gives an agent an index of the codebase, so an
+agent has to explore the whole project to find the part it needs. This
+is the code-side half of the context problem in the proposal above and
+the prerequisite for the impact analysis in the regression proposal
+below.
+
+**Proposed rule**:
+- Loremaster defines the folder structure at `/quest-embark` and creates
+  `docs/codemap.md`: a short index of modules, what each one does and
+  what it depends on.
+- Artificer updates the map whenever it adds, moves or removes a module.
+  Warden blocks delivery when the map is stale.
+- Lint enforces granularity: `max-lines` (300 per file),
+  `max-lines-per-function` (50), and `dependency-cruiser` for the
+  module boundaries the map declares.
+- No new agent. Revisit only if a real Quest shows the existing agents
+  can't keep the map current.
+
+**Evidence**: Developer decision (guildhall, 2026-12-01), choosing these
+agents over a dedicated new one; no current Guild rule covers source
+file size (checked across `guilds/`).
+
+**Generalization test**: Any Quest with more than a handful of modules
+hits the same exploration cost, regardless of type or stack.
+
+**Status**: Accepted (2026-12-01), implementation pending.
+
+---
+
+## Proposal: Regression-prevention rules across Testing/QA, Ops/Infra and the agents
+
+**Affected Guild**: Testing/QA Guild, Ops/Infra Guild; Sentinel,
+Artificer and Warden templates; `/quest-forge` and `/quest-ship`.
+
+**Context**: No Guild or template mentions regressions (searched
+`guilds/` and `templates/` for "regress", 2026-12-01). Sentinel writes
+tests for the feature in front of it and Warden reviews that feature's
+gaps, but nothing guarantees earlier features still work after feature
+N+1 lands. Under the three-phase model, where `/quest-forge` runs once
+per feature, this risk grows with every feature.
+
+**Proposed rule**:
+1. Run the full test suite, not just the new feature's tests, before
+   every `/quest-forge` Checkpoint and before `/quest-ship` deploys.
+   Any failure blocks delivery.
+2. Record a baseline of passing tests at the start of `/quest-forge`. A
+   test that passed in the baseline and now fails is a regression,
+   reported separately from a new test failing.
+3. Artificer may not modify or delete an existing test to make it pass.
+   Any change to an existing test is justified and shown explicitly at
+   the Checkpoint.
+4. Every bug fix starts with a test that reproduces the bug and fails.
+5. Before implementing, list the modules touched and their dependents
+   (using `docs/codemap.md`); Warden reviews those areas, not only the
+   new code.
+6. A delivered Feature Brief's acceptance criteria stay in the suite as
+   permanent tests.
+7. Automated gates (Ops/Infra Guild): the suite runs in a pre-push hook
+   and in CI, coverage may not decrease, and contract tests run against
+   the mocks described in `docs/integration-contract.md`.
+8. Every regression that escapes is logged in `process-gaps.md` so it
+   can feed back into the Guilds.
+
+**Evidence**: The search above (guildhall, 2026-12-01); developer
+decision of the same date accepting all eight rules.
+
+**Generalization test**: Any Quest built feature by feature carries the
+same risk, regardless of type; nothing about these rules depends on a
+particular stack.
+
+**Status**: Accepted (2026-12-01), implementation pending.
