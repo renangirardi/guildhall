@@ -239,3 +239,5 @@ No rule changed; every Guild core file is now under 250 lines.
 - **Code Style Guild** (263 → 209 lines) — annex
   `scope-and-maturity.md`. This Guild has no changelog of its own; this
   entry is its record.
+
+Older entries (`0.1.17` and earlier): `CHANGELOG-archive.md`.

@@ -61,8 +61,6 @@ default. Newest first.
 No agent-template or skill change in this entry, so
 `agentTemplatesVersion` is untouched.
 
-Older entries (`0.1.14` and earlier): `CHANGELOG-archive.md`.
-
 ## [0.1.14] - 2026-08-30
 
 ### Changed
