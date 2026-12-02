@@ -2,6 +2,8 @@
 
 > Annex of `guilds/ai-agents.md` (see its "Annexes" index). Read when:
 > tracing why a rule changed. Not part of the rules; newest first.
+> A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
+> another annex; its "Annexes" index says where.
 
 - **0.1.12** (2026-12-01) — Split into a core file (rules every agent
   needs on every task) plus six annexes in `guilds/ai-agents/`, listed

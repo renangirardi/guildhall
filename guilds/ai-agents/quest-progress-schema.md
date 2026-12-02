@@ -2,6 +2,8 @@
 
 > Annex of `guilds/ai-agents.md` (see its "Annexes" index). Read when:
 > reading or writing `.quest-progress.json`.
+> A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
+> another annex; its "Annexes" index says where.
 
 ## `.quest-progress.json` — schema for the three-phase model
 Replaces the single linear `steps` map the retired `/quest-flow` skill

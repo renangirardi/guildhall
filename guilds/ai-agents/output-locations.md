@@ -3,6 +3,8 @@
 > Annex of `guilds/ai-agents.md` (see its "Annexes" index). Read when:
 > an agent is about to write its output, or a Guild needs to say where
 >  an agent's output lives.
+> A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
+> another annex; its "Annexes" index says where.
 
 ## Standard agent output locations
 Cross-cutting, one level below "Agent roles and decision authority"

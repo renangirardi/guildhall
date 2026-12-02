@@ -2,6 +2,8 @@
 
 > Annex of `guilds/ai-agents.md` (see its "Annexes" index). Read when:
 > an agent has found something that may become a Guild rule or a process gap.
+> A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
+> another annex; its "Annexes" index says where.
 
 ## Logging a `guild-proposals.md` entry
 Use the master spec's own generalization test (section 3), reworded for

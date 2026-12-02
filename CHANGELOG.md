@@ -11,6 +11,20 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.17] - 2026-12-01
+
+### Changed
+- **Product/Ideation Guild** (`0.1.11` → `0.1.12`) — split into a core
+  file (`guilds/product-ideation.md`, 595 → 220 lines: both modes,
+  verifiable acceptance criteria, explicit out-of-scope, too-vague
+  ideas) plus four annexes in `guilds/product-ideation/`:
+  `vision-mode.md`, `feature-brief-mode.md`, `scope-and-maturity.md`,
+  `changelog.md`. No rule changed.
+- **AI/Agents Guild** annexes (no version change) — every annex header
+  of both split Guilds now says that a section cited as "above" or
+  "below" may live in the core file or another annex, and to use the
+  core file's "Annexes" index to find it.
+
 ## [0.1.16] - 2026-12-01
 
 ### Changed

@@ -2,6 +2,8 @@
 
 > Annex of `guilds/ai-agents.md` (see its "Annexes" index). Read when:
 > editing a Guild, agent template, skill, or the master spec.
+> A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
+> another annex; its "Annexes" index says where.
 
 ## Size limits for agent-read markdown
 Every file below is loaded into an agent's context, often several at

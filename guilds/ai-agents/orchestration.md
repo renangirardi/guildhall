@@ -2,6 +2,8 @@
 
 > Annex of `guilds/ai-agents.md` (see its "Annexes" index). Read when:
 > running or editing a Quest-phase skill, or invoking an agent from one.
+> A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
+> another annex; its "Annexes" index says where.
 
 ## Orchestration model — three Quest-phase skills
 The development flow this Guild's other rules assume (Purpose, above) is
