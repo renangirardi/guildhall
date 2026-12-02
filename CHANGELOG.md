@@ -11,6 +11,21 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.16] - 2026-12-01
+
+### Changed
+- **AI/Agents Guild** (`0.1.11` → `0.1.12`) — split into a core file
+  (`guilds/ai-agents.md`, 731 → under 200 lines) plus six annexes in
+  `guilds/ai-agents/`: `orchestration.md`, `quest-progress-schema.md`,
+  `output-locations.md`, `proposals-and-gaps.md`,
+  `guild-maintenance.md`, `changelog.md`. The core file's "Annexes"
+  section says when each is read and which named sections it holds, so
+  existing references by section name still resolve. No rule changed.
+- **`bin/cli.js`** (`package.json` `0.4.0` → `0.5.0`) — `init` and
+  `update` now install a Guild's annex directory (`guilds/<id>/`)
+  alongside its core file; `update` replaces the directory wholesale so
+  annexes removed upstream don't linger in the Quest.
+
 ## [0.1.15] - 2026-12-01
 
 ### Changed

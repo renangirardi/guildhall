@@ -58,6 +58,18 @@ function copyDirRecursive(srcDir, destDir) {
   }
 }
 
+// A Guild is its core file plus, optionally, an annex directory
+// guilds/<id>/ (guilds/ai-agents.md, "Size limits for agent-read
+// markdown"). The annex directory is replaced wholesale so an annex
+// removed upstream doesn't linger in the Quest after an update.
+function installGuild(guild, outGuildsDir) {
+  fs.copyFileSync(path.join(GUILDS_DIR, guild.file), path.join(outGuildsDir, guild.file));
+  const annexSrc = path.join(GUILDS_DIR, guild.id);
+  const annexDest = path.join(outGuildsDir, guild.id);
+  fs.rmSync(annexDest, { recursive: true, force: true });
+  if (fs.existsSync(annexSrc)) copyDirRecursive(annexSrc, annexDest);
+}
+
 function listSkillDirs() {
   return fs
     .readdirSync(SKILLS_DIR, { withFileTypes: true })
@@ -84,11 +96,7 @@ function cmdInit({ positional, flags }) {
   const outGuildsDir = path.join(targetDir, "guilds");
   fs.mkdirSync(outGuildsDir, { recursive: true });
 
-  for (const guild of selected) {
-    const src = path.join(GUILDS_DIR, guild.file);
-    const dest = path.join(outGuildsDir, guild.file);
-    fs.copyFileSync(src, dest);
-  }
+  for (const guild of selected) installGuild(guild, outGuildsDir);
 
   // Agent-orchestration templates (spec section 5/11): subagents are
   // filtered by appliesTo the same way guilds are — quartermaster is the
@@ -274,11 +282,7 @@ function cmdUpdate({ positional }) {
 
   if (guildsOutdated) {
     const selected = manifest.guilds.filter((g) => lock.installedGuilds.includes(g.id));
-    for (const guild of selected) {
-      const src = path.join(GUILDS_DIR, guild.file);
-      const dest = path.join(outGuildsDir, guild.file);
-      fs.copyFileSync(src, dest);
-    }
+    for (const guild of selected) installGuild(guild, outGuildsDir);
     console.log(`Updated ${selected.length} guild(s) from v${lock.guildhallVersion} to v${manifest.version}.`);
     lock.installedGuilds = selected.map((g) => g.id);
     lock.guildhallVersion = manifest.version;

@@ -32,8 +32,8 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.15`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.3`**, CLI (`package.json`) **`0.4.0`**.
+  **`0.1.16`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.3`**, CLI (`package.json`) **`0.5.0`**.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
@@ -277,7 +277,7 @@ resolvidas vão para um arquivo de arquivo morto ao lado (seção 10).
 Guilds distribuídas como **pacote/CLI instalável** (`bin/cli.js`, sem
 dependências externas) — motivo e alternativas em ADR 0001.
 
-- **`init <dir> --type=<t>`** — copia Guilds core + condicionais do
+- **`init <dir> --type=<t>`** — copia Guilds core + condicionais (núcleo e anexos) do
   tipo, agentes aplicáveis (`.claude/agents/`), as três skills
   (`.claude/skills/`), o manifesto de agentes
   (`.claude/quest-manifest.json`) e escreve uma vez os arquivos vivos:
