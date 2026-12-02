@@ -114,3 +114,27 @@ agent-read markdown."
 Every rule inside a guild file should carry an `Enforcement:` tag
 (`automated`, `automated (custom)`, or `agent-reviewed`) — see the master
 spec, section 10.
+
+## Releasing a new CLI version
+
+Needed whenever `bin/cli.js` or `package.json` changes what the CLI does
+or ships. Quests' CI runs `npx github:renangirardi/guildhall#v<version>`,
+so a version that isn't tagged — or is tagged on the wrong commit —
+breaks or misleads every Quest pinned to it.
+
+1. Bump `version` in `package.json` and both `version` fields in
+   `package-lock.json` (semver: new command or behavior → minor; fix →
+   patch).
+2. Add the entry to `CHANGELOG.md` (`**`bin/cli.js`** (`package.json`
+   `A` → `B`)`) and update the versions in `docs/spec.md`, section 1.
+3. Run `node bin/cli.js check` — it must pass.
+4. Commit. The tag goes on the **last** commit of the version, so finish
+   every change for it first.
+5. Tag that commit: `git tag -a vX.Y.Z -m "guildhall CLI X.Y.Z"`.
+6. Push the commit, then the tag by name: `git push origin main` and
+   `git push origin vX.Y.Z` (not `--tags`, which pushes every local tag).
+7. Check it resolves: `git ls-remote --tags origin` lists `vX.Y.Z`, and
+   `npx --yes github:renangirardi/guildhall#vX.Y.Z check .` runs.
+
+A tag already pushed is never moved: if it's wrong, release a new
+patch version instead.
