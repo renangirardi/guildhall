@@ -1,0 +1,4 @@
+# Keep every text file LF in the repo and in the working copy, regardless of
+# the contributor's core.autocrlf. bin/cli.js needs LF for its shebang to work
+# when the CLI is installed on Unix-like systems.
+* text=auto eol=lf
