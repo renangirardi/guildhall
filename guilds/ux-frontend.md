@@ -56,6 +56,9 @@ Guild by name resolves to the file below.
 
 - **`default-tokens.md`** — scaffolding or changing design tokens.
   Sections: "Default token values".
+- **`interaction-patterns.md`** — modals, reorderable lists, controls
+  that become unavailable, per-row action names, decimal inputs,
+  auto-saved forms.
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 - **`changelog.md`** — this Guild's version history.
@@ -69,8 +72,8 @@ preference.
   styling-library dependency, so choosing one isn't implicitly forced by
   where the file lives. It exports five `as const` objects:
   - `colors` — at minimum a `background`, `surface`, `text`,
-    `textMuted`, `border`, `primary`, `danger`, `success`, and `warning`
-    role. Roles, not raw swatches — a component references `colors.text`,
+    `textMuted`, `border`, `borderStrong`, `primary`, `danger`,
+    `success`, and `warning` role. Roles, not raw swatches — a component references `colors.text`,
     never a hex value directly.
   - `spacing` — a fixed numeric scale (e.g. `xs`/`sm`/`md`/`lg`/`xl`/
     `2xl`), used for margin, padding, and gap instead of an arbitrary
@@ -82,6 +85,11 @@ preference.
     from `spacing`/`typography`).
   - `sizing` — currently a single `touchTarget` value; the minimum
     height/width of any pressable/interactive element.
+- **Shared control styles** are allowed, not required: one
+  `/styles/controls.ts` exporting composite styles (a primary button, an
+  input) built from `tokens.ts` values. The scan below covers it too,
+  except the standard visually-hidden technique (`1px`, `-1px`,
+  `clip`). Styles only; components stay out of scope.
 - This Guild standardizes the **shape** of `tokens.ts` and that it's the
   single source of truth. Unlike an earlier revision of this rule, the
   values below are not left fully open per-Quest — "Default token values"
@@ -96,7 +104,7 @@ preference.
   is the same class of violation regardless of which of the five exports
   it should have come from.
 > Enforcement: automated (custom) — a script (or a small custom ESLint
-> rule) scans `/app` and `/components` for hardcoded color, spacing,
+> rule) scans `/app`, `/components` and `/styles/controls.ts` for hardcoded color, spacing,
 > typography, radius, and sizing literals outside `tokens.ts`, the same
 > regex-heuristic shape as the Code Style Guild's Portuguese-stopword
 > scan and the Security Guild's `NEXT_PUBLIC_` name check. The file's
@@ -113,7 +121,8 @@ error via an ESLint override added at scaffold time) and `axe-core`
 layer rule already requires, via `vitest-axe` or equivalent):
 - **Color contrast** — 4.5:1 minimum for normal text, 3:1 for large text
   (18pt+, or 14pt+ bold) and UI components, checked against `tokens.ts`
-  color pairs.
+  color pairs. Pairs that fail in the default palette: annex
+  `default-tokens.md`.
 - **Alt text** — every image has meaningful `alt` text, or an explicit
   `alt=""` for a genuinely decorative one. Never omitted.
 - **Semantic HTML** — interactive elements use their native tag

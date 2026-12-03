@@ -19,12 +19,12 @@ requires copying them by hand.
 - **`colors`** (hex, source app's dark-only palette — see "Dark mode /
   theming strategy" in "Out of scope"):
   `{ background: "#18181b", surface: "#27272a", text: "#f4f4f5",
-  textMuted: "#a1a1aa", border: "#3f3f46", primary: "#2563eb",
-  danger: "#991b1b", success: "#16a34a", warning: "#ca8a04" }`
+  textMuted: "#a1a1aa", border: "#3f3f46", borderStrong: "#71717a",
+  primary: "#2563eb", danger: "#991b1b", success: "#16a34a", warning: "#ca8a04" }`
   - Every role above maps to a color the source app actually uses for
     that purpose (its primary action buttons, its destructive/danger
     button variant, its "mark complete" success action) — **except**
-    `warning`: the source app has no warning role anywhere in its UI. The
+    `borderStrong` (below) and `warning`: the source app has no warning role anywhere in its UI. The
     value above is the closest available color in that app's palette
     (the accent used for its "Market" section), not a role that app
     actually treats as a warning. Flagged here, not silently promoted as
@@ -33,19 +33,25 @@ requires copying them by hand.
     the first real evidence for this specific role, the same way any
     other gap in this project waits for a real instance before it's
     trusted as more than a placeholder.
-  - **Known gap: `border` (`#3f3f46`) against `background` (`#18181b`)
-    measures roughly 1.7:1 contrast — below the 3:1 non-text contrast
-    floor "Accessibility baseline (WCAG AA)" requires for UI components
-    (WCAG 1.4.11) below.** Kept as shipped rather than changed, because
-    the source app's real usage never relies on this pair alone to mark a
-    component boundary (it pairs `border` with elevation/spacing cues,
-    not contrast) — but that means the token itself carries no such
-    guarantee out of the box. A Quest that depends on a visible border as
-    a component's boundary (e.g. an input's resting-state outline, a card
-    edge on a busy background) must check the `border`/`background` pair
-    against the 3:1 floor independently and adjust locally; do not assume
-    this default clears "Accessibility baseline" just because it ships as
-    a default.
+  - `borderStrong` is not from the source app: it was added because
+    `border` fails the 3:1 floor, and chosen by measured contrast. Use
+    it whenever an edge is what marks a component's boundary (an input
+    outline, a secondary button). Evidence: storva, 2026-12.
+  - **Pairs that fail "Accessibility baseline (WCAG AA)"** in this
+    palette, measured. Never rely on them; values are kept as shipped:
+
+    | Pair | Contrast | Floor |
+    |---|---|---|
+    | `border` on `background` / `surface` | 1.70 / 1.43 | 3 (edge) |
+    | `danger` on `background` / `surface` | 2.13 / 1.79 | 4.5 (text) |
+    | `primary` on `background` / `surface` | 3.43 / 2.88 | 4.5 (text) |
+    | `primary` on `surface` | 2.88 | 3 (edge) |
+    | `text` on `success` | 3.00 | 4.5 (text) |
+    | `text` on `warning` | 2.67 | 4.5 (text) |
+
+  - Pairs to use instead: `borderStrong` edges (3.67 on `background`,
+    3.08 on `surface`); error messages as `text` on a `danger` surface
+    (7.56), never `danger`-colored text; `text` on `primary` (4.70).
 - **`spacing`** (px): `{ xs: 4, sm: 8, md: 16, lg: 24, xl: 32, "2xl": 48 }`
   — the source app's own spacing values (margin, padding, gap) fall
   cleanly on this scale in every component read; nothing in between was

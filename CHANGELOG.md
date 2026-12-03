@@ -11,6 +11,22 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.28] - 2026-12-03
+
+Third batch of storva's `guild-proposals.md` review (batch C).
+
+### Added
+- **UX/Frontend Guild** (`0.1.4` → `0.1.5`) — annex
+  `interaction-patterns.md` (modals, unavailable controls, reordering,
+  accessible names, decimal inputs, auto-saved forms); `borderStrong`
+  token role; table of default pairs that fail WCAG AA; optional
+  `/styles/controls.ts`. Existing Quests add `borderStrong` to
+  `tokens.ts` when they update.
+
+### Changed
+- **Security Guild** — "Input validation" points to the form rules
+  (cross-guild sync). No rule changed.
+
 ## [0.1.27] - 2026-12-03
 
 Second batch of storva's `guild-proposals.md` review (batch B).

@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ux-frontend.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.5** (2026-12-03) — New annex `interaction-patterns.md`. New
+  `borderStrong` role; the `border` gap became a table of every failing
+  default pair; `/styles/controls.ts` allowed and scanned. From storva.
 - **0.1.4** (2026-12-01) — Wording only: references to the retired
   numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.3** (2026-12-01) — Split into a core file plus annexes in

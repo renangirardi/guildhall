@@ -118,6 +118,8 @@ form submission, a CLI argument, not only literal keyboard input.
   structurally can't reach (e.g. classic server-side template injection
   in a stack with no server-side templating) would be dead weight, not
   rigor.
+- Decimal inputs and auto-saved forms: UX/Frontend Guild, annex
+  `interaction-patterns.md` (web-app).
 > Enforcement: agent-reviewed, spot-checked by unit tests in `/lib` (the
 > Testing/QA Guild's error/edge-case requirement is exactly this check).
 > The SQL/XSS defaults above are a good automated (custom) candidate — see
