@@ -98,6 +98,17 @@ phase/feature/deploy involves, individually:
 - **`features[].note`** — optional free text: what the developer
   explicitly accepted at a Checkpoint (a flagged finding as-is, a known
   defect — Testing/QA Guild, "Known defects").
+- **`foundation.origin`** — optional: `"embark"` (default) or `"adopt"`.
+  A foundation made by `/quest-adopt` also has `steps.warden`, and
+  reaches `done` by the same rule.
+- **`upgrades`** — optional array, one entry per `/quest-adopt` run on a
+  Quest whose foundation is `done`: `startedAt`, `completedAt`, `from` and
+  `to` (each `{ guildhallVersion, agentTemplatesVersion }`; `from` is
+  `null` when the previous lock can't be recovered from git), `status`,
+  and `steps` of `loremaster`, `artificer` and `warden`. Only the last
+  entry may be unfinished.
+- A file with another `version` is never edited: `/quest-adopt` renames it
+  to `.quest-progress.v<version>.json` and starts a new one.
 - **`deploys`** — an array, one entry appended per `/quest-ship`
   invocation. Top-level `checkpoint` is the pre-deploy *scope* Checkpoint
   — approving which features go in *before* Quartermaster acts — kept

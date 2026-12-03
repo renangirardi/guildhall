@@ -11,6 +11,16 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.32] - 2026-12-03
+
+### Added
+- **Code Style Guild** — annex `violation-baseline.md` (ADR 0009): existing
+  violations are recorded once, at `/quest-adopt`; only new ones block.
+  No own changelog; this is the record.
+- **AI/Agents Guild** (`0.1.17` → `0.1.18`) — progress schema gains
+  optional `foundation.origin` and `upgrades`.
+- **Archives** — entries `0.1.21` to `0.1.23` moved.
+
 ## [cli 0.7.0] - unreleased (tag pending, ADR 0009)
 
 ### Changed
@@ -233,61 +243,4 @@ Validated: `guildhall check` passes on guildhall (65 files); `init` for
 
 Guild versions untouched.
 
-## [0.1.23] - 2026-12-01
-
-### Added
-- **Ops/Infra Guild** (`0.1.6` → `0.1.7`) — new rule "Regression gates":
-  a `husky` pre-push hook runs the full suite (fast feedback; CI stays
-  the gate); `/lib` coverage thresholds ratchet up via Vitest
-  `coverage.thresholds.autoUpdate` and CI fails below them; one contract
-  test per `docs/integration-contract.md` entry validates its mock
-  fixture. CI step 4 now also runs `npm run lint:deps` and
-  `guildhall check .`; both join the deploy-safety blocking list. The
-  two long rationale paragraphs moved to new annex `rationale.md`.
-
-### Changed
-- **Testing/QA Guild** (`0.1.2` → `0.1.3`) — 80% `/lib` coverage is a
-  floor that ratchets up (cross-guild sync).
-- **Architecture Guild** (`0.1.14` → `0.1.15`) — "External
-  dependencies" names the contract test per entry (cross-guild sync).
-
-`guildhall check` in a Quest's CI needs the CLI available there; that
-distribution question is handled with the `init` changes (ADR 0008).
-
-## [0.1.22] - 2026-12-01
-
-### Added
-- **Testing/QA Guild** (`0.1.1` → `0.1.2`) — new rule "Regression
-  prevention": full suite before every closing Checkpoint and before
-  deploy; a baseline recorded at the start of `/quest-forge`; existing
-  tests never edited to pass without a justifying Feature Brief line;
-  bug fixes start with a failing test; impact analysis from
-  `docs/codemap.md`; acceptance criteria become permanent tests;
-  escaped regressions go to `process-gaps.md`. Procedure and the
-  Checkpoint report format in new annex `guilds/testing-qa/regression.md`.
-  Purpose now names the three-phase skills instead of retired steps.
-
-### Changed
-- **AI/Agents Guild** (`0.1.14` → `0.1.15`) — `.quest-progress.json`
-  schema gains `features[].baseline`; "Logging a `process-gaps.md`
-  entry" says escaped regressions are always logged (cross-guild sync).
-
-## [0.1.21] - 2026-12-01
-
-### Added
-- **Code Style Guild** — new rule "File size, function size and module
-  boundaries": source files at most 300 lines, functions at most 50
-  (test files exempt from the function limit), enforced by ESLint
-  `max-lines` / `max-lines-per-function`; `dependency-cruiser` forbids
-  circular imports and `/lib` importing from `/components` or `/app`.
-  Exact config in new annex `guilds/code-style/lint-config.md`.
-
-### Changed
-- **Architecture Guild** (`0.1.13` → `0.1.14`) — "Separation of
-  concerns" enforcement points to the new blocking `lib-stays-pure`
-  rule instead of an agent-review-only flag (cross-guild sync).
-
-The CI step for `depcruise` is added to the Ops/Infra Guild in a later
-step of the same change (ADR 0008).
-
-Older entries (`0.1.20` and earlier): `CHANGELOG-archive.md`.
+Older entries (`0.1.23` and earlier): `CHANGELOG-archive.md`.

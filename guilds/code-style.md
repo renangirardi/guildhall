@@ -58,6 +58,8 @@ Guild by name resolves to the file below.
 
 - **`lint-config.md`** — scaffolding a Quest or changing its lint config.
   Sections: "ESLint", "dependency-cruiser".
+- **`violation-baseline.md`** — `/quest-adopt`, or a Quest with a recorded
+  baseline of existing violations.
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 
@@ -103,7 +105,8 @@ Guild by name resolves to the file below.
 - Exact ESLint and dependency-cruiser config: annex `lint-config.md`.
   Artificer adds both at the scaffold; they are never loosened to make
   a change pass — a file over the limit is split by responsibility
-  (Architecture Guild, "Codebase map and module granularity").
+  (Architecture Guild, "Codebase map and module granularity"). Only
+  exception: annex `violation-baseline.md`.
 - **Why these numbers**: an agent reads a whole file to change it; a
   300-line file fits in a read with room left for its callers, and a
   50-line function can be reviewed at once. They match the markdown
