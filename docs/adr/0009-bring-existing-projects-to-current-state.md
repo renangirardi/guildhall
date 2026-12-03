@@ -1,7 +1,7 @@
 # ADR 0009: Bring existing projects to the current state
 
 ## Status
-Accepted — implemented; validation on a real Quest pending.
+Accepted — upgrade validated on storva (2026-12-03); adoption unproven.
 
 Confirmed by the developer in conversation, 2026-12-03.
 

@@ -1,8 +1,8 @@
 # Ops/Infra Guild — Pipeline special cases
 
 > Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
-> scaffolding CI, a Dependabot PR, Lighthouse on a Preview, or a Quest
-> that commits directly to `main`.
+> scaffolding CI, a Dependabot PR, Lighthouse on a Preview, a Quest not
+> linked to Vercel, or one that commits directly to `main`.
 > Evidence for every rule: storva (2026-11/12), one Quest so far.
 
 ## Dependabot pull requests
@@ -13,11 +13,36 @@ commits (`chore: Bump …`) fail commitlint's `subject-case` even with
   `dependabot[bot]` (`github.event.pull_request.user.login`), not by
   branch prefix, which anyone can type.
 - Every other check runs on its PRs unchanged; jobs that `need` steps
-  1-2 must still run when those are skipped.
+  1-2 must still run when those are skipped (next section).
+- On `main`, the commits of a merged Dependabot PR are exempt from the
+  commit format check, where that check exists.
 - The scaffolded `dependabot.yml` sets `commit-message.prefix: chore`.
 > Enforcement: automated (custom) — a condition in the CI workflow.
 > Evidence: three storva Dependabot commits run through commitlint,
 > 2026-12-03; all failed.
+
+## Jobs after a skippable job
+Steps 1-2 are skipped on pushes to `main` and on Dependabot PRs. GitHub
+then also skips every job whose direct **or indirect** `needs` was
+skipped, unless it has an `if` of its own.
+- Steps 3-9: `if: ${{ !failure() && !cancelled() }}`.
+- Build: `if: ${{ !cancelled() && needs.<job>.result == 'success' }}`, with
+  one such test for each job it needs.
+
+Evidence: storva's Build never ran on `main` (run of 2026-12-03); with the
+condition it ran on PR #4.
+> Enforcement: agent-reviewed — Warden, in any change to the workflow.
+
+## Secret scan on pull requests
+On a pull request, `gitleaks-action` lists the commits through the API;
+with only `contents: read` it fails on a private repository before it
+scans. Set on that job alone:
+- `permissions`: `contents: read` and `pull-requests: read`.
+- `GITLEAKS_ENABLE_COMMENTS: "false"`: a comment would need write access,
+  and a leak fails the job anyway.
+
+Evidence: storva PR #4, 2026-12-03: 403 without it, passed with it.
+> Enforcement: automated — the job fails without the permission.
 
 ## Lighthouse on the Preview deployment
 CI step 11 needs the Preview URL and must get past Vercel Deployment
@@ -36,6 +61,17 @@ that the gate really blocks: it must be red on a score below threshold
 and not green before the audit ends. Record the result in
 `docs/accessibility.md`.
 > Enforcement: agent-reviewed — Warden checks the recorded result.
+
+## A Quest not linked to Vercel yet
+There is no Preview, so step 11 never triggers:
+- On each PR it is `unverified`, and said so at Warden's Checkpoint. This
+  alone does not stop the merge: nothing is deployed.
+- Linking the project deploys `main` to production at once. So before
+  linking it, run `lhci autorun` against `next start` on `main`; a score
+  below threshold is fixed first. `/quest-ship` does not start the first
+  deploy without that result.
+- On the first PR after linking, do the gate check above.
+> Enforcement: agent-reviewed — Quartermaster, before the first deploy.
 
 ## Committing directly to `main`
 Pull requests are the default. Committing to `main` is a deviation the

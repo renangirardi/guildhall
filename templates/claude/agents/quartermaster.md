@@ -46,7 +46,8 @@ stop without scaffolding anything.
    `web-app`. Any red check or regression blocks the deploy: report it.
    A check that can't run is `manually verified` or `unverified`, never
    green; stop on `unverified` until the developer decides (annex
-   `guilds/ops-infra/pipeline-cases.md`).
+   `guilds/ops-infra/pipeline-cases.md`). Not linked to Vercel yet: same
+   annex, before you link or deploy anything.
 2. **Deploy** the routine way. This is the one production action you
    may execute without stopping.
 3. **Monitor**: watch the healthcheck and metrics. On an alert, a

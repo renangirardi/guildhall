@@ -52,7 +52,8 @@ this run, ask. The suite results from before any change are in
 `docs/conformance.md`, "Before".
 
 ## `docs/conformance.md`
-Written fresh by each run (the previous one is in git). At most 150 lines.
+Written fresh by each run (the previous one is in git), keeping the open
+"tooling" rows of the previous one. At most 150 lines.
 ```markdown
 # Conformance
 
@@ -77,8 +78,13 @@ The developer decides each row; propose one and say why.
   accepts (Code Style Guild, annex `violation-baseline.md`). Source code
   is changed only for the latter, with a failing test first and the full
   suite after.
-- **backlog** — any other source change. It becomes a backlog entry and
+- **backlog** — any other source or test change. It becomes a backlog entry and
   is done by `/quest-forge`, with its gates.
+- **tooling** — CI, hooks, scripts or config that is not done now. Not a
+  feature, so it is not put in the backlog: it stays in
+  `docs/conformance.md` and is done outside `/quest-forge`, in a pull
+  request of its own that Warden reviews, with a Checkpoint before merge;
+  the row is then marked done.
 - **accept** — stays as it is, recorded in an ADR by the agent that found
   it (Artificer, for Warden's). Rules that provide their own exception,
   such as Monitoring's for analytics, need no ADR.

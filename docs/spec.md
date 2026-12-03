@@ -32,14 +32,14 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.33`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.12`**, CLI (`package.json`) **`0.7.0`**.
+  **`0.1.34`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.13`**, CLI (`package.json`) **`0.7.0`**.
 - Quest real de referência: `calculator-quest`, completa até o deploy no
   fluxo linear antigo (ADR 0003).
 - **Quest em andamento no modelo de três fases:** `storva`; suas 48
   propostas foram revisadas (Guilds `0.1.26` a `0.1.31`).
 - **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`). **Em
-  andamento:** ADR 0009 (tag `v0.7.0`); falta validar numa Quest real.
+  andamento:** ADR 0009 (tag `v0.7.0`); adoção ainda não provada.
 
 ---
 

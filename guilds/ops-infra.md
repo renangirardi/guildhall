@@ -24,10 +24,12 @@ Guild by name resolves to the file below.
 
 - **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
   "Framework Preset: vercel.json and first-deploy verification".
-- **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, Lighthouse on
-  a Preview, or committing directly to `main`. Sections: "Dependabot
-  pull requests", "Lighthouse on the Preview deployment", "Committing
-  directly to `main`".
+- **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, skipped jobs,
+  the secret scan on PRs, Lighthouse on a Preview, no Vercel link yet, or
+  committing directly to `main`. Sections: "Dependabot pull requests",
+  "Jobs after a skippable job", "Secret scan on pull requests",
+  "Lighthouse on the Preview deployment", "A Quest not linked to Vercel
+  yet", "Committing directly to `main`".
 - **`rationale.md`** — questioning why the pipeline is shaped as it is.
   Sections: "Where the branch-naming and commit-format checks run",
   "Why PR hygiene is a separate tier".
@@ -58,7 +60,7 @@ Guild by name resolves to the file below.
      enforceable at compile time rather than just a convention.
   7. Unit tests with coverage — `vitest --coverage`, contract tests
      included (Testing/QA Guild; see "Regression gates").
-  8. Secret scan — `gitleaks` (Security Guild).
+  8. Secret scan — `gitleaks` (Security Guild; annex `pipeline-cases.md`).
   9. Dependency audit — `npm audit` (Security Guild).
   10. Build — `next build` (or equivalent), verifying the production
       build actually succeeds.
@@ -96,9 +98,10 @@ the skills enforce the rest at each Checkpoint.
   feedback only: like that hook it can be skipped, so CI step 7 stays
   the gate.
 - **`/lib` coverage never drops** — `vitest.config.mts` sets
-  `coverage.thresholds.autoUpdate: true`, so each run that raises `/lib`
-  coverage rewrites its thresholds upward (the UI layer has none to
-  ratchet, per the Testing/QA Guild) and that change is committed
+  `coverage.thresholds.autoUpdate` to `(n) => Math.floor(n)`, so each run
+  that raises `/lib` coverage past a whole point rewrites its thresholds
+  upward (whole points leave room between Node versions; the UI layer has
+  none to ratchet, per the Testing/QA Guild) and that change is committed
   with the feature. CI fails when coverage falls below the committed
   numbers; lowering them by hand needs a justification at the
   Checkpoint, same as editing an existing test.
@@ -135,7 +138,8 @@ the skills enforce the rest at each Checkpoint.
 - Every Quest keeps a committed `.env.example` listing variable *names*
   only (no real values) — the contract for what must be configured in
   Vercel. It must be updated in the same PR that introduces a new
-  variable.
+  variable. A secret only CI reads (a GitHub repository secret) is listed
+  too, commented out, in a section of its own that says so.
 - If a secret is ever caught by the `gitleaks` CI job (or otherwise
   leaked), the fix is to rotate it in Vercel and redeploy — removing it
   from git history alone does not resolve the leak, since the exposed

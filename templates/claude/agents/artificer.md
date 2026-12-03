@@ -54,7 +54,7 @@ Set up, per the Guilds above: the folder layout from
 `docs/architecture.md`; ESLint (with `max-lines` and
 `max-lines-per-function`), Prettier (with the Guild's
 `.prettierignore`), `dependency-cruiser` and the
-`lint:deps` script; Vitest with coverage thresholds and `autoUpdate`;
+`lint:deps` script; Vitest with coverage thresholds and `autoUpdate` (rounding down);
 `husky` `commit-msg` and `pre-push` hooks; `.env.example` and
 `.gitignore`; `dependabot.yml`; for `web-app`/`api`, the CI pipeline and deploy config
 (annex `guilds/ops-infra/pipeline-cases.md`).

@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.11** (2026-12-03) — `pipeline-cases.md`: jobs after a skippable
+  job, secret scan on PRs, Quests not linked to Vercel, Dependabot commits
+  on `main`. Coverage ratchet rounds down. CI-only secrets in
+  `.env.example`. From storva's upgrade.
 - **0.1.10** (2026-12-03) — New annex `pipeline-cases.md`: Dependabot PRs
   skip PR hygiene, Lighthouse on a Preview, and what replaces the gates
   when committing directly to `main`. From storva.

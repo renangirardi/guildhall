@@ -61,7 +61,9 @@ from silence. On approval, a `Proposed` ADR of that step becomes
 `Accepted` (Documentation Guild, "ADR format").
 
 After each approval, list the changed files and propose a commit for that
-step. Commit only if the developer says so.
+step. Commit only if the developer says so. Artificer's step has two: the
+tooling, then the violation baseline alone (the first fails lint by
+itself, so they are pushed together).
 
 ## Step-by-step orchestration
 
@@ -73,8 +75,7 @@ A command that does not exist is reported as such, never as passing.
 **1. Herald (adoption only).** Delegate to `herald` in Adopt mode. It
 reads the code, the README and any existing docs, and returns the six
 intake points: what it inferred, to correct, and what it asks. Relay them
-and **end your turn**. With the
-answers, delegate again: it writes `docs/quest-brief.md` and
+and **end your turn**. With the answers, delegate again: it writes `docs/quest-brief.md` and
 `docs/feature-backlog.md`, where existing behavior is `done`.
 **Checkpoint (Herald)**: summarize both; list what was inferred from code
 rather than stated by the developer.
@@ -106,7 +107,8 @@ Checkpoint after each, as in `/quest-forge`'s fix cycle.
 
 **Closing.** When every step is `done` and `approved`, and every row of
 `docs/conformance.md` has a decision: add the "backlog" rows to
-`docs/feature-backlog.md` as `planned`, set the foundation or the upgrade
+`docs/feature-backlog.md` as `planned`, list the open "tooling" rows,
+set the foundation or the upgrade
 entry to `done` with `completedAt`, and point to `/quest-forge`.
 
 ## Respecting gates that live inside the subagents

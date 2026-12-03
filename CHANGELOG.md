@@ -11,6 +11,21 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.34 / agentTemplatesVersion 0.1.13] - 2026-12-03
+
+From storva's `/quest-adopt` upgrade (its PR #4).
+
+### Changed
+- **Ops/Infra Guild** (`0.1.10` → `0.1.11`) — jobs after a skippable job;
+  secret scan permission on PRs; Quests not linked to Vercel; Dependabot
+  commits on `main`; coverage ratchet rounds down; CI-only secrets in
+  `.env.example`.
+- **Code Style Guild** — `lint-config.md` sets `tsPreCompilationDeps`, so
+  type-only imports are checked. No own changelog; this is the record.
+- **`/quest-adopt`** — the baseline has its own commit; new decision
+  "tooling" for work that is not a feature.
+- **ADR 0009** — upgrade validated; adoption unproven.
+
 ## [0.1.33 / agentTemplatesVersion 0.1.12] - 2026-12-03
 
 ### Added

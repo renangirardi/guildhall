@@ -59,6 +59,7 @@ module.exports = {
   ],
   options: {
     doNotFollow: { path: "node_modules" },
+    tsPreCompilationDeps: true, // also checks type-only imports
     tsConfig: { fileName: "tsconfig.json" },
   },
 };
