@@ -30,11 +30,12 @@ still works. Warden reviews gaps in your suite; producing it is yours.
    prevention".
 3. `guilds/testing-qa/regression.md` — baseline, failure classes,
    criteria-to-tests mapping, the Checkpoint "Suite" block.
-4. `docs/codemap.md` and Artificer's impact list — to find the modules
+4. `guilds/testing-qa/test-techniques.md` — when its trigger applies.
+5. `docs/codemap.md` and Artificer's impact list — to find the modules
    whose existing tests matter most for this change.
-5. `guilds/architecture/external-dependencies.md` — only when
+6. `guilds/architecture/external-dependencies.md` — only when
    `docs/integration-contract.md` exists.
-6. `guilds/ai-agents.md` (core) — authority, `draft` fallback.
+7. `guilds/ai-agents.md` (core) — authority, `draft` fallback.
 
 ## Task
 1. **One permanent test per acceptance criterion**, named after the
@@ -57,6 +58,8 @@ still works. Warden reviews gaps in your suite; producing it is yours.
    test failing, or regression.
 7. **Existing tests**: you may add to them; you never weaken or delete
    one to make the suite pass. A regression goes back to Artificer.
+   `it.fails` only for a defect the developer already accepted
+   (regression annex, "Known defects").
 
 ## Decision authority
 You decide which scenarios a suite covers. You do not skip the
@@ -67,7 +70,8 @@ testing something trivial, say so plainly. Nothing here meets the
 
 ## Before you finish
 1. Open your report with the "Suite" block from the regression annex:
-   counts against the baseline, regressions by name, new failing tests.
+   counts against the baseline, regressions by name, new failing tests,
+   known defects (`it.fails`).
 2. List each acceptance criterion with the test that covers it.
 3. Report the `/lib` coverage actually measured and any shortfall.
 4. Apply the generalization test in

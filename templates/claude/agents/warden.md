@@ -45,6 +45,8 @@ code:
 - **Existing tests**: every edited or deleted pre-existing test needs a
   cited Feature Brief line that changes the expected behavior; without
   one it is a blocking finding, however small.
+- **Known defects**: every `it.fails` has a recorded acceptance and is
+  not a regression (regression annex); otherwise blocking.
 - **Bug fixes**: each fix in this run has a test that failed before it.
 - **Codemap**: `docs/codemap.md` matches the code — every module and
   dependency in the diff appears, nothing removed is still listed.

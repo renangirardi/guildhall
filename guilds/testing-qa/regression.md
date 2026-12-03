@@ -39,6 +39,7 @@ Every Checkpoint from Artificer on opens with one block:
 - Regressions: `lib/cart.test.ts > applies discount once` — <cause>
 - New tests failing: none
 - Already failing: none
+- Known defects (`it.fails`): none
 - Existing tests changed: `lib/price.test.ts > rounds half up` —
   Feature Brief "Rounding", line 3: totals now round half-even
 - Impact list reviewed: `lib/pricing/`, `lib/cart/` (depends on pricing)
@@ -53,6 +54,23 @@ the Feature Brief next to the test that covers it. A criterion with no
 test is a gap Warden flags. Those tests are never deleted when a later
 feature lands; if a later Brief supersedes a criterion, that Brief says
 so and the test changes under rule 3.
+
+## Known defects
+A defect found by QA and not fixed yet may stay in the suite as
+`it.fails`, so it is not forgotten. Since that keeps the suite green:
+- It is committed only after the developer explicitly accepts the
+  defect at a Checkpoint, recorded in the feature's `note` in
+  `.quest-progress.json`. Until then the test is an ordinary failing
+  one, and blocks.
+- It is never used for a regression.
+- It carries a "known defect" comment, and was seen failing on the
+  intended assertion. It asserts one thing after a setup check, and no
+  fixed timeout is its success condition.
+- Every "Suite" block lists all of them, from any feature.
+- Once fixed, `it.fails` becomes `it`; rule 3 allows that edit.
+Evidence: storva, `/quest-forge workout-session`, 2026-12.
+> Enforcement: agent-reviewed — Warden compares the suite's `it.fails`
+> tests with the recorded acceptances; one without is blocking.
 
 ## Escaped regressions
 When a regression is found after its feature was marked `done` (by the

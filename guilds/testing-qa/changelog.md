@@ -1,0 +1,24 @@
+# Testing/QA Guild — Changelog
+
+> Annex of `guilds/testing-qa.md` (see its "Annexes" index). Read when:
+> tracing why a rule changed. Not part of the rules; newest first.
+> A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
+> another annex; its "Annexes" index says where.
+
+- **0.1.5** (2026-12-03) — Alias resolution no longer names the plugin;
+  axe matchers must work and type-check; shared helpers live in
+  `testing/`. New annex `test-techniques.md`; `regression.md` gains
+  "Known defects". This changelog moved to an annex. From storva.
+- **0.1.4** (2026-12-01) — Wording only: references to the retired
+  numbered flow ("development flow step N") now name the skill or agent.
+- **0.1.3** (2026-12-01) — "Minimum coverage": 80% is a floor that
+  ratchets up; regression gates point to Ops/Infra (cross-guild sync).
+- **0.1.2** (2026-12-01) — Added "Regression prevention" (seven rules) and
+  annex `regression.md`; Purpose now names the three-phase skills.
+  Evidence: ADR 0008.
+- **0.1.1** (2026-08-25) — Added the `vite-tsconfig-paths` plugin and the
+  explicit `afterEach(() => cleanup())` requirement to "Default
+  framework" for web-app Quests. Evidence: calculator-quest, step 7
+  (Sentinel). Tracked under the shared `guilds/manifest.json` version —
+  see the root `CHANGELOG.md` and the README's "Adding or editing a
+  guild" section for the versioning convention.

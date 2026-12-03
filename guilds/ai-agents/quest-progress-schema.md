@@ -95,6 +95,9 @@ phase/feature/deploy involves, individually:
   `failing` tests). Never rewritten by a later pass of the same run; a
   test passing here and failing later is a regression (Testing/QA Guild,
   "Regression prevention").
+- **`features[].note`** — optional free text: what the developer
+  explicitly accepted at a Checkpoint (a flagged finding as-is, a known
+  defect — Testing/QA Guild, "Known defects").
 - **`deploys`** — an array, one entry appended per `/quest-ship`
   invocation. Top-level `checkpoint` is the pre-deploy *scope* Checkpoint
   — approving which features go in *before* Quartermaster acts — kept

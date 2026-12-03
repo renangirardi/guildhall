@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.17** (2026-12-03) — "Folder structure" names the optional
+  `/testing` folder (Testing/QA; cross-guild sync).
 - **0.1.16** (2026-12-03) — New annex `offline-pwa.md`: service worker,
   offline navigation and the offline check. From storva.
 - **0.1.15** (2026-12-01) — "External dependencies": each contract entry

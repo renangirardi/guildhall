@@ -121,8 +121,8 @@ error via an ESLint override added at scaffold time) and `axe-core`
 layer rule already requires, via `vitest-axe` or equivalent):
 - **Color contrast** — 4.5:1 minimum for normal text, 3:1 for large text
   (18pt+, or 14pt+ bold) and UI components, checked against `tokens.ts`
-  color pairs. Pairs that fail in the default palette: annex
-  `default-tokens.md`.
+  color pairs (axe in jsdom cannot check it). Pairs that fail in the
+  default palette: annex `default-tokens.md`.
 - **Alt text** — every image has meaningful `alt` text, or an explicit
   `alt=""` for a genuinely decorative one. Never omitted.
 - **Semantic HTML** — interactive elements use their native tag

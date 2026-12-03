@@ -11,6 +11,26 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.29 / agentTemplatesVersion 0.1.9] - 2026-12-03
+
+Fourth batch of storva's `guild-proposals.md` review (batch D).
+
+### Added
+- **Testing/QA Guild** (`0.1.4` → `0.1.5`) — annex `test-techniques.md`;
+  "Known defects" in `regression.md` (`it.fails` only with recorded
+  developer acceptance, never for a regression); shared helpers in
+  `testing/`; alias resolution from `tsconfig.json` without naming the
+  plugin; axe matchers must work and type-check. Its changelog moved to
+  an annex.
+
+### Changed
+- **AI/Agents Guild** (`0.1.16` → `0.1.17`) — schema documents
+  `features[].note`.
+- **Architecture Guild** (`0.1.16` → `0.1.17`) — optional `/testing`.
+- **UX/Frontend Guild** — contrast is not checked by axe in jsdom.
+- **Templates** (`0.1.8` → `0.1.9`) — Sentinel, Warden and
+  `/quest-forge` apply "Known defects"; Sentinel reads the new annex.
+
 ## [0.1.28] - 2026-12-03
 
 Third batch of storva's `guild-proposals.md` review (batch C).

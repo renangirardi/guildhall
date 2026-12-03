@@ -133,6 +133,8 @@ decided on information that doesn't exist yet.
   file they test (`.test.ts` / `.test.tsx` in the same directory), not
   mirrored into a parallel `/tests` tree. This Guild's folder structure
   does not redefine that rule — it simply doesn't contradict it.
+- `/testing` — only when suites share helpers or fakes (Testing/QA
+  Guild, "File organization").
 - This layout currently covers web-app Quests only; other Quest types
   (CLI, script) don't yet have a defined default folder layout (see "Out
   of scope").

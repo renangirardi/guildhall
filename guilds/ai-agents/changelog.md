@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.17** (2026-12-03) — `.quest-progress.json` schema documents
+  `features[].note`, already used in practice (Testing/QA "Known
+  defects"; cross-guild sync).
 - **0.1.16** (2026-12-02) — "Per-agent Checkpoints": an approval also
   flips the agent's `Proposed` ADRs to `Accepted` (Documentation
   Guild, "ADR format").

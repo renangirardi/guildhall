@@ -81,7 +81,8 @@ summary for Artificer, Sentinel and Warden opens with the agent's
 an existing test changed without a cited Feature Brief line means the
 Checkpoint cannot be approved as-is: say so and offer to route back to
 Artificer. The developer may still explicitly accept a known failure;
-record that in the feature's entry.
+record that in the feature's `note`. An accepted defect that isn't a
+regression may become `it.fails` (regression annex, "Known defects").
 
 **Herald — Feature Brief Mode.** Delegate to `herald`, telling it
 explicitly it is running in **Feature Brief Mode** for the one resolved

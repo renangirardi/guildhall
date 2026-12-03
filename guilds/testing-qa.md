@@ -19,23 +19,31 @@ read an annex when its trigger applies.
 - **`regression.md`** — running `/quest-forge` or `/quest-ship`, writing
   tests, or reviewing. Sections: "Recording the baseline", "Classifying
   a failure", "Reporting at the Checkpoint", "Acceptance criteria to
-  tests", "Escaped regressions".
+  tests", "Known defects", "Escaped regressions".
+- **`test-techniques.md`** — tests involving the clock or local dates,
+  async absence, browser APIs, storage failures, `next/navigation`, or
+  axe matchers.
+- **`changelog.md`** — this Guild's version history.
 
 ### Default framework
 - Vitest is the standard test runner and assertion library for all Quests.
 - For Quests with a UI layer, add `@testing-library/react` and
   `@testing-library/user-event` for component tests — no other component
   testing library is used unless the Quest Brief states a specific reason.
-- For web-app Quests, the generated `vitest.config.mts` must include the
-  `vite-tsconfig-paths` plugin so Vitest resolves the `@/*` path alias
-  already defined in `tsconfig.json` — never re-declare those paths by
+- For web-app Quests, the generated `vitest.config.mts` must make Vitest
+  resolve the `@/*` path alias already defined in `tsconfig.json`: native
+  `resolve.tsconfigPaths: true` where Vite supports it, the
+  `vite-tsconfig-paths` plugin otherwise — never re-declare those paths by
   hand inside `vitest.config.mts`; a hand-copied `paths` map silently
   drifts from `tsconfig.json` the moment either one changes.
 - For web-app Quests, the generated `vitest.setup.ts` must import
   `cleanup` from `@testing-library/react` and call it in an explicit
   `afterEach(() => cleanup())` — without it, DOM nodes rendered by one
   test leak into the next test in the same file.
-- **Why this is a rule now, not a suggestion:** both gaps surfaced as the
+- For web-app Quests, `vitest.setup.ts` also makes the axe matcher
+  (`toHaveNoViolations`) work and type-check (UX/Frontend Guild,
+  "Accessibility baseline"). Annex `test-techniques.md` has a recipe.
+- **Why alias and cleanup are rules, not suggestions:** both gaps surfaced as the
   same failure in the same Quest — the scaffolded Vitest setup for a
   web-app Quest didn't resolve `@/*` imports, breaking every component
   test that imports through the alias on its very first run, and never
@@ -43,8 +51,8 @@ read an annex when its trigger applies.
   same file. Evidence: calculator-quest, step 7 (Sentinel).
 > Enforcement: automated (custom) — a setup script checks `vitest` (and
 > `@testing-library/react` for web-app Quests) are present in
-> `package.json` after scaffold, and that `vitest.config.mts` includes
-> `vite-tsconfig-paths` and `vitest.setup.ts` calls `cleanup()` inside an
+> `package.json` after scaffold, and that `vitest.config.mts` sets
+> `tsconfigPaths` or uses `vite-tsconfig-paths`, and `vitest.setup.ts` calls `cleanup()` inside an
 > `afterEach` for web-app Quests.
 
 ### File organization
@@ -54,8 +62,13 @@ read an annex when its trigger applies.
 - No separate top-level `/tests` or `__tests__` mirror tree — co-location
   keeps a test next to the code it exercises and makes an untested file
   visually obvious.
+- Helpers and fakes shared by several suites live in one root `testing/`
+  folder: excluded from coverage, holding no tests, never imported by
+  production code. It is not `mocks/` (Architecture Guild, "External
+  dependencies"), which stands in for unbuilt services.
 > Enforcement: automated (custom) — a script checks that every non-trivial
 > file under `/lib` has a matching `.test.ts` file in the same directory.
+> That only tests import from `testing/` is agent-reviewed (Warden).
 
 ### Minimum coverage
 - `/lib` (pure business logic) must maintain at least **80% line
@@ -147,7 +160,8 @@ report format and examples: annex `regression.md`.
 3. **Existing tests are not edited to pass** — Artificer never changes
    or deletes an existing test to make it pass. When a Feature Brief
    genuinely changes expected behavior, the test change is listed at
-   the Checkpoint with the Brief line that justifies it.
+   the Checkpoint with the Brief line that justifies it. Turning an
+   `it.fails` into `it` once its defect is fixed is not such an edit.
 4. **Bug fixes start with a failing test** — one that reproduces the bug
    and fails before the fix, and stays in the suite after it.
 5. **Impact analysis before implementing** — Artificer lists the modules
@@ -216,16 +230,4 @@ test, not just detecting its existence — ever does.
 See the master spec, section 6.
 
 ## Changelog
-- **0.1.4** (2026-12-01) — Wording only: references to the retired
-  numbered flow ("development flow step N") now name the skill or agent.
-- **0.1.3** (2026-12-01) — "Minimum coverage": 80% is a floor that
-  ratchets up; regression gates point to Ops/Infra (cross-guild sync).
-- **0.1.2** (2026-12-01) — Added "Regression prevention" (seven rules) and
-  annex `regression.md`; Purpose now names the three-phase skills.
-  Evidence: ADR 0008.
-- **0.1.1** (2026-08-25) — Added the `vite-tsconfig-paths` plugin and the
-  explicit `afterEach(() => cleanup())` requirement to "Default
-  framework" for web-app Quests. Evidence: calculator-quest, step 7
-  (Sentinel). Tracked under the shared `guilds/manifest.json` version —
-  see the root `CHANGELOG.md` and the README's "Adding or editing a
-  guild" section for the versioning convention.
+See `guilds/testing-qa/changelog.md`.
