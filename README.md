@@ -18,7 +18,7 @@ Without a local checkout (e.g. in a Quest's CI), run a tagged version
 straight from GitHub — the repository must be readable from there:
 
 ```bash
-npx --yes github:renangirardi/guildhall#v0.6.0 check .
+npx --yes github:renangirardi/guildhall#v0.7.0 check .
 ```
 
 Every CLI version bump gets a matching `v<version>` git tag;
@@ -67,8 +67,13 @@ This installs, into `./my-quest`:
 - `guild-proposals.md` and `process-gaps.md` — scaffolded empty, for
   agents to log candidate Guild rules and out-of-scope findings as the
   Quest progresses.
-- `docs/feature-backlog.md` and `docs/features/` — scaffolded empty,
-  populated by Herald during `/quest-embark` and `/quest-forge`.
+- `docs/feature-backlog.md`, `docs/codemap.md` and `docs/features/` —
+  scaffolded empty, populated by the agents in `/quest-embark` and
+  `/quest-forge`.
+
+`init` writes nothing, and lists the conflicts, if it would overwrite an
+existing Guild, agent or skill path. In a directory that already has a
+lock, use `update`.
 
 Update an existing Quest to the latest guildhall version (guilds, agent
 templates, and skills):
@@ -76,6 +81,11 @@ templates, and skills):
 ```bash
 guildhall update ./my-quest
 ```
+
+It installs whatever the current version ships for the Quest's type,
+removes agents and skills guildhall once installed and has retired (never
+your own), creates missing living files without touching existing ones,
+and prints the size check as a report.
 
 Review proposals logged by agents across one or more Quests:
 
@@ -127,7 +137,7 @@ breaks or misleads every Quest pinned to it.
    patch).
 2. Add the entry to `CHANGELOG.md` (`**`bin/cli.js`** (`package.json`
    `A` → `B`)`) and update the versions in `docs/spec.md`, section 1.
-3. Run `node bin/cli.js check` — it must pass.
+3. Run `npm test` and `node bin/cli.js check` — both must pass.
 4. Commit. The tag goes on the **last** commit of the version, so finish
    every change for it first.
 5. Tag that commit: `git tag -a vX.Y.Z -m "guildhall CLI X.Y.Z"`.

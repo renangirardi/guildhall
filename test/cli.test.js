@@ -1,0 +1,159 @@
+"use strict";
+
+const { test } = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const { spawnSync } = require("node:child_process");
+
+const CLI = path.join(__dirname, "..", "bin", "cli.js");
+const LOCK = ".guildhall-lock.json";
+
+function quest(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "guildhall-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return {
+    dir,
+    run: (command, ...args) =>
+      spawnSync(process.execPath, [CLI, command, dir, ...args], { encoding: "utf8" }),
+    has: (rel) => fs.existsSync(path.join(dir, rel)),
+    read: (rel) => fs.readFileSync(path.join(dir, rel), "utf8"),
+    write: (rel, content) => {
+      fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+      fs.writeFileSync(path.join(dir, rel), content);
+    },
+    editLock(change) {
+      const lock = JSON.parse(this.read(LOCK));
+      change(lock);
+      this.write(LOCK, JSON.stringify(lock));
+    },
+  };
+}
+
+for (const type of ["web-app", "api", "cli", "script"]) {
+  test(`init of a ${type} Quest passes check`, (t) => {
+    const q = quest(t);
+    assert.strictEqual(q.run("init", `--type=${type}`).status, 0);
+    assert.strictEqual(q.run("check").status, 0);
+    assert.ok(q.has("docs/codemap.md"));
+  });
+}
+
+test("init refuses a Quest that already has a lock", (t) => {
+  const q = quest(t);
+  q.run("init");
+  const before = q.read(LOCK);
+  const result = q.run("init", "--type=cli");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stderr, /Run "update" instead/);
+  assert.strictEqual(q.read(LOCK), before);
+});
+
+test("init lists collisions and writes nothing", (t) => {
+  const q = quest(t);
+  q.write(".claude/agents/scribe.md", "mine");
+  q.write("guilds/security/notes.md", "mine");
+  const result = q.run("init");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stderr, /\.claude\/agents\/scribe\.md/);
+  assert.match(result.stderr, /guilds\/security/);
+  assert.strictEqual(q.read(".claude/agents/scribe.md"), "mine");
+  assert.ok(q.has("guilds/security/notes.md"));
+  assert.ok(!q.has(LOCK));
+  assert.ok(!q.has("guilds/data.md"));
+});
+
+test("init keeps unrelated files in an existing project", (t) => {
+  const q = quest(t);
+  q.write(".claude/agents/mine.md", "mine");
+  q.write("docs/codemap.md", "my map");
+  assert.strictEqual(q.run("init").status, 0);
+  assert.strictEqual(q.read(".claude/agents/mine.md"), "mine");
+  assert.strictEqual(q.read("docs/codemap.md"), "my map");
+});
+
+test("update needs a lock", (t) => {
+  const q = quest(t);
+  assert.strictEqual(q.run("update").status, 1);
+});
+
+test("update rejects an unknown questType before changing anything", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.editLock((lock) => (lock.questType = "game"));
+  const before = q.read(LOCK);
+  assert.strictEqual(q.run("update").status, 1);
+  assert.strictEqual(q.read(LOCK), before);
+});
+
+test("update creates missing living files at the same version, keeping others", (t) => {
+  const q = quest(t);
+  q.run("init");
+  fs.rmSync(path.join(q.dir, "docs/codemap.md"));
+  q.write("process-gaps.md", "my gaps");
+  const result = q.run("update");
+  assert.strictEqual(result.status, 0);
+  assert.match(result.stdout, /Already up to date/);
+  assert.match(result.stdout, /Created missing docs.codemap\.md/);
+  assert.ok(q.has("docs/codemap.md"));
+  assert.strictEqual(q.read("process-gaps.md"), "my gaps");
+});
+
+test("update installs agents and Guilds added since init", (t) => {
+  const q = quest(t);
+  q.run("init");
+  fs.rmSync(path.join(q.dir, ".claude/agents/scribe.md"));
+  fs.rmSync(path.join(q.dir, "guilds/data.md"));
+  q.editLock((lock) => {
+    lock.installedAgents = lock.installedAgents.filter((a) => a !== "scribe");
+    lock.installedGuilds = lock.installedGuilds.filter((g) => g !== "data");
+  });
+  assert.strictEqual(q.run("update").status, 0);
+  assert.ok(q.has(".claude/agents/scribe.md"));
+  assert.ok(q.has("guilds/data.md"));
+  assert.ok(JSON.parse(q.read(LOCK)).installedGuilds.includes("data"));
+});
+
+test("update removes only retired agents and skills guildhall installed", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write(".claude/agents/oldie.md", "retired");
+  q.write(".claude/skills/old-skill/SKILL.md", "retired");
+  q.write(".claude/skills/quest-flow/SKILL.md", "retired, not in the lock");
+  q.write(".claude/agents/mine.md", "mine");
+  q.write(".claude/skills/my-skill/SKILL.md", "mine");
+  q.editLock((lock) => {
+    lock.installedAgents.push("oldie");
+    lock.installedSkills.push("old-skill");
+  });
+  assert.strictEqual(q.run("update").status, 0);
+  assert.ok(!q.has(".claude/agents/oldie.md"));
+  assert.ok(!q.has(".claude/skills/old-skill"));
+  assert.ok(!q.has(".claude/skills/quest-flow"));
+  assert.strictEqual(q.read(".claude/agents/mine.md"), "mine");
+  assert.strictEqual(q.read(".claude/skills/my-skill/SKILL.md"), "mine");
+});
+
+test("update never follows a path written in the lock", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write("src/keep.md", "mine");
+  q.editLock((lock) => {
+    lock.installedAgents.push("../../src/keep");
+    lock.installedSkills.push("../../src", "..", "");
+  });
+  assert.strictEqual(q.run("update").status, 0);
+  assert.strictEqual(q.read("src/keep.md"), "mine");
+  assert.ok(q.has(".claude/agents/herald.md"));
+});
+
+test("update reports an oversized file without failing; check fails", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write("docs/adr/0001-long.md", "line\n".repeat(81));
+  const result = q.run("update");
+  assert.strictEqual(result.status, 0);
+  assert.match(result.stdout, /FAIL docs\/adr\/0001-long\.md/);
+  assert.strictEqual(q.run("check").status, 1);
+});

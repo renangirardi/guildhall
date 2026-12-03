@@ -85,90 +85,83 @@ function listSkillDirs() {
     .map((e) => e.name);
 }
 
-function cmdInit({ positional, flags }) {
-  const targetDir = path.resolve(positional[0] || ".");
-  const questType = flags.type || "web-app";
+const LOCK_FILE = ".guildhall-lock.json";
 
-  const manifest = loadManifest();
-  const validTypes = new Set(
-    manifest.guilds.flatMap((g) => g.appliesTo)
-  );
-  if (!validTypes.has(questType)) {
-    console.error(
-      `Unknown quest type "${questType}". Known types: ${[...validTypes].join(", ")}`
-    );
-    process.exit(1);
-  }
+function lockPathOf(targetDir) {
+  return path.join(targetDir, LOCK_FILE);
+}
 
-  const selected = selectGuilds(manifest, questType);
-  const outGuildsDir = path.join(targetDir, "guilds");
-  fs.mkdirSync(outGuildsDir, { recursive: true });
+// Single lock file for the whole guildhall installation (guilds +
+// agent-orchestration templates), at the Quest root rather than nested
+// under guilds/ — it now tracks more than just guild content, so
+// nesting it under guilds/ would misstate its own scope. guildhallVersion
+// and agentTemplatesVersion are tracked as separate fields, not one: the
+// two manifests (guilds/manifest.json, templates/manifest.json) version
+// independently, and coupling them would force an agent-template refresh
+// every time a guild's content changes, or vice versa, for no reason.
+function writeLock(targetDir, lock) {
+  fs.writeFileSync(lockPathOf(targetDir), JSON.stringify(lock, null, 2));
+}
 
-  for (const guild of selected) installGuild(guild, outGuildsDir);
-
-  // Agent-orchestration templates (spec section 5/11): subagents are
-  // filtered by appliesTo the same way guilds are — quartermaster is the
-  // one currently narrowed to web-app/api, so a cli/script Quest simply
-  // never receives quartermaster.md rather than relying only on its own
-  // internal "not applicable" check. The three Quest-phase skills
-  // (quest-embark, quest-forge, quest-ship — replacing the retired
-  // quest-flow, AI/Agents Guild's "Orchestration model") are copied
-  // unconditionally, whole directories at a time, via copyDirRecursive
-  // below: they're the orchestrators themselves, not a per-type Guild
-  // consumer, so every Quest type needs all three, and nothing here
-  // hardcodes their names — this loop and copyDirRecursive just copy
-  // whatever directories currently exist under templates/claude/skills/.
-  // The agent manifest is copied in full (not filtered) so a skill can
-  // read appliesTo at runtime, e.g. to decide whether to invoke
-  // quartermaster at all.
-  const agentManifest = loadAgentManifest();
-  const selectedAgents = selectAgents(agentManifest, questType);
+function installAgentsAndSkills(targetDir, agents) {
   const outClaudeDir = path.join(targetDir, ".claude");
   const outAgentsDir = path.join(outClaudeDir, "agents");
   fs.mkdirSync(outAgentsDir, { recursive: true });
-
-  for (const agent of selectedAgents) {
-    const src = path.join(AGENTS_DIR, agent.file);
-    const dest = path.join(outAgentsDir, agent.file);
-    fs.copyFileSync(src, dest);
+  for (const agent of agents) {
+    fs.copyFileSync(path.join(AGENTS_DIR, agent.file), path.join(outAgentsDir, agent.file));
   }
-
-  const outSkillsDir = path.join(outClaudeDir, "skills");
-  copyDirRecursive(SKILLS_DIR, outSkillsDir);
-  const installedSkills = listSkillDirs();
-
+  copyDirRecursive(SKILLS_DIR, path.join(outClaudeDir, "skills"));
   fs.copyFileSync(AGENT_MANIFEST_PATH, path.join(outClaudeDir, "quest-manifest.json"));
+}
 
-  // Single lock file for the whole guildhall installation (guilds +
-  // agent-orchestration templates), at the Quest root rather than nested
-  // under guilds/ — it now tracks more than just guild content, so
-  // nesting it under guilds/ would misstate its own scope. guildhallVersion
-  // and agentTemplatesVersion are tracked as separate fields, not one: the
-  // two manifests (guilds/manifest.json, templates/manifest.json) version
-  // independently, and coupling them would force an agent-template refresh
-  // every time a guild's content changes, or vice versa, for no reason.
-  const lockPath = path.join(targetDir, ".guildhall-lock.json");
-  fs.writeFileSync(
-    lockPath,
-    JSON.stringify(
-      {
-        guildhallVersion: manifest.version,
-        agentTemplatesVersion: agentManifest.version,
-        cliVersion: CLI_VERSION,
-        questType,
-        installedGuilds: selected.map((g) => g.id),
-        installedAgents: selectedAgents.map((a) => a.id),
-        installedSkills,
-      },
-      null,
-      2
-    )
-  );
+// Everything `init` would overwrite. A guilds/<id>/ directory counts even
+// for a Guild with no annexes, because installGuild replaces it wholesale.
+function findInitCollisions(targetDir, guilds, agents) {
+  const candidates = [
+    ...guilds.flatMap((g) => [`guilds/${g.file}`, `guilds/${g.id}`]),
+    ...agents.map((a) => `.claude/agents/${a.file}`),
+    ...listSkillDirs().map((s) => `.claude/skills/${s}`),
+    ".claude/quest-manifest.json",
+  ];
+  return candidates.filter((c) => fs.existsSync(path.join(targetDir, c)));
+}
+
+// Names shipped once and later dropped, for locks that don't list them.
+const RETIRED_SKILLS = ["quest-flow"];
+const SAFE_NAME = /^[a-z0-9-]+$/;
+
+// Removes agents and skills guildhall installed and no longer ships for
+// this Quest. Only names in the lock or RETIRED_SKILLS are candidates, so
+// the developer's own agents and skills are never touched. Lock names
+// become paths to delete, hence SAFE_NAME.
+function removeRetired(targetDir, lock, agents) {
+  const agentIds = new Set(agents.map((a) => a.id));
+  const skills = new Set(listSkillDirs());
+  const stale = [
+    ...(lock.installedAgents || [])
+      .filter((id) => SAFE_NAME.test(id) && !agentIds.has(id))
+      .map((id) => `.claude/agents/${id}.md`),
+    ...[...new Set([...(lock.installedSkills || []), ...RETIRED_SKILLS])]
+      .filter((id) => SAFE_NAME.test(id) && !skills.has(id))
+      .map((id) => `.claude/skills/${id}`),
+  ].filter((rel) => fs.existsSync(path.join(targetDir, rel)));
+  stale.forEach((rel) => fs.rmSync(path.join(targetDir, rel), { recursive: true, force: true }));
+  return stale;
+}
+
+// Living files: written once, when missing, by `init` and `update`; an
+// existing one is never touched. Returns the paths created.
+function scaffoldLivingFiles(targetDir) {
+  const created = [];
+  const create = (filePath, content) => {
+    fs.writeFileSync(filePath, content);
+    created.push(path.relative(targetDir, filePath).split(path.sep).join("/"));
+  };
 
   // Scaffold the proposal log if it doesn't exist yet.
   const proposalsPath = path.join(targetDir, "guild-proposals.md");
   if (!fs.existsSync(proposalsPath)) {
-    fs.writeFileSync(
+    create(
       proposalsPath,
       "# Guild proposals\n\n" +
         "Log improvement proposals discovered while building this Quest.\n" +
@@ -185,7 +178,7 @@ function cmdInit({ positional, flags }) {
   // "Logging a `process-gaps.md` entry."
   const processGapsPath = path.join(targetDir, "process-gaps.md");
   if (!fs.existsSync(processGapsPath)) {
-    fs.writeFileSync(
+    create(
       processGapsPath,
       "# Process gaps\n\n" +
         "Log a real finding an agent concluded was not its scope to act on\n" +
@@ -221,7 +214,7 @@ function cmdInit({ positional, flags }) {
 
   const featureBacklogPath = path.join(docsDir, "feature-backlog.md");
   if (!fs.existsSync(featureBacklogPath)) {
-    fs.writeFileSync(
+    create(
       featureBacklogPath,
       "# Feature backlog\n\n" +
         "Candidate features for this Quest, in loose one-to-two-sentence\n" +
@@ -243,7 +236,7 @@ function cmdInit({ positional, flags }) {
   // it current (Architecture Guild, "Codebase map and module granularity").
   const codemapPath = path.join(docsDir, "codemap.md");
   if (!fs.existsSync(codemapPath)) {
-    fs.writeFileSync(
+    create(
       codemapPath,
       "# Codebase map\n\n" +
         "Index of this Quest's modules. Written by Loremaster during\n" +
@@ -261,7 +254,7 @@ function cmdInit({ positional, flags }) {
 
   const featuresReadmePath = path.join(featuresDir, "README.md");
   if (!fs.existsSync(featuresReadmePath)) {
-    fs.writeFileSync(
+    create(
       featuresReadmePath,
       "# Feature Briefs\n\n" +
         "One file per forged feature, `<slug>.md`, written the first time\n" +
@@ -276,82 +269,155 @@ function cmdInit({ positional, flags }) {
     );
   }
 
+  return created;
+}
+
+function cmdInit({ positional, flags }) {
+  const targetDir = path.resolve(positional[0] || ".");
+  const questType = flags.type || "web-app";
+
+  const manifest = loadManifest();
+  const validTypes = new Set(
+    manifest.guilds.flatMap((g) => g.appliesTo)
+  );
+  if (!validTypes.has(questType)) {
+    console.error(
+      `Unknown quest type "${questType}". Known types: ${[...validTypes].join(", ")}`
+    );
+    process.exit(1);
+  }
+
+  if (fs.existsSync(lockPathOf(targetDir))) {
+    console.error(`${targetDir} already has a ${LOCK_FILE}. Run "update" instead.`);
+    process.exit(1);
+  }
+
+  const selected = selectGuilds(manifest, questType);
+  const collisions = findInitCollisions(
+    targetDir,
+    selected,
+    selectAgents(loadAgentManifest(), questType)
+  );
+  if (collisions.length > 0) {
+    console.error("init would overwrite these paths; move or rename them first:");
+    collisions.forEach((c) => console.error(`  - ${c}`));
+    process.exit(1);
+  }
+
+  const outGuildsDir = path.join(targetDir, "guilds");
+  fs.mkdirSync(outGuildsDir, { recursive: true });
+
+  for (const guild of selected) installGuild(guild, outGuildsDir);
+
+  // Agent-orchestration templates (spec section 5/11): subagents are
+  // filtered by appliesTo the same way guilds are — quartermaster is the
+  // one currently narrowed to web-app/api, so a cli/script Quest simply
+  // never receives quartermaster.md rather than relying only on its own
+  // internal "not applicable" check. The three Quest-phase skills
+  // (quest-embark, quest-forge, quest-ship — replacing the retired
+  // quest-flow, AI/Agents Guild's "Orchestration model") are copied
+  // unconditionally, whole directories at a time, via copyDirRecursive
+  // below: they're the orchestrators themselves, not a per-type Guild
+  // consumer, so every Quest type needs all three, and nothing here
+  // hardcodes their names — this loop and copyDirRecursive just copy
+  // whatever directories currently exist under templates/claude/skills/.
+  // The agent manifest is copied in full (not filtered) so a skill can
+  // read appliesTo at runtime, e.g. to decide whether to invoke
+  // quartermaster at all.
+  const agentManifest = loadAgentManifest();
+  const selectedAgents = selectAgents(agentManifest, questType);
+  installAgentsAndSkills(targetDir, selectedAgents);
+  const installedSkills = listSkillDirs();
+
+  writeLock(targetDir, {
+    guildhallVersion: manifest.version,
+    agentTemplatesVersion: agentManifest.version,
+    cliVersion: CLI_VERSION,
+    questType,
+    installedGuilds: selected.map((g) => g.id),
+    installedAgents: selectedAgents.map((a) => a.id),
+    installedSkills,
+  });
+  scaffoldLivingFiles(targetDir);
+
   console.log(`Initialized ${selected.length} guild(s) for quest type "${questType}" in ${outGuildsDir}`);
   selected.forEach((g) => console.log(`  - ${g.id} (${g.type})`));
-  console.log(`Installed ${selectedAgents.length} agent(s) in ${outAgentsDir}`);
+  console.log(`Installed ${selectedAgents.length} agent(s) in ${path.join(targetDir, ".claude", "agents")}`);
   selectedAgents.forEach((a) => console.log(`  - ${a.id}`));
-  console.log(`Installed ${installedSkills.length} skill(s) in ${outSkillsDir}`);
+  console.log(`Installed ${installedSkills.length} skill(s) in ${path.join(targetDir, ".claude", "skills")}`);
   installedSkills.forEach((s) => console.log(`  - ${s}`));
-  console.log(`Wrote agent manifest to ${path.join(outClaudeDir, "quest-manifest.json")}`);
+  console.log(`Wrote agent manifest to ${path.join(targetDir, ".claude", "quest-manifest.json")}`);
   console.log(`CI markdown size check: ${ciCheckCommand(CLI_VERSION)}`);
 }
 
 function cmdUpdate({ positional }) {
   const targetDir = path.resolve(positional[0] || ".");
-  const outGuildsDir = path.join(targetDir, "guilds");
-  const lockPath = path.join(targetDir, ".guildhall-lock.json");
 
-  if (!fs.existsSync(lockPath)) {
-    console.error(`No .guildhall-lock.json found in ${targetDir}. Run "init" first.`);
+  if (!fs.existsSync(lockPathOf(targetDir))) {
+    console.error(`No ${LOCK_FILE} found in ${targetDir}. Run "init" first.`);
     process.exit(1);
   }
 
-  const lock = JSON.parse(fs.readFileSync(lockPath, "utf-8"));
+  const lock = JSON.parse(fs.readFileSync(lockPathOf(targetDir), "utf-8"));
   const manifest = loadManifest();
   const agentManifest = loadAgentManifest();
 
-  const guildsOutdated = lock.guildhallVersion !== manifest.version;
-  const agentsOutdated = lock.agentTemplatesVersion !== agentManifest.version;
-
-  const cliOutdated = lock.cliVersion !== CLI_VERSION;
-  if (cliOutdated) {
-    console.log(`CLI v${lock.cliVersion || "(unrecorded)"} -> v${CLI_VERSION}. Update the CI step to:`);
-    console.log(`  ${ciCheckCommand(CLI_VERSION)}`);
-    lock.cliVersion = CLI_VERSION;
+  const guilds = selectGuilds(manifest, lock.questType);
+  const agents = selectAgents(agentManifest, lock.questType);
+  if (guilds.length === 0) {
+    console.error(`Unknown questType "${lock.questType}" in ${LOCK_FILE}. Fix it and run again.`);
+    process.exit(1);
   }
 
+  if (lock.cliVersion !== CLI_VERSION) {
+    console.log(`CLI v${lock.cliVersion || "(unrecorded)"} -> v${CLI_VERSION}. Update the CI step to:`);
+    console.log(`  ${ciCheckCommand(CLI_VERSION)}`);
+  }
+
+  // Guilds and agent templates version independently, so each is refreshed
+  // on its own: when outdated, or when something it ships is missing.
+  const inTarget = (...parts) => fs.existsSync(path.join(targetDir, ...parts));
+  const guildsOutdated =
+    lock.guildhallVersion !== manifest.version || !guilds.every((g) => inTarget("guilds", g.file));
+  const agentsOutdated =
+    lock.agentTemplatesVersion !== agentManifest.version ||
+    !agents.every((a) => inTarget(".claude", "agents", a.file)) ||
+    !listSkillDirs().every((s) => inTarget(".claude", "skills", s, "SKILL.md"));
+
+  if (guildsOutdated) {
+    const outGuildsDir = path.join(targetDir, "guilds");
+    fs.mkdirSync(outGuildsDir, { recursive: true });
+    for (const guild of guilds) installGuild(guild, outGuildsDir);
+    console.log(`Updated ${guilds.length} guild(s) from v${lock.guildhallVersion} to v${manifest.version}.`);
+  }
+  if (agentsOutdated) {
+    installAgentsAndSkills(targetDir, agents);
+    console.log(
+      `Updated ${agents.length} agent(s) and ${listSkillDirs().length} skill(s) from v${lock.agentTemplatesVersion} to v${agentManifest.version}.`
+    );
+  }
   if (!guildsOutdated && !agentsOutdated) {
-    if (cliOutdated) fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2));
     console.log(
       `Already up to date (guilds v${manifest.version}, agent templates v${agentManifest.version}).`
     );
-    return;
   }
 
-  if (guildsOutdated) {
-    const selected = manifest.guilds.filter((g) => lock.installedGuilds.includes(g.id));
-    for (const guild of selected) installGuild(guild, outGuildsDir);
-    console.log(`Updated ${selected.length} guild(s) from v${lock.guildhallVersion} to v${manifest.version}.`);
-    lock.installedGuilds = selected.map((g) => g.id);
-    lock.guildhallVersion = manifest.version;
-  }
+  removeRetired(targetDir, lock, agents).forEach((rel) => console.log(`Removed retired ${rel}`));
+  scaffoldLivingFiles(targetDir).forEach((rel) => console.log(`Created missing ${rel}`));
 
-  if (agentsOutdated) {
-    const outClaudeDir = path.join(targetDir, ".claude");
-    const outAgentsDir = path.join(outClaudeDir, "agents");
-    const selectedAgents = agentManifest.agents.filter((a) => lock.installedAgents.includes(a.id));
-    fs.mkdirSync(outAgentsDir, { recursive: true });
-    for (const agent of selectedAgents) {
-      const src = path.join(AGENTS_DIR, agent.file);
-      const dest = path.join(outAgentsDir, agent.file);
-      fs.copyFileSync(src, dest);
-    }
+  writeLock(targetDir, {
+    ...lock,
+    guildhallVersion: manifest.version,
+    agentTemplatesVersion: agentManifest.version,
+    cliVersion: CLI_VERSION,
+    installedGuilds: guilds.map((g) => g.id),
+    installedAgents: agents.map((a) => a.id),
+    installedSkills: listSkillDirs(),
+  });
 
-    const outSkillsDir = path.join(outClaudeDir, "skills");
-    copyDirRecursive(SKILLS_DIR, outSkillsDir);
-    const installedSkills = listSkillDirs();
-
-    fs.copyFileSync(AGENT_MANIFEST_PATH, path.join(outClaudeDir, "quest-manifest.json"));
-
-    console.log(
-      `Updated ${selectedAgents.length} agent(s) and ${installedSkills.length} skill(s) from v${lock.agentTemplatesVersion} to v${agentManifest.version}.`
-    );
-    lock.installedAgents = selectedAgents.map((a) => a.id);
-    lock.installedSkills = installedSkills;
-    lock.agentTemplatesVersion = agentManifest.version;
-  }
-
-  fs.writeFileSync(lockPath, JSON.stringify(lock, null, 2));
+  // A report, not a gate: CI's own `check` step is what blocks.
+  console.log("\nSize check:");
+  runCheck(targetDir);
 }
 
 function scanEntryFile(targets, filename) {
@@ -458,8 +524,8 @@ function checkFile(rootDir, rel, maxLines) {
   return problems;
 }
 
-function cmdCheck({ positional }) {
-  const rootDir = path.resolve(positional[0] || ".");
+// Prints the size report and returns the number of files over a limit.
+function runCheck(rootDir) {
   let checked = 0;
   let failed = 0;
   for (const rel of listMarkdownFiles(rootDir).sort()) {
@@ -473,7 +539,11 @@ function cmdCheck({ positional }) {
     problems.forEach((p) => console.log(`     ${p}`));
   }
   console.log(`\n${checked} file(s) checked, ${failed} over a limit.`);
-  if (failed > 0) process.exit(1);
+  return failed;
+}
+
+function cmdCheck({ positional }) {
+  if (runCheck(path.resolve(positional[0] || ".")) > 0) process.exit(1);
 }
 
 function main() {
@@ -501,8 +571,11 @@ function main() {
           "    templates (.claude/agents/, .claude/skills/ — quest-embark,",
           "    quest-forge, quest-ship — .claude/quest-manifest.json), and",
           "    scaffolds guild-proposals.md, process-gaps.md,",
-          "    docs/feature-backlog.md, and docs/features/",
+          "    docs/feature-backlog.md, docs/codemap.md and docs/features/;",
+          "    refuses to overwrite existing files",
           "  guildhall update [target-dir]",
+          "    refreshes Guilds, agents and skills, removes retired ones,",
+          "    creates missing living files, and prints the size check",
           "  guildhall review-proposals [quest-dir...]",
           "    prints guild-proposals.md and process-gaps.md from each Quest,",
           "    in separate sections",

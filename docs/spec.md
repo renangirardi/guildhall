@@ -33,7 +33,7 @@ missões, por isso o nome comporta as duas funções.
   `/quest-forge <feature>`, `/quest-ship` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
   **`0.1.31`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.11`**, CLI (`package.json`) **`0.6.0`**.
+  **`0.1.11`**, CLI (`package.json`) **`0.7.0`**.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
@@ -280,9 +280,10 @@ dependências externas) — motivo e alternativas em ADR 0001.
   (`.claude/skills/`), o manifesto de agentes
   (`.claude/quest-manifest.json`) e escreve uma vez os arquivos vivos:
   `guild-proposals.md`, `process-gaps.md`, `docs/feature-backlog.md`,
-  `docs/features/README.md`, `docs/codemap.md`.
-- **`update <dir>`** — re-copia Guilds e templates de agente, cada um
-  checado de forma independente; nunca toca os arquivos vivos.
+  `docs/features/README.md`, `docs/codemap.md`. Recusa se sobrescreveria.
+- **`update <dir>`** — re-copia Guilds e templates do `questType`, remove
+  agentes/skills aposentados, cria arquivos vivos que faltam (nunca altera
+  os existentes) e imprime o relatório do `check`.
 - **`review-proposals <dirs…>`** — imprime `guild-proposals.md` e
   `process-gaps.md` de cada Quest, em seções separadas.
 - **`check [dir]`** — falha se algum markdown lido por agentes passa do

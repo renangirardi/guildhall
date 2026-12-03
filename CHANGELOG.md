@@ -11,6 +11,18 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [cli 0.7.0] - unreleased (tag pending, ADR 0009)
+
+### Changed
+- **`bin/cli.js`** (`package.json` `0.6.0` → `0.7.0`) — `update` selects
+  Guilds and agents by `questType`, removes retired agents and skills
+  (only names in the lock or a fixed list), creates missing living files
+  even at the same version, and ends with the size-check report. `init`
+  refuses a directory with a lock, and one where it would overwrite
+  files.
+- **Tests** — `test/cli.test.js` (`npm test`, `node:test`, no
+  dependencies); the README's release procedure runs it.
+
 ## [0.1.31 / agentTemplatesVersion 0.1.11] - 2026-12-03
 
 Sixth and last batch of storva's `guild-proposals.md` review (batch F).
