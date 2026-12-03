@@ -50,10 +50,12 @@ never implements a feature, because no Feature Brief exists yet.
 ## Scaffold mode
 Set up, per the Guilds above: the folder layout from
 `docs/architecture.md`; ESLint (with `max-lines` and
-`max-lines-per-function`), Prettier, `dependency-cruiser` and the
+`max-lines-per-function`), Prettier (with the Guild's
+`.prettierignore`), `dependency-cruiser` and the
 `lint:deps` script; Vitest with coverage thresholds and `autoUpdate`;
 `husky` `commit-msg` and `pre-push` hooks; `.env.example` and
-`.gitignore`; for `web-app`/`api`, the CI pipeline and deploy config.
+`.gitignore`; `dependabot.yml`; for `web-app`/`api`, the CI pipeline and deploy config
+(annex `guilds/ops-infra/pipeline-cases.md`).
 Then update `docs/codemap.md`: drop `(planned)` from every module you
 created and add entry points.
 

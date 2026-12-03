@@ -11,6 +11,25 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.30 / agentTemplatesVersion 0.1.10] - 2026-12-03
+
+Fifth batch of storva's `guild-proposals.md` review (batch E).
+
+### Added
+- **Ops/Infra Guild** (`0.1.9` → `0.1.10`) — annex `pipeline-cases.md`:
+  Dependabot PRs skip PR hygiene by author, Lighthouse Preview recipe
+  (unproven), and the gates for a Quest that commits to `main`.
+
+### Changed
+- **Monitoring Guild** (`0.1.7` → `0.1.8`) — analytics exception.
+- **Code Style Guild** — standard `.prettierignore`; Dependabot pointer.
+- **Security Guild** — Dependabot skips only PR hygiene (cross-guild
+  sync). Neither Guild has its own changelog; this entry is the record.
+- **Templates** (`0.1.9` → `0.1.10`) — Artificer scaffolds
+  `.prettierignore` and `dependabot.yml`; Warden, Quartermaster and
+  `/quest-ship` report `manually verified` / `unverified`.
+- **Archives** — entries `0.1.18` to `0.1.20` moved.
+
 ## [0.1.29 / agentTemplatesVersion 0.1.9] - 2026-12-03
 
 Fourth batch of storva's `guild-proposals.md` review (batch D).
@@ -239,59 +258,4 @@ distribution question is handled with the `init` changes (ADR 0008).
 The CI step for `depcruise` is added to the Ops/Infra Guild in a later
 step of the same change (ADR 0008).
 
-## [0.1.20] - 2026-12-01
-
-### Added
-- **Architecture Guild** (`0.1.12` → `0.1.13`) — new rule "Codebase map
-  and module granularity": every Quest keeps `docs/codemap.md` (modules,
-  responsibility, dependencies, entry points, external boundaries;
-  format in new annex `guilds/architecture/codemap.md`). Loremaster
-  writes the first version at `/quest-embark`, Artificer updates it in
-  every change that alters modules, Warden fails a review when it no
-  longer matches the code. A module has one responsibility.
-- **AI/Agents Guild** (`0.1.13` → `0.1.14`) — annex
-  `output-locations.md` lists `docs/codemap.md`.
-
-Agent templates and `init` scaffolding pick this up in later steps of
-the same change (ADR 0008).
-
-## [0.1.19 / agentTemplatesVersion 0.1.4 / cli 0.5.1] - 2026-12-01
-
-### Changed
-- **AI/Agents Guild** (`0.1.12` → `0.1.13`) — size limits gain a row
-  for skill reference files (200 lines); archives are named
-  `<name>-archive.md` next to the active file.
-- **Skills** (`agentTemplatesVersion` `0.1.3` → `0.1.4`) — the three
-  `SKILL.md` files are back under 200 lines (315/254/214 → 198/190/197):
-  shorter frontmatter descriptions, a 4-line "Known gap" note instead of
-  the long one, and situational detail moved to `references/` next to
-  each `SKILL.md` (`/quest-embark`: Checkpoints and progress file;
-  `/quest-forge`: feature argument, turn end, Warden Checkpoint
-  outcomes; all three: naming note). No orchestration rule changed.
-- **`bin/cli.js`** (`package.json` `0.5.0` → `0.5.1`) — `guildhall
-  check` enforces the new skill-reference row.
-- **Archives** — entries `0.1.14` and older moved to
-  `CHANGELOG-archive.md`; the resolved and the four accepted entries of
-  `guild-proposals.md` moved to `guild-proposals-archive.md`, and the
-  three open entries got titles under 100 characters.
-
-## [0.1.18] - 2026-12-01
-
-### Changed
-Five more Guilds split into a core file plus annexes in
-`guilds/<id>/`, each indexed in the core file's new "Annexes" section.
-No rule changed; every Guild core file is now under 250 lines.
-- **Architecture Guild** (`0.1.11` → `0.1.12`, 388 → 207 lines) —
-  annexes `external-dependencies.md`, `scope-and-maturity.md`,
-  `changelog.md`.
-- **UX/Frontend Guild** (`0.1.2` → `0.1.3`, 360 → 198 lines) — annexes
-  `default-tokens.md`, `scope-and-maturity.md`, `changelog.md`.
-- **Documentation Guild** (`0.1.12` → `0.1.13`, 321 → 227 lines) —
-  annexes `post-incident.md`, `scope-and-maturity.md`, `changelog.md`.
-- **Ops/Infra Guild** (`0.1.5` → `0.1.6`, 302 → 220 lines) — annexes
-  `vercel-preset.md`, `scope-and-maturity.md`, `changelog.md`.
-- **Code Style Guild** (263 → 209 lines) — annex
-  `scope-and-maturity.md`. This Guild has no changelog of its own; this
-  entry is its record.
-
-Older entries (`0.1.17` and earlier): `CHANGELOG-archive.md`.
+Older entries (`0.1.20` and earlier): `CHANGELOG-archive.md`.

@@ -150,7 +150,8 @@ implementation.
   or newly-vulnerable dependencies. A routine version-bump PR is
   maintenance, not a new dependency decision, and doesn't need a fresh
   one-sentence justification; it goes through the same CI pipeline and
-  Reviewer checklist as any other change, no special-casing. A dependency
+  Reviewer checklist as any other change; only the PR-hygiene checks skip
+  it (Ops/Infra Guild, annex `pipeline-cases.md`). A dependency
   that `npm audit` flags at `high`/`critical` is already forced current by
   the blocking threshold above — Dependabot's role is catching the
   quieter case of a dependency that's simply stale, before it becomes a

@@ -67,6 +67,10 @@ Guild by name resolves to the file below.
 - Prettier for formatting, with an explicit config committed to the repo
   rather than relying on undocumented defaults:
   `{ "semi": true, "singleQuote": false, "trailingComma": "all", "printWidth": 80 }`
+- The scaffold ships a `.prettierignore` listing `guilds/`, `.claude/`,
+  `.guildhall-lock.json`, `.quest-progress.json`, `*.md` and generated
+  files: formatting would rewrite Guild files and approved documents.
+  It never lists a source folder or file.
 - **Why an explicit Prettier config, not defaults**: Prettier's own
   defaults have changed across major versions before; pinning the values
   in this Guild means every Quest scaffolded at any point in time
@@ -171,7 +175,8 @@ Conventional Commits above (e.g. `feat/session-history`,
   remember.
 > Enforcement: automated (custom) — a CI check (or pre-push hook)
 > validating the branch name against
-> `^(feat|fix|chore|test|docs|refactor)\/[a-z0-9-]+$`.
+> `^(feat|fix|chore|test|docs|refactor)\/[a-z0-9-]+$`. Dependabot's PRs
+> skip this and the commit check (Ops/Infra, `pipeline-cases.md`).
 
 ### Language
 - Every artifact in the repository must be written in English: code,

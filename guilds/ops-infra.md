@@ -24,6 +24,10 @@ Guild by name resolves to the file below.
 
 - **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
   "Framework Preset: vercel.json and first-deploy verification".
+- **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, Lighthouse on
+  a Preview, or committing directly to `main`. Sections: "Dependabot
+  pull requests", "Lighthouse on the Preview deployment", "Committing
+  directly to `main`".
 - **`rationale.md`** — questioning why the pipeline is shaped as it is.
   Sections: "Where the branch-naming and commit-format checks run",
   "Why PR hygiene is a separate tier".
@@ -80,6 +84,7 @@ Guild by name resolves to the file below.
   them depend on each other; Build (10) only runs after all of them pass.
 - Branch-name and commit-format checks run both as local hooks (fast
   feedback) and as CI steps 1-2 (the gate) — why: annex `rationale.md`.
+  Dependabot's PRs skip 1-2: annex `pipeline-cases.md`.
 > Enforcement: automated — the full sequence runs as CI jobs on every push
 > and PR; a failure in any job fails the pipeline.
 
@@ -187,7 +192,8 @@ the skills enforce the rest at each Checkpoint.
   jobs — both tiers — to pass before merge is allowed. Preview
   deployments for a PR still build even while CI is red — the point of a
   preview is to let a human look at it — but that PR cannot merge until
-  it's green.
+  it's green. A Quest without PRs: annex `pipeline-cases.md`,
+  "Committing directly to `main`".
 > Enforcement: automated — branch protection rules on `main` require the
 > blocking CI jobs listed above, both tiers.
 

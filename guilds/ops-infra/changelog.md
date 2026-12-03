@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.10** (2026-12-03) — New annex `pipeline-cases.md`: Dependabot PRs
+  skip PR hygiene, Lighthouse on a Preview, and what replaces the gates
+  when committing directly to `main`. From storva.
 - **0.1.9** (2026-12-01) — Wording only: references to the retired
   numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.8** (2026-12-01) — CI step 4 runs the markdown size check as

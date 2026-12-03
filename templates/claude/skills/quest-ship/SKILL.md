@@ -64,7 +64,8 @@ one-line summary from its `docs/features/<slug>.md` "Context" section),
 any Warden findings still open against them (re-read from the relevant
 `/quest-forge` session if not already durable — the same "don't assume
 the developer already saw this" discipline the retired `/quest-flow`
-skill's Checkpoints used), and the blocking-CI status. Record this
+skill's Checkpoints used), and the blocking-CI status (including any
+`manually verified` or `unverified` item). Record this
 run's pending deploy state (the shippable-features set) somewhere
 durable before ending your turn — do not hold it only in conversation
 memory, since a `/clear` or a new session would lose it. **End your

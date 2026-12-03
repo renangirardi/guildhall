@@ -44,6 +44,9 @@ stop without scaffolding anything.
    coverage against the committed thresholds, secret scan, dependency
    audit, build, migration job if any, Lighthouse accessibility for
    `web-app`. Any red check or regression blocks the deploy: report it.
+   A check that can't run is `manually verified` or `unverified`, never
+   green; stop on `unverified` until the developer decides (annex
+   `guilds/ops-infra/pipeline-cases.md`).
 2. **Deploy** the routine way. This is the one production action you
    may execute without stopping.
 3. **Monitor**: watch the healthcheck and metrics. On an alert, a

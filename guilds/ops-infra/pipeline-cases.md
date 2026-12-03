@@ -1,0 +1,61 @@
+# Ops/Infra Guild — Pipeline special cases
+
+> Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
+> scaffolding CI, a Dependabot PR, Lighthouse on a Preview, or a Quest
+> that commits directly to `main`.
+> Evidence for every rule: storva (2026-11/12), one Quest so far.
+
+## Dependabot pull requests
+Dependabot's branch names can't match the Code Style pattern, and its
+commits (`chore: Bump …`) fail commitlint's `subject-case` even with
+`commit-message.prefix: chore`.
+- CI steps 1-2 (PR hygiene) are skipped when the PR's **author** is
+  `dependabot[bot]` (`github.event.pull_request.user.login`), not by
+  branch prefix, which anyone can type.
+- Every other check runs on its PRs unchanged; jobs that `need` steps
+  1-2 must still run when those are skipped.
+- The scaffolded `dependabot.yml` sets `commit-message.prefix: chore`.
+> Enforcement: automated (custom) — a condition in the CI workflow.
+> Evidence: three storva Dependabot commits run through commitlint,
+> 2026-12-03; all failed.
+
+## Lighthouse on the Preview deployment
+CI step 11 needs the Preview URL and must get past Vercel Deployment
+Protection. Recipe (written 2026-12; **not yet seen running**):
+- A workflow triggered by `deployment_status`, acting on state
+  `success` and environment `Preview`, auditing
+  `deployment_status.environment_url`.
+- When protection is on, send the `x-vercel-protection-bypass` header
+  from a `VERCEL_AUTOMATION_BYPASS_SECRET` repository secret.
+- Keep the report as a workflow artifact (`upload.target: filesystem`),
+  not in public storage.
+
+GitHub reports a job skipped by `if` as successful, so a required check
+can look green before Lighthouse ran. On a Quest's first PR, confirm
+that the gate really blocks: it must be red on a score below threshold
+and not green before the audit ends. Record the result in
+`docs/accessibility.md`.
+> Enforcement: agent-reviewed — Warden checks the recorded result.
+
+## Committing directly to `main`
+Pull requests are the default. Committing to `main` is a deviation the
+developer accepts at a Checkpoint, recorded in `docs/architecture.md`.
+Its consequences, which that Checkpoint states:
+- With Vercel linked to `main`, a push starts the production deploy and
+  CI at the same time: no check blocks the deploy, branch protection
+  does not apply, and code is live before `/quest-ship`.
+- No Preview exists, so step 11 and the PR-only jobs never run.
+
+What replaces those gates:
+1. **Before each push**, run every deploy-safety item of "What blocks a
+   deploy" that can run locally. The pre-push hook covers only tests.
+2. **Commit format** also runs in CI on pushes to `main`, over the pushed
+   commits. Branch naming does not apply.
+3. **Before `/quest-ship`** (web-app), run `lhci autorun` against
+   `next start`. A Lighthouse run on the Production deployment may
+   confirm it afterwards, but comes too late to be the gate.
+4. **At the Checkpoint**, every blocking item whose job can't trigger is
+   listed as `manually verified` (with how) or `unverified`.
+   `unverified` is not green: the developer decides whether to go on.
+> Enforcement: automated for 2; agent-reviewed for the rest (Warden, and
+> Quartermaster before deploying).

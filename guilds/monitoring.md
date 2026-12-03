@@ -52,6 +52,11 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
   toggle at scaffold time," but the actual scaffold never installed the
   packages or wrote the components, so the toggle alone had no data to
   show. Evidence: calculator-quest, step 11 (Quartermaster).
+- **Exception**: both packages are skipped when the Quest Brief forbids
+  runtime telemetry or requires no network traffic while offline. State
+  the reason in `docs/architecture.md`; it is not a deviation and needs
+  no ADR. `/api/health` plus the uptime monitor stay the minimum.
+  Evidence: storva, `/quest-embark`, 2026-11.
 - If Vercel itself ever requires a one-time manual enablement in the
   project dashboard before this data appears, that follows the same
   pattern this Guild's own "Alerts" rule already uses for the uptime
@@ -64,7 +69,8 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
 > Enforcement: automated (custom) — a scaffold-time script checks
 > `@vercel/analytics` and `@vercel/speed-insights` are present in
 > `package.json` and that the root layout imports and renders both
-> components, the same check style as the healthcheck route below;
+> components (or that `docs/architecture.md` states the exception), the
+> same check style as the healthcheck route below;
 > agent-reviewed for whether a given Quest needs more than that, and for
 > whether any Vercel-side manual enablement was actually necessary and
 > reported.
@@ -181,6 +187,8 @@ tooling to automate it is missing.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.8** (2026-12-03) — "Metrics": analytics packages are skipped when
+  the Quest Brief forbids telemetry. From storva.
 - **0.1.7** (2026-12-01) — Wording only: references to the retired
   numbered flow ("development flow step N") now name the skill or agent.
 - **0.1.6** (2026-08-25) — "Metrics" now specifies that the scaffold

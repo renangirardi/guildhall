@@ -76,7 +76,7 @@ the `agent-recommended, human-confirmed` test. Never edit `guilds/`.
 ## Before you finish
 1. Findings, each with file, rule and Guild — or an explicit "clean".
    Mark each finding blocking or non-blocking.
-2. CI status: green, red or unverifiable, and why.
+2. CI status: green, red, `manually verified` or `unverified`, and why.
 3. Apply the generalization test in
    `guilds/ai-agents/proposals-and-gaps.md` (a recurring false positive
    or checklist gap is a candidate), and name every decision no Guild
