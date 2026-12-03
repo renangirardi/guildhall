@@ -30,18 +30,16 @@ missões, por isso o nome comporta as duas funções.
 - CLI funcional: `init`, `update`, `review-proposals`, `check` (seção 7).
 - 11 Guilds completas (8 core + 3 condicionais, seção 4).
 - Orquestração em três skills de fase: `/quest-embark`,
-  `/quest-forge <feature>`, `/quest-ship` (seção 5).
+  `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.32`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.11`**, CLI (`package.json`) **`0.7.0`**.
-- Quest real de referência: `calculator-quest`, que completou o fluxo
-  inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
-  (ADR 0003).
+  **`0.1.33`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.12`**, CLI (`package.json`) **`0.7.0`**.
+- Quest real de referência: `calculator-quest`, completa até o deploy no
+  fluxo linear antigo (ADR 0003).
 - **Quest em andamento no modelo de três fases:** `storva`; suas 48
   propostas foram revisadas (Guilds `0.1.26` a `0.1.31`).
-- **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`).
-- **Ciclo em andamento:** ADR 0009 — atualizar Quests antigas e adotar
-  projetos existentes. Aprovado, ainda não implementado.
+- **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`). **Em
+  andamento:** ADR 0009; falta validar e criar a tag `v0.7.0`.
 
 ---
 
@@ -68,7 +66,7 @@ missões, por isso o nome comporta as duas funções.
   o que cada um faz e do que depende (Architecture Guild, em definição).
 - **Guildhall** — o repositório central, empacotado como CLI.
 - **Checkpoint** — aprovação humana explícita. Acontece depois de todo
-  agente nomeado, nas três skills, inclusive a cada passagem pelo ciclo
+  agente nomeado, em toda skill, inclusive a cada passagem pelo ciclo
   de correção do Warden e no último agente de cada skill (a fase só vira
   `done` depois dele). O Checkpoint de **escopo** do `/quest-ship` é um
   tipo à parte: decide o que entra no deploy antes de qualquer agente
@@ -78,16 +76,16 @@ missões, por isso o nome comporta as duas funções.
 
 | Papel     | Nome              | Skill(s)                                              |
 | --------- | ----------------- | ----------------------------------------------------- |
-| Product   | **Herald**        | `/quest-embark` (Visão) + `/quest-forge` (Feature)    |
-| Architect | **Loremaster**    | `/quest-embark`                                       |
-| Builder   | **Artificer**     | `/quest-embark` (scaffold) + `/quest-forge`           |
+| Product   | **Herald**        | `/quest-embark`, `/quest-adopt`, `/quest-forge`       |
+| Architect | **Loremaster**    | `/quest-embark` + `/quest-adopt`                      |
+| Builder   | **Artificer**     | `/quest-embark`, `/quest-adopt`, `/quest-forge`       |
 | QA        | **Sentinel**      | `/quest-forge`                                        |
-| Reviewer  | **Warden**        | `/quest-forge`                                        |
+| Reviewer  | **Warden**        | `/quest-forge`, `/quest-adopt`                        |
 | Ops       | **Quartermaster** | `/quest-ship`                                         |
 | Docs      | **Scribe**        | `/quest-ship` (atualização incremental)               |
 
 Cada nome é também o arquivo do subagente em `templates/claude/agents/`,
-escrito para o modelo de três fases (`agentTemplatesVersion` 0.1.7).
+escrito para o modelo de três fases.
 
 ---
 
@@ -158,19 +156,18 @@ Todas as 11 estão completas. Arquivos em `guilds/`, registrados em
 | Fundação da Quest                | `/quest-embark`          | Uma vez por Quest       |
 | Detalhar + construir uma feature | `/quest-forge <feature>` | Repetível, por feature  |
 | Publicar                         | `/quest-ship`            | Repetível, sob demanda  |
+| Adotar ou atualizar (ADR 0009)   | `/quest-adopt`           | Sob demanda             |
 
 **`/quest-embark`:**
 
-1. Você dá a ideia em 2-3 frases.
-2. **Herald** faz a rodada fixa de 6 perguntas do Modo Visão (ADR 0005)
-   e espera as respostas.
-3. **Herald** escreve o Quest Brief + `docs/feature-backlog.md` →
-   Checkpoint.
-4. **Loremaster** desenha a arquitetura, favorecendo extensibilidade
+1. Da sua ideia em 2-3 frases, **Herald** faz as 6 perguntas fixas do
+   Modo Visão (ADR 0005) e espera as respostas.
+2. **Herald** escreve o Quest Brief + o backlog → Checkpoint.
+3. **Loremaster** desenha a arquitetura, favorecendo extensibilidade
    (Architecture + Data Guild) → Checkpoint. Se a Quest depende de outra
    aplicação ainda não construída, decide a estratégia de mock e cria o
    esqueleto de `docs/integration-contract.md` (ADR 0007).
-5. **Artificer** roda o scaffold (Code Style, Ops/Infra, Security) →
+4. **Artificer** roda o scaffold (Code Style, Ops/Infra, Security) →
    Checkpoint. Só então `foundation.status` vira `done`.
 
 **`/quest-forge <feature>`:**
@@ -194,6 +191,10 @@ Todas as 11 estão completas. Arquivos em `guilds/`, registrados em
 3. **Scribe** atualiza a documentação só para as features desse deploy
    → Checkpoint.
 
+**`/quest-adopt`:** Herald (só na adoção) → Loremaster → Artificer →
+Warden, com Checkpoint em cada um; documenta o código, põe as ferramentas
+e a linha de base, e registra desvios em `docs/conformance.md`.
+
 **Chronicle:** não é etapa de nenhuma skill — qualquer agente registra
 uma proposta a qualquer momento (seção 6).
 
@@ -205,9 +206,8 @@ human-confirmed` (seção 10).
 
 - Cada agente é um subagente real do Claude Code, um arquivo por papel
   em `templates/claude/agents/`.
-- As três skills ficam em `templates/claude/skills/<dir>/SKILL.md`. O
-  comando vem do nome do diretório (`/quest-embark`), não do campo
-  `name:` do frontmatter.
+- As skills ficam em `templates/claude/skills/<dir>/SKILL.md`; o comando
+  vem do nome do diretório, não do campo `name:`.
 - Checkpoint não é mecanismo especial: a skill apresenta o relatório e
   termina o turno; a retomada vem da próxima mensagem do desenvolvedor.
   A rodada de intake do Herald usa o mesmo mecanismo, mas não é
@@ -216,7 +216,7 @@ human-confirmed` (seção 10).
   Guild, schema `"3.0"`), em disco, sobrevivendo a `/clear` e a limites
   de uso:
   - `foundation` — uma vez; `steps` de `herald`, `loremaster`,
-    `artificer`.
+    `artificer` (e `warden`, se adotada). `upgrades[]` — por atualização.
   - `features[]` — uma entrada por `/quest-forge`; `steps` de `herald`,
     `artificer`, `sentinel`, `warden`. O ciclo de correção reseta
     `artificer`/`sentinel`/`warden` para `pending`.
@@ -276,7 +276,7 @@ Guilds distribuídas como **pacote/CLI instalável** (`bin/cli.js`, sem
 dependências externas) — motivo e alternativas em ADR 0001.
 
 - **`init <dir> --type=<t>`** — copia Guilds core + condicionais
-  (núcleo e anexos) do tipo, agentes aplicáveis (`.claude/agents/`), as três skills
+  (núcleo e anexos) do tipo, agentes aplicáveis (`.claude/agents/`), as skills
   (`.claude/skills/`), o manifesto de agentes
   (`.claude/quest-manifest.json`) e escreve uma vez os arquivos vivos:
   `guild-proposals.md`, `process-gaps.md`, `docs/feature-backlog.md`,

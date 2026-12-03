@@ -48,6 +48,13 @@ file's own `name:` frontmatter field — the same rule the retired
   distinct from the pre-deploy one, which reviews scope before either of
   them has run.
 
+- **`/quest-adopt`** — not a fourth phase: another way into the first. It
+  brings code that predates AetherForge (adoption) or a `done` Quest after
+  `guildhall update` (upgrade) to the current Guilds: Herald (adoption
+  only), Loremaster, Artificer, Warden, each with its Checkpoint. It never
+  scaffolds over or rewrites source (ADR 0009). "Three skills" rules below
+  apply to it too.
+
 **The human Checkpoint now happens after every agent's own step, in every
 one of the three skills** — not at two fixed points the way the retired
 step-9-and-only-step-9 model worked, and not at the two *kinds* of point

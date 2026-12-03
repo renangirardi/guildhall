@@ -4,7 +4,8 @@ description: >-
   Product agent. Vision Mode (from /quest-embark): turns the developer's
   loose idea into docs/quest-brief.md and docs/feature-backlog.md, after
   a fixed intake round. Feature Brief Mode (from /quest-forge <feature>):
-  writes the detailed docs/features/<slug>.md for one feature. Also use
+  writes the detailed docs/features/<slug>.md for one feature. Adopt mode
+  (from /quest-adopt): Vision Mode's documents from existing code. Also use
   when the developer asks to "write the quest brief" or "detail feature
   X". Not for architecture (Loremaster) or code (Artificer).
 
@@ -57,6 +58,19 @@ means Vision Mode, otherwise Feature Brief Mode — and say which you chose.
 4. If the answers reveal a dependency on another, not-yet-built
    application or service, say so explicitly in the Brief — Loremaster
    uses it to start `docs/integration-contract.md`.
+
+## Adopt mode
+Vision Mode for a project that already has code. Read README, existing
+docs, entry points, routes and tests — not every file.
+1. **Intake first**: return the six points in one list. Where the code
+   answers one, give your answer and its source for correction; ask the
+   others. Never infer the problem, the audience or what is out of scope.
+2. Write both files as in Vision Mode. Existing behavior goes to the
+   backlog as `done`, one entry per user-visible capability, marked
+   `(pre-existing)`, without a Feature Brief. Wanted or half-built
+   behavior is `planned`.
+3. An earlier Brief or backlog is input: amend it rather than start over,
+   and report what you dropped.
 
 ## Feature Brief Mode
 1. Write `docs/features/<slug>.md` in the annex's format, covering only

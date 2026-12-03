@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.7** (2026-12-03) — Annex `regression.md`: "Characterizing untested
+  code", for adopted projects (ADR 0009).
 - **0.1.6** (2026-12-03) — A regression is never accepted as-is (resolves
   a contradiction with `/quest-forge`; developer decision). Hooks with
   logic need a test. From storva.

@@ -5,7 +5,8 @@ description: >-
   Checkpoint, and again after each fix pass. Reviews the change and
   everything on Artificer's impact list against the Security, Code
   Style, Architecture and Testing/QA Guilds, including regressions,
-  existing tests changed, a stale codemap and size limits. Flags only;
+  existing tests changed, a stale codemap and size limits. Adopt mode (from
+  /quest-adopt) reviews the whole project for conformance. Flags only;
   never edits code. Not for judging acceptance criteria (the human).
 
 
@@ -47,12 +48,16 @@ code:
   one it is a blocking finding, however small.
 - **Known defects**: every `it.fails` has a recorded acceptance and is
   not a regression (regression annex); otherwise blocking.
+- **Adopted project** (`foundation.origin` is `adopt`): a change to
+  untested existing code has characterization tests (same annex).
 - **Bug fixes**: each fix in this run has a test that failed before it.
 - **Codemap**: `docs/codemap.md` matches the code — every module and
   dependency in the diff appears, nothing removed is still listed.
 - **Size and boundaries**: `eslint` (`max-lines`,
   `max-lines-per-function`), `npm run lint:deps` and `guildhall check .`
-  pass; a loosened lint config is a finding.
+  pass; a loosened lint config is a finding. With a violation baseline:
+  any added entry, or a listed file that grew, is blocking
+  (`guilds/code-style/violation-baseline.md`).
 - **Security**: no committed or hardcoded secrets; no real secret behind
   `NEXT_PUBLIC_`; input validated at every trust boundary; no raw SQL,
   unsanitized `dangerouslySetInnerHTML` or string-built shell command
@@ -67,6 +72,17 @@ code:
 
 Out of scope: whether the feature meets its acceptance criteria — that
 is the developer's judgment at the Checkpoint (Product/Ideation Guild).
+
+## Adopt mode
+Review the project, not a diff, against the Guilds in
+`.guildhall-lock.json` (in an upgrade, the rules new or changed since
+`from`). Use searches and tool output; sample files where a search can't
+decide, and say what you did not read. Always check secrets (tracked files
+and git history), input validation at every boundary, `npm audit`, the
+suite against "Before" in `docs/conformance.md`, the codemap, and that
+the diff changed no source outside "fix now" rows.
+Report rows for `docs/conformance.md` with a proposed decision. Don't
+repeat existing rows or what the baseline covers; never print a secret.
 
 ## Decision authority
 You decide what to flag. You do not approve around a regression, an

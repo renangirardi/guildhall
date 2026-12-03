@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/product-ideation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.15** (2026-12-03) — "Adopt mode": Vision Mode over existing code,
+  for `/quest-adopt` (ADR 0009).
 - **0.1.14** (2026-12-03) — New rule "Data and surfaces shared between
   features" (ownership, value ranges, deletion policy). From storva.
 - **0.1.13** (2026-12-02) — A Feature Brief has its own Checkpoint (the

@@ -55,6 +55,10 @@ convention.
   Testing/QA Guild, "File organization"
 - **Warden** (Reviewer, `/quest-forge <feature>`) — Not yet standardized
   — a real gap, not a conscious decision. Defined by: —
+- **Loremaster, Artificer, Warden** (`/quest-adopt`) —
+  `docs/conformance.md`, rewritten by each run (Warden's rows are written
+  by the skill). Herald and Loremaster write their `/quest-embark` files
+  there too. Defined by: `/quest-adopt`, `state-and-decisions.md`
 - **Quartermaster** (Ops, `/quest-ship`) — Deploys are an action, not a
   written artifact. A post-incident write-up, when one is warranted,
   goes to `/docs/incidents/YYYY-MM-DD-short-title.md`. Defined by:

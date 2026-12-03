@@ -1,7 +1,7 @@
 # ADR 0009: Bring existing projects to the current state
 
 ## Status
-Accepted — not implemented yet.
+Accepted — implemented; validation on a real Quest pending.
 
 Confirmed by the developer in conversation, 2026-12-03.
 

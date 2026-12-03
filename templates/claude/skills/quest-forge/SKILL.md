@@ -27,12 +27,9 @@ Herald, Feature Brief Mode → Checkpoint → Artificer → Checkpoint →
 Sentinel → Checkpoint → Warden → Checkpoint → present result
 ```
 Every Checkpoint above is a full stop (AI/Agents Guild, "Per-agent
-Checkpoints") — this skill used to run all four agents straight through
-to a single end-of-turn report; it no longer does. If Warden flags
-something, the resulting fix-retry cycle (Artificer → Sentinel → Warden
-again) gets the same treatment: a Checkpoint after each of those steps
-too, not an unattended loop that only surfaces once Warden comes back
-clean. The developer sees each agent's result as it happens and decides,
+Checkpoints"). If Warden flags something, the fix-retry cycle (Artificer
+→ Sentinel → Warden again) gets a Checkpoint after each step too. The
+developer sees each agent's result as it happens and decides,
 at every Checkpoint, whether to approve moving on or to send the flow
 back a step — and, once the feature's own last Checkpoint clears,
 whether to forge another feature or run `/quest-ship` to publish what's
@@ -48,7 +45,8 @@ rather than guessing.
 ## Before anything else: is the foundation actually done?
 Read `.quest-progress.json`. If it's missing, or `foundation.status`
 isn't `done`, **stop immediately** and tell the developer to run
-`/quest-embark` first — do not attempt to infer a Quest Brief, an
+`/quest-embark` first (`/quest-adopt` if the project already has code) —
+do not attempt to infer a Quest Brief, an
 architecture, or a feature backlog that was never actually produced.
 `foundation.status` only reaches `done` once every one of its `steps`
 entries is itself `{ "status": "done", "checkpoint": "approved" }`
@@ -62,6 +60,7 @@ confirm ... this rule is Vision-Mode-only"; Architecture Guild,
 "Extensibility over premature optimization at `/quest-embark`"), and
 proceeding without them means Herald's and Loremaster's work would have
 to be guessed at here, which isn't this skill's job.
+Also stop if the last `upgrades` entry isn't `done`: `/quest-adopt` first.
 
 ## Resolving the feature argument
 Before step 1, read `references/feature-argument-and-turn-end.md`:
@@ -73,7 +72,8 @@ what every Checkpoint turn-end must contain.
 **Baseline.** For a feature with no entry yet, run the full suite once
 before Herald and store the result as the entry's `baseline` when you
 create it (`recordedAt`, `passing`, `failing` ids —
-`guilds/testing-qa/regression.md`). Never rewrite it in the same run.
+`guilds/testing-qa/regression.md`). Never rewrite it in the same run,
+except after characterization tests are approved (same annex).
 
 **Suite gate (every Checkpoint from Artificer's on).** Each Checkpoint
 summary for Artificer, Sentinel and Warden opens with the agent's
@@ -120,7 +120,8 @@ anything Herald logged under "Open questions / assumptions", note this
 feature's `steps.herald.checkpoint` as `pending`, write the progress
 file, and **end your turn**. On the developer's next message: if they
 approve, set that field to `approved` and proceed to Artificer in the
-same reply; if they ask for changes, route back to Herald and leave the
+same reply (first "Characterizing untested code", regression annex, if
+`foundation.origin` is `adopt`); if they ask for changes, route back to Herald and leave the
 Checkpoint unresolved.
 
 **Artificer — implementation.** Delegate to `artificer`, only after

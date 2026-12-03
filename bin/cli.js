@@ -313,12 +313,11 @@ function cmdInit({ positional, flags }) {
   // filtered by appliesTo the same way guilds are — quartermaster is the
   // one currently narrowed to web-app/api, so a cli/script Quest simply
   // never receives quartermaster.md rather than relying only on its own
-  // internal "not applicable" check. The three Quest-phase skills
-  // (quest-embark, quest-forge, quest-ship — replacing the retired
-  // quest-flow, AI/Agents Guild's "Orchestration model") are copied
+  // internal "not applicable" check. The skills (AI/Agents Guild's
+  // "Orchestration model") are copied
   // unconditionally, whole directories at a time, via copyDirRecursive
   // below: they're the orchestrators themselves, not a per-type Guild
-  // consumer, so every Quest type needs all three, and nothing here
+  // consumer, so every Quest type needs all of them, and nothing here
   // hardcodes their names — this loop and copyDirRecursive just copy
   // whatever directories currently exist under templates/claude/skills/.
   // The agent manifest is copied in full (not filtered) so a skill can
@@ -487,7 +486,7 @@ const SIZE_LIMITS = [
   { pattern: /^CHANGELOG\.md$/, maxLines: 300 },
   { pattern: /^(guild-proposals|process-gaps)\.md$/, maxLines: 200 },
   { pattern: /^docs\/integration-contract\.md$/, maxLines: 200 },
-  { pattern: /^docs\/(feature-backlog|codemap)\.md$/, maxLines: 150 },
+  { pattern: /^docs\/(feature-backlog|codemap|conformance)\.md$/, maxLines: 150 },
 ];
 const MAX_LINE_WIDTH = 100;
 const CHECK_SKIP_DIRS = new Set([".git", "node_modules"]);

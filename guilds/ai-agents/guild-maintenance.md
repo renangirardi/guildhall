@@ -24,7 +24,7 @@ longer lines). Blank lines count.
 | `CHANGELOG.md`, active part | 300 |
 | `guild-proposals.md`, `process-gaps.md`, active entries | 200 each |
 | `docs/integration-contract.md` | 200 |
-| `docs/feature-backlog.md`, `docs/codemap.md` | 150 each |
+| `docs/feature-backlog.md`, `docs/codemap.md`, `docs/conformance.md` | 150 each |
 
 The limits apply both in guildhall and inside every Quest that installs
 these files.

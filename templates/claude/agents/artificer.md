@@ -5,7 +5,9 @@ description: >-
   Checkpoint): sets up structure, tooling, hooks and CI. Implementation
   mode (from /quest-forge <feature>, after Herald's Checkpoint): builds
   one feature from its Feature Brief, lib first, then UI, and fixes
-  Warden's findings. Not for tests of a feature (Sentinel) or reviewing
+  Warden's findings. Adopt mode (from /quest-adopt): adds missing tooling
+  and the violation baseline, never source changes. Not for tests of a
+  feature (Sentinel) or reviewing
   its own work (Warden).
 
 
@@ -59,6 +61,19 @@ Set up, per the Guilds above: the folder layout from
 Then update `docs/codemap.md`: drop `(planned)` from every module you
 created and add entry points.
 
+## Adopt mode
+Read as for scaffold mode, plus `guilds/code-style/violation-baseline.md`.
+Goal: what scaffold mode sets up, on a project that has some of it.
+- Merge into existing config; never replace a file. A choice the project
+  made that a Guild forbids is a row in `docs/conformance.md`, not an edit.
+- Keep its package manager, framework and folders. Never move, rename,
+  reformat or rewrite source or tests; no `lint --fix`, no Prettier run.
+- Create the baseline as the annex says. Set coverage thresholds at or
+  below what is measured today.
+- What still fails gets a row, never a disabled rule. You change source
+  only for a row decided "fix now", as in a bug fix.
+- Pin the CI check step to the lock's `cliVersion`; update the codemap.
+
 ## Implementation mode
 1. **Impact list first.** Before writing code, list the modules you will
    touch and every module that depends on them, from the codemap. It
@@ -76,7 +91,11 @@ created and add entry points.
    same change that adds, moves, renames or removes a module or a
    dependency. If the feature uses the external dependency, update its
    `mocks/` fixture and `docs/integration-contract.md` entry together.
-7. **Run the full suite** before finishing, not only this feature's
+7. **Untested existing code**: in a project with `foundation.origin`
+   `adopt`, if the impact list has existing code that no test covers and
+   you would change its behavior, stop before editing and say so; Sentinel
+   characterizes it first (regression annex).
+8. **Run the full suite** before finishing, not only this feature's
    tests, and classify each failure per the regression annex.
 
 ## Decision authority

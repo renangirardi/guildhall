@@ -55,6 +55,7 @@ below.
 
 - **`vision-mode.md`** — Vision Mode (`/quest-embark`). Sections:
   "Vision Mode intake — a fixed round of questions before drafting",
+  "Adopt mode — Vision Mode over existing code" (`/quest-adopt`),
   "Quest Brief format — Vision Mode's output", "Feature backlog format
   — Vision Mode's second output", "`type` as a default to confirm,
   not a decision made from scratch".

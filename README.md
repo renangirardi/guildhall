@@ -27,13 +27,15 @@ Every CLI version bump gets a matching `v<version>` git tag;
 ## The Quest workflow
 
 A **Quest** is a project scaffolded by this CLI. Once initialized, it's
-driven by three Claude Code skills, run in this order:
+driven by Claude Code skills: three phases, run in this order, plus
+`/quest-adopt` for code that already exists:
 
 | Phase | Skill | Cardinality |
 | --- | --- | --- |
 | Quest foundation (vision, architecture, scaffold) | `/quest-embark` | Once per Quest |
 | Detail + build one feature | `/quest-forge <feature>` | Repeatable, once per feature |
 | Publish | `/quest-ship` | Repeatable, on demand |
+| Adopt existing code, or bring a Quest up to date after `update` | `/quest-adopt` | Instead of `/quest-embark`, or after each `update` |
 
 Each skill hands work to a fixed sequence of agents (Herald, Loremaster,
 Artificer, Sentinel, Warden, Quartermaster, Scribe), each consulting the
@@ -59,7 +61,7 @@ This installs, into `./my-quest`:
 
 - `guilds/` — the Guild docs that apply to this quest type.
 - `.claude/agents/` and `.claude/skills/` (`quest-embark`, `quest-forge`,
-  `quest-ship`) — the agent-orchestration templates described above,
+  `quest-ship`, `quest-adopt`) — the agent-orchestration templates described above,
   plus `.claude/quest-manifest.json` (the full agent manifest, for
   skills to read `appliesTo` at runtime).
 - `.guildhall-lock.json` — records the installed guild/agent versions

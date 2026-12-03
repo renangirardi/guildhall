@@ -31,6 +31,20 @@ For every test failing when the suite runs before a Checkpoint:
   `failing`. Always blocks, with no accept-as-is. Artificer fixes the code, not the test
   (rule 3), unless the Feature Brief changed the expected behavior.
 
+## Characterizing untested code
+In a project whose `foundation.origin` is `adopt`, before a feature
+changes the behavior of existing code that no test covers (found from the
+Feature Brief and the codemap, or by Artificer's impact list):
+1. `/quest-forge` delegates to Sentinel, before Artificer edits it, for
+   tests of what that code does today, only as wide as the change.
+2. Checkpoint: the developer sees the tests, and any behavior that looks
+   like a bug. `features[].characterization` records the state.
+3. On approval the skill records `baseline` again, the only time it may.
+   From then on these are ordinary existing tests (rule 3 applies).
+Evidence: ADR 0009.
+> Enforcement: agent-reviewed — Artificer stops, and Warden flags a change
+> to untested existing code with no characterization test.
+
 ## Reporting at the Checkpoint
 Every Checkpoint from Artificer on opens with one block:
 

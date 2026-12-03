@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.19** (2026-12-03) — `/quest-adopt` in the orchestration model,
+  output locations and size limits (`docs/conformance.md`, 150);
+  `features[].characterization` in the schema (ADR 0009).
 - **0.1.18** (2026-12-03) — `.quest-progress.json` schema gains optional
   `foundation.origin` and `upgrades` (ADR 0009).
 - **0.1.17** (2026-12-03) — `.quest-progress.json` schema documents

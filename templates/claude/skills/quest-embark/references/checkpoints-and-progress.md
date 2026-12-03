@@ -76,7 +76,10 @@ Guild, "ADR format"). Set `foundation.status` to `done` and
 
 ## Resuming — what to do on every invocation, before anything else
 1. Look for `.quest-progress.json` at the Quest root.
-2. **Missing** → this is a new Quest. If the invocation included an
+2. **Missing, but the project already has source code**, or a `version`
+   other than `"3.0"`, or `foundation.origin` is `"adopt"` → stop and point
+   to `/quest-adopt`; this skill would scaffold over that code.
+   **Missing, no source code** → this is a new Quest. If the invocation included an
    idea, that's Herald's input; proceed to Herald below and create the
    progress file as you go. If no idea was given and nothing in the
    conversation supplies one, ask for it — don't invent a starting

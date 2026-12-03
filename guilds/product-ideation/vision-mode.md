@@ -104,6 +104,14 @@ beyond the acceptance criteria above"), rather than being dropped:
 > vision-level rather than drifting into feature-by-feature detail is
 > agent-reviewed and confirmed by `/quest-embark`'s human Checkpoint.
 
+## Adopt mode — Vision Mode over existing code
+`/quest-adopt` runs Vision Mode on a project that has code. All six intake
+points still reach the developer in one message; those the code answers
+are shown as inferred, with their source, for correction. Existing
+behavior enters the backlog as `done`, marked `(pre-existing)`, with no
+Feature Brief. Evidence: ADR 0009.
+> Enforcement: agent-reviewed — at Herald's Checkpoint.
+
 ## Feature backlog format — Vision Mode's second output
 `/quest-embark` does not end with just a Quest Brief; Herald also writes
 `docs/feature-backlog.md` in the same invocation, per "Herald's two

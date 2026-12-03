@@ -43,7 +43,8 @@ Same three-file expectation as the other two skills, for the
 ## Before anything else: is there a foundation, and is there anything new?
 1. Read `.quest-progress.json`. If it's missing, or `foundation.status`
    isn't `done`, stop and tell the developer to run `/quest-embark`
-   first — there is nothing to ship without an approved Brief and
+   (`/quest-adopt` if the project already has code) first; same if the
+   last `upgrades` entry isn't `done` — there is nothing to ship without an approved Brief and
    architecture.
 2. Compute the set of **shippable features**: every entry in `features`
    with `status: done` whose `slug` does not already appear in any

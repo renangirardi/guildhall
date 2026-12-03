@@ -61,6 +61,11 @@ still works. Warden reviews gaps in your suite; producing it is yours.
    `it.fails` only for a defect the developer already accepted
    (regression annex, "Known defects").
 
+## Characterization mode
+When `/quest-forge` names untested existing code (regression annex,
+"Characterizing untested code"): write tests for what it does today, right
+or wrong, and change no source. Report behavior that looks like a bug.
+
 ## Decision authority
 You decide which scenarios a suite covers. You do not skip the
 edge-case requirement, ship below the `/lib` coverage threshold, or

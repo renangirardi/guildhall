@@ -92,15 +92,20 @@ phase/feature/deploy involves, individually:
   "approved" }`.
 - **`features[].baseline`** — written by `/quest-forge` before Herald
   runs: the full suite's result at that moment (`passing` count, ids of
-  `failing` tests). Never rewritten by a later pass of the same run; a
+  `failing` tests). Never rewritten by a later pass of the same run, except after
+  characterization tests are approved; a
   test passing here and failing later is a regression (Testing/QA Guild,
   "Regression prevention").
+- **`features[].characterization`** — optional `{ status, checkpoint }`,
+  like a `steps` entry; only in an adopted project (Testing/QA Guild,
+  "Characterizing untested code").
 - **`features[].note`** — optional free text: what the developer
   explicitly accepted at a Checkpoint (a flagged finding as-is, a known
   defect — Testing/QA Guild, "Known defects").
 - **`foundation.origin`** — optional: `"embark"` (default) or `"adopt"`.
   A foundation made by `/quest-adopt` also has `steps.warden`, and
-  reaches `done` by the same rule.
+  reaches `done` by the same rule. Pre-existing behavior is only in the
+  backlog, never in `features`.
 - **`upgrades`** — optional array, one entry per `/quest-adopt` run on a
   Quest whose foundation is `done`: `startedAt`, `completedAt`, `from` and
   `to` (each `{ guildhallVersion, agentTemplatesVersion }`; `from` is
