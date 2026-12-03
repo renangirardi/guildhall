@@ -39,6 +39,8 @@ Guild by name resolves to the file below.
 - **`external-dependencies.md`** — the Quest depends on a not-yet-built
   external application or service. Sections: "External dependencies —
   mocking and the integration contract".
+- **`offline-pwa.md`** — the Quest Brief requires the app to work
+  offline or be installable (web-app).
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 - **`changelog.md`** — this Guild's version history.

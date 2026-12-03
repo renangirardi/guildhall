@@ -176,7 +176,8 @@ report format and examples: annex `regression.md`.
   Quest (e.g. Playwright/Cypress). "Test types by layer" above defines a
   strategy per layer (`/lib`, UI, API/route, CLI) but never addresses a
   flow spanning several of them together, and nothing here explains why
-  — it simply hasn't been decided yet.
+  — it simply hasn't been decided yet. Until then, offline Quests use the
+  manual "offline check" (Architecture Guild, annex `offline-pwa.md`).
 - **Flaky test policy** — what to do with a test that fails
   non-deterministically (quarantine, retry, delete). No stated reason
   this was left out, unlike e.g. the Ops/Infra Guild's scale-contingent

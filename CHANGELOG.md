@@ -11,6 +11,24 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.27] - 2026-12-03
+
+Second batch of storva's `guild-proposals.md` review (batch B).
+
+### Added
+- **Data Guild** — annex `client-side-persistence.md`: IndexedDB (Dexie)
+  default when there is no backend, append-only schema history, never
+  writing to a newer database, unreadable records, modeling, and
+  export/import backup. The core file is scoped to server databases.
+- **Architecture Guild** (`0.1.15` → `0.1.16`) — annex `offline-pwa.md`:
+  Serwist default, static offline routes, update prompt, offline
+  client-side navigation, the offline check, and a dated recipe.
+
+### Changed
+- **Testing/QA Guild** — the e2e gap points to the offline check
+  (cross-guild sync). No rule changed.
+- **`docs/spec.md`** — section 1 versions, not updated in 0.1.26.
+
 ## [0.1.26 / agentTemplatesVersion 0.1.8] - 2026-12-02
 
 First batch of storva's `guild-proposals.md` review (batch A).

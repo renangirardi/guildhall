@@ -1,0 +1,10 @@
+# Data Guild — Changelog
+
+> Annex of `guilds/data.md` (see its "Annexes" index). Read when:
+> tracing why a rule changed. Not part of the rules; newest first.
+> Starts at guildhall 0.1.27; entries are keyed to `guildhallVersion`.
+
+- **guildhall 0.1.27** (2026-12-03) — New annex
+  `client-side-persistence.md`: the default for a web-app whose data
+  lives only on the device. The core rules are scoped to server-side
+  persistence accordingly. From storva.
