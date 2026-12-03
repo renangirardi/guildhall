@@ -1,7 +1,7 @@
 # AetherForge — Documento de especificação
 
 > Estado atual do projeto. Histórico de decisões: `docs/adr/` (seção 9).
-> Última atualização: 2026-12-01
+> Última atualização: 2026-12-03
 
 ---
 
@@ -37,11 +37,11 @@ missões, por isso o nome comporta as duas funções.
 - Quest real de referência: `calculator-quest`, que completou o fluxo
   inteiro (ainda sob o fluxo linear antigo) até deploy e monitoramento
   (ADR 0003).
-- **Último ciclo concluído (ADR 0008, 2026-12-01):** limites de tamanho para todo
-  markdown lido por agentes, mapa do código (`docs/codemap.md`),
-  prevenção de regressões e reescrita dos sete agentes para o modelo de
-  três fases. Validado com `init` nos quatro tipos de Quest e
-  `guildhall check` passando no guildhall inteiro (tag `v0.6.0`).
+- **Quest em andamento no modelo de três fases:** `storva`; suas 48
+  propostas foram revisadas (Guilds `0.1.26` a `0.1.31`).
+- **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`).
+- **Ciclo em andamento:** ADR 0009 — atualizar Quests antigas e adotar
+  projetos existentes. Aprovado, ainda não implementado.
 
 ---
 
@@ -332,6 +332,7 @@ atual; o histórico de versões detalhado está no `CHANGELOG.md`.
 | 0006 | Checkpoint depois de todo agente | 2026-08-30 |
 | 0007 | Mocks e contrato de integração | 2026-08-30 |
 | 0008 | Limites de tamanho, spec só com estado atual, histórico em ADRs | 2026-12-01 |
+| 0009 | Trazer projetos existentes para o estado atual | 2026-12-03 |
 
 Referências antigas a "master spec, section 9" (MVP, retrospectiva)
 apontam para esta tabela.
