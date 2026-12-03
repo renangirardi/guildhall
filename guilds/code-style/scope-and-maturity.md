@@ -57,8 +57,8 @@ in the Testing/QA Guild. "No dead code" is a plausible but weaker
 candidate — a heuristic (consecutive comment-prefixed lines that parse
 as valid syntax) can flag likely dead code, but distinguishing that from
 an intentionally-commented example or snippet still needs a human look.
-The Language rule's split is already about as automated as it can get:
-the non-ASCII/stopword scan is `automated (custom)` today, but telling a
+The Language rule is only partly automatable: its letter/stopword scan
+could become a CI step (none runs it today), but telling a
 genuine leaked word from a proper noun or an English word that happens
 to trigger the heuristic is the same kind of judgment call the Security
 Guild's `NEXT_PUBLIC_` name heuristic runs into — likely to stay a

@@ -81,6 +81,9 @@ annex when its trigger applies.
   maintained by the database itself (`DEFAULT now()`, an update trigger
   or Prisma's `@updatedAt`) — not by application code, so they stay
   accurate even for a write that bypasses the app.
+- What happens when a referenced record is deleted is decided in the
+  owning Feature Brief (Product/Ideation Guild, "Data and surfaces shared
+  between features").
 > Enforcement: automated (custom) — a schema lint script checks every
 > Prisma model for an `id`, `created_at`, `updated_at` field and
 > `snake_case` mapping (`@@map`/`@map`).

@@ -127,7 +127,10 @@ decided on information that doesn't exist yet.
 - `/lib` — pure business logic (functions, calculations) — no UI, no React
   imports. This is the layer the Testing/QA Guild's 80% coverage threshold
   is scoped to, and the layer the Data Guild's generated Prisma client
-  keeps type-safe.
+  keeps type-safe. Sub-folders that wrap a browser API or a data store
+  (e.g. `/lib/platform`, `/lib/db`) are allowed, still with no React.
+- `/hooks` — only when the Quest has custom hooks: thin React hooks that
+  bridge `/lib` to the UI, holding no business rules.
 - Test files are not a separate entry in this list: per the Testing/QA
   Guild's file organization rule, they're co-located next to the source
   file they test (`.test.ts` / `.test.tsx` in the same directory), not
@@ -139,7 +142,7 @@ decided on information that doesn't exist yet.
   (CLI, script) don't yet have a defined default folder layout (see "Out
   of scope").
 > Enforcement: automated (custom) — a setup script checks these
-> directories exist after scaffold.
+> directories exist after scaffold (`/hooks` and `/testing` are optional).
 
 ### Separation of concerns
 Business logic must live in `/lib`, never directly inside a UI component
@@ -151,8 +154,8 @@ Business logic must live in `/lib`, never directly inside a UI component
   meaningful in the first place: coverage on pure functions is a real
   signal, coverage on rendering-heavy UI code is a much weaker one, which
   is why that Guild does not impose the same blanket threshold there.
-> Enforcement: automated — `/lib` importing from `/components` or `/app`
-> fails the `lib-stays-pure` dependency-cruiser rule in CI (Code Style
+> Enforcement: automated — `/lib` importing from `/components`, `/app` or
+> `/hooks` fails the `lib-stays-pure` dependency-cruiser rule in CI (Code Style
 > Guild, "File size, function size and module boundaries"). Logic
 > written directly inside a component is still agent-reviewed (Warden).
 

@@ -47,6 +47,13 @@ module.exports = {
       comment: "Architecture Guild, Separation of concerns",
       severity: "error",
       from: { path: "^lib/" },
+      to: { path: "^(components|app|hooks)/" },
+    },
+    {
+      name: "hooks-below-ui",
+      comment: "Architecture Guild, Folder structure",
+      severity: "error",
+      from: { path: "^hooks/" },
       to: { path: "^(components|app)/" },
     },
   ],
@@ -60,7 +67,7 @@ module.exports = {
 And a script in `package.json`, which CI runs as its own step:
 
 ```json
-"lint:deps": "depcruise lib components app --config .dependency-cruiser.cjs"
+"lint:deps": "depcruise lib hooks components app --config .dependency-cruiser.cjs"
 ```
 
 Folders that don't exist yet are dropped from the script until they do;

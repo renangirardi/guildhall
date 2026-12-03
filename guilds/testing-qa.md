@@ -111,7 +111,8 @@ Whether a test *exists* and whether that test is *good* are checked
 separately:
 - **Existence** — every component under `/components` with state or an
   event handler must have a matching `.test.tsx` file, same principle as
-  the `/lib` check above.
+  the `/lib` check above. So must a hook under `/hooks` with logic of
+  its own (`.test.ts` or `.test.tsx`; agent-reviewed).
   > Enforcement: automated (custom) — a script checks that every
   > `/components` file using `useState`/`useReducer` or an `on*` handler
   > prop has a matching `.test.tsx` file in the same directory.

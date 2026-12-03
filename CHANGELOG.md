@@ -11,6 +11,26 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.31 / agentTemplatesVersion 0.1.11] - 2026-12-03
+
+Sixth and last batch of storva's `guild-proposals.md` review (batch F).
+
+### Added
+- **Architecture Guild** (`0.1.17` → `0.1.18`) — optional `/hooks`;
+  adapter sub-folders of `/lib`.
+- **Product/Ideation Guild** (`0.1.13` → `0.1.14`) — "Data and surfaces
+  shared between features". **Data Guild** points to it.
+- **Code Style Guild** — theme files; `dependency-cruiser` covers
+  `/hooks` (`hooks-below-ui`). No own changelog; this is the record.
+
+### Changed
+- **Testing/QA Guild** (`0.1.5` → `0.1.6`) — a regression is never
+  accepted as-is; hooks with logic need a test.
+- **Code Style Guild** — the language scan is tagged agent-reviewed: no
+  CI step ever ran it. Typographic punctuation is allowed.
+- **Templates** (`0.1.10` → `0.1.11`) — Herald, Warden and
+  `/quest-forge` follow the rules above.
+
 ## [0.1.30 / agentTemplatesVersion 0.1.10] - 2026-12-03
 
 Fifth batch of storva's `guild-proposals.md` review (batch E).

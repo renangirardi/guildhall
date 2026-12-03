@@ -26,9 +26,9 @@ For every test failing when the suite runs before a Checkpoint:
   it doesn't block this feature unless this feature was meant to fix it.
 - **New test failing** — the test didn't exist at baseline (added in
   this run; check with `git diff` against the baseline commit). Normal
-  red-green work; it blocks until fixed.
+  red-green work; it blocks until fixed, or accepted as a known defect.
 - **Regression** — the test existed at baseline and wasn't in
-  `failing`. Always blocks. Artificer fixes the code, not the test
+  `failing`. Always blocks, with no accept-as-is. Artificer fixes the code, not the test
   (rule 3), unless the Feature Brief changed the expected behavior.
 
 ## Reporting at the Checkpoint
@@ -46,7 +46,9 @@ Every Checkpoint from Artificer on opens with one block:
 ```
 
 A Checkpoint whose block shows a regression, or an existing-test change
-without a justifying Brief line, cannot be approved.
+without a justifying Brief line, cannot be approved, not even by explicit
+acceptance: the code is fixed, or the developer changes the Feature Brief
+and the test changes with that line as its justification (rule 3).
 
 ## Acceptance criteria to tests
 Sentinel lists, in its Checkpoint summary, each acceptance criterion of

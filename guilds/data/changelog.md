@@ -4,6 +4,8 @@
 > tracing why a rule changed. Not part of the rules; newest first.
 > Starts at guildhall 0.1.27; entries are keyed to `guildhallVersion`.
 
+- **guildhall 0.1.31** (2026-12-03) — "Modeling conventions" points to the
+  deletion policy (Product/Ideation; cross-guild sync).
 - **guildhall 0.1.27** (2026-12-03) — New annex
   `client-side-persistence.md`: the default for a web-app whose data
   lives only on the device. The core rules are scoped to server-side

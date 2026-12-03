@@ -98,8 +98,8 @@ Guild by name resolves to the file below.
   from the function limit (a `describe` block is a function), not from
   the file limit. Generated files (e.g. the Prisma client) are ignored.
 - Module boundaries are checked with `dependency-cruiser`: no circular
-  imports, and `/lib` never imports from `/components` or `/app`
-  (Architecture Guild, "Separation of concerns").
+  imports, `/lib` never imports from `/components`, `/app` or `/hooks`,
+  and `/hooks` never from `/components` or `/app` (Architecture Guild).
 - Exact ESLint and dependency-cruiser config: annex `lint-config.md`.
   Artificer adds both at the scaffold; they are never loosened to make
   a change pass — a file over the limit is split by responsibility
@@ -139,6 +139,9 @@ Guild by name resolves to the file below.
   own file-organization example already assumes (`calculate.ts` →
   `calculate.test.ts`) — this rule makes that assumption explicit rather
   than leaving it implied by example only.
+- **Theme files**: when no export is primary and all share one theme, the
+  file is named after the theme (e.g. `workoutFormItems.ts`). Generic
+  names (`utils`, `helpers`, `common`) are not allowed.
 - Files under `/app` follow the Next.js App Router's own fixed naming
   (`page.tsx`, `layout.tsx`, `route.ts`) — the framework decides those
   names, not this Guild.
@@ -204,13 +207,12 @@ Conventional Commits above (e.g. `feat/session-history`,
   `/quest-forge`) — named directly in the AI/Agents Guild's role
   definition for Reviewer ("Security + Code Style checklist, including the language
   check") and in the master spec (section 5).
-> Enforcement: automated (custom) — a CI script flags non-ASCII
-> characters (catching accented Portuguese letters like `ã`, `ç`, `õ`) and
-> a short list of common Portuguese stopwords (`não`, `que`, `para`, `é`)
-> as a secondary heuristic, since not every leaked word carries an
-> accent. This is a best-effort net, not a guarantee — a word that's
-> valid in both languages, or a proper noun, won't trip it — so final
-> judgment on an actual leak is agent-reviewed by the Reviewer agent.
+> Enforcement: agent-reviewed — Warden scans for letters with diacritics
+> (U+00C0 to U+017F, except `×` and `÷`) and Portuguese stopwords
+> (`não`, `que`, `para`, `é`), then judges each hit. Typographic
+> punctuation is allowed. Accented letters in test string literals and
+> quoted examples in docs are allowed once confirmed deliberate. No CI
+> step runs this scan (see "Enforcement maturity").
 
 ### Comments and dead code
 - **Comment the WHY, never the WHAT.** A comment is warranted only when

@@ -67,7 +67,9 @@ means Vision Mode, otherwise Feature Brief Mode — and say which you chose.
    (Testing/QA Guild, "Regression prevention", rule 6). If this feature
    changes behavior an earlier feature defined, say so in a criterion:
    that line is the only thing that justifies changing an existing test.
-3. Set the feature's backlog entry to `in-progress` (add it if new).
+3. Apply "Data and surfaces shared between features": ownership by slug,
+   value ranges, deletion policy.
+4. Set the feature's backlog entry to `in-progress` (add it if new).
 
 ## Rules in both modes
 - Too vague to fill Scope and Acceptance criteria with real content?

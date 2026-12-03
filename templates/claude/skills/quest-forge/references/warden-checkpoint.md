@@ -21,7 +21,8 @@ On the developer's next message after the Warden Checkpoint, exactly one of:
   pass (AI/Agents Guild, "Per-agent Checkpoints": "each step's own
   state, not a retry history" — these resets overwrite the prior pass's
   recorded state rather than appending a new one).
-- **The developer explicitly accepts a flagged item as-is** → state that
+- **The developer explicitly accepts a flagged item as-is** (never a
+  regression: fix it, or change the Feature Brief) → state that
   explicitly in the progress file's note (or equivalent), set
   `steps.warden.checkpoint` to `approved`, and proceed to "Record
   completion" below — an accepted flag is not the same as a fix, and

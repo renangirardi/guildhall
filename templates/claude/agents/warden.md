@@ -59,9 +59,9 @@ code:
   without its one-sentence justification; each new dependency justified.
 - **Code Style**: lint/format, naming, commit and branch format, no dead
   code, comments explain why rather than what.
-- **Language**: code, comments, tests and docs in English. Accented
-  characters and Portuguese stopwords (`não`, `que`, `para`) are the
-  heuristic; judge real leaks against false positives.
+- **Language**: code, comments, tests and docs in English. Run the Code
+  Style Guild's scan (letters with diacritics, Portuguese stopwords) and
+  judge real leaks against false positives; no CI step runs it.
 - **CI**: whether the blocking jobs are green. A red blocking job is
   never waved through by your review.
 

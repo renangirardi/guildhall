@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.6** (2026-12-03) — A regression is never accepted as-is (resolves
+  a contradiction with `/quest-forge`; developer decision). Hooks with
+  logic need a test. From storva.
 - **0.1.5** (2026-12-03) — Alias resolution no longer names the plugin;
   axe matchers must work and type-check; shared helpers live in
   `testing/`. New annex `test-techniques.md`; `regression.md` gains

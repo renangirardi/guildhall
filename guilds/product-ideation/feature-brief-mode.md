@@ -38,6 +38,23 @@ optional" discipline as the Quest Brief above:
 > the way "Quest Brief format" above is checked; a candidate once a real
 > Quest has forged enough features to be worth automating against.
 
+## Data and surfaces shared between features
+- When a feature touches a UI surface or data that another backlog entry
+  also touches, "Out of scope" names that entry by slug and says which
+  part each owns. Scope states any data contract the later feature will
+  rely on (e.g. a stored key and its shape).
+- The Brief that owns a record type states its value ranges as part of
+  the domain schema, not only of the form, and names the backlog features
+  that also write that record as bound by them.
+- The Brief that owns a deletable record states its deletion policy:
+  block, cascade (with confirmation) or soft-delete, and which
+  referencing records block it. Default: block while live records
+  reference it; historical records keep a snapshot of what they show and
+  never block.
+Evidence: storva, `/quest-forge` `pwa-offline-shell` and
+`exercise-management`, 2026-11.
+> Enforcement: agent-reviewed — at Herald's Checkpoint.
+
 ## Herald's authority: what it infers versus what it asks
 The AI/Agents Guild already grants Herald authority over *how* to
 structure and phrase whichever brief it's writing. This rule draws the
@@ -58,6 +75,9 @@ would be overkill for a one-line feature request.
   - It's open-ended enough that a meaningful "Out of scope" section for
     just that feature can't be written without Herald unilaterally
     picking an iteration boundary the developer never stated.
+  `type` itself is never asked here — it's already settled by Vision
+  Mode's intake round (see "`type` as a default to confirm" below, which
+  applies unchanged regardless of mode).
 - **Feature Brief Mode drafts with proposed defaults** for every other
   open product call — e.g. an architecture item tagged
   `[REVISIT: <feature>]` — whose alternatives are few and bounded: it
@@ -66,9 +86,6 @@ would be overkill for a one-line feature request.
   The Feature Brief's own Checkpoint is where the developer confirms or
   overrides them, so asking first would only add a second pause.
   Evidence: storva, `/quest-forge pwa-offline-shell`, 2026-12.
-  `type` itself is never asked here — it's already settled by Vision
-  Mode's intake round (see "`type` as a default to confirm" below, which
-  applies unchanged regardless of mode).
 - **Why one question, not an intake form — Feature Brief Mode only**: for
   a single feature, the goal stays one clarifying question (or a short
   numbered list, if more than one thing is genuinely unclear) — not
