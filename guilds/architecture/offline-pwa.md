@@ -29,6 +29,7 @@ offline, with no console errors and no failed requests. A page that
 renders only because Next.js fell back to a full reload does not meet
 this. How to achieve it is the Quest's choice; the recipe below is a
 known-working starting point, not a rule.
+> Enforcement: agent-reviewed — verified by "The offline check" below.
 
 ## The offline check
 Run before a feature that touches offline routes, the service worker or
