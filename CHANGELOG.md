@@ -25,7 +25,7 @@ npm package/CLI tool, not any Guild or agent-template content.
 ### Changed
 - **`/quest-embark`** stops on a project that already has code;
   **`/quest-forge`** and **`/quest-ship`** stop on an unfinished upgrade.
-- **`bin/cli.js`** (still `0.7.0`, untagged) — `check` covers
+- **`bin/cli.js`** (still `0.7.0`) — `check` covers
   `docs/conformance.md` (150 lines).
 
 ## [0.1.32] - 2026-12-03
@@ -38,7 +38,7 @@ npm package/CLI tool, not any Guild or agent-template content.
   optional `foundation.origin` and `upgrades`.
 - **Archives** — entries `0.1.21` to `0.1.23` moved.
 
-## [cli 0.7.0] - unreleased (tag pending, ADR 0009)
+## [cli 0.7.0] - 2026-12-03 (ADR 0009)
 
 ### Changed
 - **`bin/cli.js`** (`package.json` `0.6.0` → `0.7.0`) — `update` selects

@@ -39,7 +39,7 @@ missões, por isso o nome comporta as duas funções.
 - **Quest em andamento no modelo de três fases:** `storva`; suas 48
   propostas foram revisadas (Guilds `0.1.26` a `0.1.31`).
 - **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`). **Em
-  andamento:** ADR 0009; falta validar e criar a tag `v0.7.0`.
+  andamento:** ADR 0009 (tag `v0.7.0`); falta validar numa Quest real.
 
 ---
 
