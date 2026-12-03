@@ -485,6 +485,7 @@ const SIZE_LIMITS = [
   { pattern: /^docs\/adr\/[^/]+\.md$/, maxLines: 80 },
   { pattern: /^CHANGELOG\.md$/, maxLines: 300 },
   { pattern: /^(guild-proposals|process-gaps)\.md$/, maxLines: 200 },
+  { pattern: /^docs\/architecture\.md$/, maxLines: 300 },
   { pattern: /^docs\/integration-contract\.md$/, maxLines: 200 },
   { pattern: /^docs\/(feature-backlog|codemap|conformance)\.md$/, maxLines: 150 },
 ];

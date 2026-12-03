@@ -23,6 +23,7 @@ longer lines). Blank lines count.
 | ADR (`docs/adr/NNNN-short-title.md`) | 80 |
 | `CHANGELOG.md`, active part | 300 |
 | `guild-proposals.md`, `process-gaps.md`, active entries | 200 each |
+| `docs/architecture.md` (Quest) | 300 |
 | `docs/integration-contract.md` | 200 |
 | `docs/feature-backlog.md`, `docs/codemap.md`, `docs/conformance.md` | 150 each |
 

@@ -34,8 +34,8 @@ Rules needed only in specific situations live in `guilds/architecture/`; read
 an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
-- **`codemap.md`** — writing, updating or reviewing `docs/codemap.md`.
-  Section: "Format" of the codebase map.
+- **`codemap.md`** — writing or reviewing `docs/codemap.md` or
+  `docs/architecture.md`: format, "Features", size.
 - **`external-dependencies.md`** — the Quest depends on a not-yet-built
   external application or service. Sections: "External dependencies —
   mocking and the integration contract".

@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.19** (2026-12-03) — `codemap.md`: "Features" section for flat
+  folders over 20 files; `docs/architecture.md` capped at 300 lines. From
+  storva's upgrade.
 - **0.1.18** (2026-12-03) — "Folder structure": optional `/hooks`; adapter
   sub-folders of `/lib` allowed. From storva.
 - **0.1.17** (2026-12-03) — "Folder structure" names the optional

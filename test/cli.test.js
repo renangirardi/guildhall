@@ -148,6 +148,17 @@ test("update never follows a path written in the lock", (t) => {
   assert.ok(q.has(".claude/agents/herald.md"));
 });
 
+test("check limits docs/architecture.md to 300 lines", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write("docs/architecture.md", "line\n".repeat(300));
+  assert.strictEqual(q.run("check").status, 0);
+  q.write("docs/architecture.md", "line\n".repeat(301));
+  const result = q.run("check");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stdout, /FAIL docs\/architecture\.md/);
+});
+
 test("update reports an oversized file without failing; check fails", (t) => {
   const q = quest(t);
   q.run("init");

@@ -18,7 +18,7 @@ Without a local checkout (e.g. in a Quest's CI), run a tagged version
 straight from GitHub — the repository must be readable from there:
 
 ```bash
-npx --yes github:renangirardi/guildhall#v0.7.0 check .
+npx --yes github:renangirardi/guildhall#v0.8.0 check .
 ```
 
 Every CLI version bump gets a matching `v<version>` git tag;

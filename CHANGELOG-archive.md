@@ -5,6 +5,45 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [agentTemplatesVersion 0.1.6] - 2026-12-01
+
+### Changed
+- **Sentinel, Warden, Quartermaster, Scribe** rewritten for the
+  three-phase model (second half of the agent rewrite, ADR 0008); all
+  seven agents now pass `guildhall check`.
+  - **Sentinel**: one permanent test per acceptance criterion, contract
+    tests, full suite classified against the baseline, never weakens an
+    existing test; reports the "Suite" block.
+  - **Warden**: reviews the impact list, not only the diff; blocking
+    findings for regressions, unjustified test changes, a stale codemap,
+    size/boundary violations; still flag-only (no Write/Edit).
+  - **Quartermaster**: full suite and every blocking check (now
+    including `lint:deps` and `guildhall check`) before deploy;
+    rollback gate unchanged and still instruction-only.
+  - **Scribe**: incremental README per `/quest-ship`, consistency
+    checks, and archives resolved entries to keep files within limits.
+- `templates/manifest.json` note no longer cites retired step numbers.
+
+## [agentTemplatesVersion 0.1.5] - 2026-12-01
+
+### Changed
+- **Herald, Loremaster, Artificer** rewritten for the three-phase model
+  (first half of the agent rewrite, ADR 0008); each now under 100 lines.
+  - **Herald**: two explicit modes. Vision Mode runs the fixed intake
+    round before drafting (the old "never a full intake form" line is
+    gone); Feature Brief Mode writes criteria that become permanent
+    tests and flags behavior changes to earlier features.
+  - **Loremaster**: also writes the first `docs/codemap.md` and the
+    `docs/integration-contract.md` skeleton when a dependency is
+    flagged; reads Guild core files plus only the annexes it needs.
+  - **Artificer**: scaffold mode sets up size-limit lint,
+    dependency-cruiser, ratcheting coverage and the pre-push hook;
+    implementation mode starts from the codemap and an impact list,
+    never bends existing tests, writes a failing test before a fix,
+    keeps the codemap current and reports the regression "Suite" block.
+
+Guild versions untouched.
+
 ## [0.1.23] - 2026-12-01
 
 ### Added

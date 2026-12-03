@@ -11,6 +11,18 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.35 / agentTemplatesVersion 0.1.14 / cli 0.8.0] - 2026-12-03
+
+### Added
+- **Architecture Guild** (`0.1.18` → `0.1.19`) — codemap "Features" section
+  for flat folders over 20 files; `docs/architecture.md` at most 300 lines.
+- **AI/Agents Guild** (`0.1.19` → `0.1.20`) — the new limit in "Size
+  limits"; Loremaster and Warden follow both rules.
+- **`bin/cli.js`** (`package.json` `0.7.0` → `0.8.0`) — `check` covers
+  `docs/architecture.md`. A Quest over the limit fails CI once it pins
+  this version.
+- **Archives** — `agentTemplatesVersion` `0.1.5` and `0.1.6` moved.
+
 ## [0.1.34 / agentTemplatesVersion 0.1.13] - 2026-12-03
 
 From storva's `/quest-adopt` upgrade (its PR #4).
@@ -236,43 +248,5 @@ Validated: `guildhall check` passes on guildhall (65 files); `init` for
 - **`docs/spec.md`** — section 4's known-gap note removed; section 1's
   cycle status updated.
 
-## [agentTemplatesVersion 0.1.6] - 2026-12-01
-
-### Changed
-- **Sentinel, Warden, Quartermaster, Scribe** rewritten for the
-  three-phase model (second half of the agent rewrite, ADR 0008); all
-  seven agents now pass `guildhall check`.
-  - **Sentinel**: one permanent test per acceptance criterion, contract
-    tests, full suite classified against the baseline, never weakens an
-    existing test; reports the "Suite" block.
-  - **Warden**: reviews the impact list, not only the diff; blocking
-    findings for regressions, unjustified test changes, a stale codemap,
-    size/boundary violations; still flag-only (no Write/Edit).
-  - **Quartermaster**: full suite and every blocking check (now
-    including `lint:deps` and `guildhall check`) before deploy;
-    rollback gate unchanged and still instruction-only.
-  - **Scribe**: incremental README per `/quest-ship`, consistency
-    checks, and archives resolved entries to keep files within limits.
-- `templates/manifest.json` note no longer cites retired step numbers.
-
-## [agentTemplatesVersion 0.1.5] - 2026-12-01
-
-### Changed
-- **Herald, Loremaster, Artificer** rewritten for the three-phase model
-  (first half of the agent rewrite, ADR 0008); each now under 100 lines.
-  - **Herald**: two explicit modes. Vision Mode runs the fixed intake
-    round before drafting (the old "never a full intake form" line is
-    gone); Feature Brief Mode writes criteria that become permanent
-    tests and flags behavior changes to earlier features.
-  - **Loremaster**: also writes the first `docs/codemap.md` and the
-    `docs/integration-contract.md` skeleton when a dependency is
-    flagged; reads Guild core files plus only the annexes it needs.
-  - **Artificer**: scaffold mode sets up size-limit lint,
-    dependency-cruiser, ratcheting coverage and the pre-push hook;
-    implementation mode starts from the codemap and an impact list,
-    never bends existing tests, writes a failing test before a fix,
-    keeps the codemap current and reports the regression "Suite" block.
-
-Guild versions untouched.
-
-Older entries (`0.1.23` and earlier): `CHANGELOG-archive.md`.
+Older entries (`0.1.23`, `agentTemplatesVersion` `0.1.6` and earlier):
+`CHANGELOG-archive.md`.

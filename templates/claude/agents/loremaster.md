@@ -41,7 +41,7 @@ you describe existing code instead of designing it.
 6. `guilds/ai-agents.md` (core) — your authority, the `draft` fallback.
 
 ## Task
-1. **`docs/architecture.md`** — record:
+1. **`docs/architecture.md`** (within 300 lines) — record:
    - **Stack**: the Architecture Guild default, or the specific reason
      from the Brief it doesn't fit, labeled "deviation from Architecture
      Guild default, for the Checkpoint". For `cli`/`script` Quests the
@@ -64,10 +64,12 @@ you describe existing code instead of designing it.
 Read the Guilds above, the manifests and config files, and enough of each
 folder to state its responsibility and imports. Change no source file.
 1. **`docs/codemap.md`** from the real imports, every module that exists,
-   none `(planned)`. Over 150 lines: group into coarser modules.
+   none `(planned)`. Over 150 lines: group into coarser modules. Add
+   "Features" when the annex requires it.
 2. **`docs/architecture.md`** — adoption: the stack, persistence and
    modules as they are, each with its reason if known, else "reason not
-   recorded". Upgrade: only what is stale.
+   recorded". Upgrade: only what is stale; over 300 lines, move content
+   out as the codemap annex says, losing none, and list what went where.
 3. **`docs/conformance.md`** (format: `/quest-adopt`'s
    `state-and-decisions.md`) — write "Before" from the delegation and one
    row per Architecture or Data deviation, with a proposed decision.

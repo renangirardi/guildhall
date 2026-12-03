@@ -52,7 +52,8 @@ code:
   untested existing code has characterization tests (same annex).
 - **Bug fixes**: each fix in this run has a test that failed before it.
 - **Codemap**: `docs/codemap.md` matches the code — every module and
-  dependency in the diff appears, nothing removed is still listed.
+  dependency in the diff appears, nothing removed is still listed, and
+  "Features", if required, names files that exist.
 - **Size and boundaries**: `eslint` (`max-lines`,
   `max-lines-per-function`), `npm run lint:deps` and `guildhall check .`
   pass; a loosened lint config is a finding. With a violation baseline:
