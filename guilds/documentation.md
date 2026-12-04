@@ -161,8 +161,10 @@ An ADR an agent writes starts as `Proposed`: no agent marks its own
 decision `Accepted`. When the developer approves the Checkpoint that
 covers it, the orchestrating skill sets it to `Accepted` and adds one
 line under Status: "Confirmed by the developer at <skill, agent>
-Checkpoint, <date>." An ADR never says `Accepted` while it is still
-waiting for that review.
+Checkpoint, <date>." For content moved from a document already approved,
+the line names the Checkpoint that approved the move and adds "(moved;
+first approved at <skill>)". An ADR never says `Accepted` while it is
+still waiting for that review.
 
 Format, stored at `/docs/adr/NNNN-short-title.md` (zero-padded sequential
 number, e.g. `0001-use-sqlite-for-cache.md`):

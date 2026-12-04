@@ -25,11 +25,12 @@ Guild by name resolves to the file below.
 - **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
   "Framework Preset: vercel.json and first-deploy verification".
 - **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, skipped jobs,
-  the secret scan on PRs, Lighthouse on a Preview, no Vercel link yet, or
-  committing directly to `main`. Sections: "Dependabot pull requests",
-  "Jobs after a skippable job", "Secret scan on pull requests",
-  "Lighthouse on the Preview deployment", "A Quest not linked to Vercel
-  yet", "Committing directly to `main`".
+  the secret scan on PRs, Lighthouse on a Preview, no branch protection,
+  no Vercel link yet, or committing directly to `main`. Sections:
+  "Dependabot pull requests", "Jobs after a skippable job", "Secret scan
+  on pull requests", "Lighthouse on the Preview deployment", "When branch
+  protection is unavailable", "A Quest not linked to Vercel yet",
+  "Committing directly to `main`".
 - **`rationale.md`** — questioning why the pipeline is shaped as it is.
   Sections: "Where the branch-naming and commit-format checks run",
   "Why PR hygiene is a separate tier".
@@ -197,9 +198,11 @@ the skills enforce the rest at each Checkpoint.
   deployments for a PR still build even while CI is red — the point of a
   preview is to let a human look at it — but that PR cannot merge until
   it's green. A Quest without PRs: annex `pipeline-cases.md`,
-  "Committing directly to `main`".
+  "Committing directly to `main`"; one where protection is unavailable:
+  same annex, "When branch protection is unavailable".
 > Enforcement: automated — branch protection rules on `main` require the
-> blocking CI jobs listed above, both tiers.
+> blocking CI jobs listed above, both tiers; manual where protection is
+> unavailable.
 
 ### Rollback
 - Vercel keeps every deployment immutable at its own URL. To roll back a

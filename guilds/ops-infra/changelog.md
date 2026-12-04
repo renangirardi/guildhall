@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.12** (2026-12-04) — `pipeline-cases.md`: the Lighthouse report
+  goes to a folder that is not hidden, with the bypass secret removed;
+  new "When branch protection is unavailable". From storva's upgrade.
 - **0.1.11** (2026-12-03) — `pipeline-cases.md`: jobs after a skippable
   job, secret scan on PRs, Quests not linked to Vercel, Dependabot commits
   on `main`. Coverage ratchet rounds down. CI-only secrets in

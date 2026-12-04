@@ -53,7 +53,11 @@ Protection. Recipe (written 2026-12; **not yet seen running**):
 - When protection is on, send the `x-vercel-protection-bypass` header
   from a `VERCEL_AUTOMATION_BYPASS_SECRET` repository secret.
 - Keep the report as a workflow artifact (`upload.target: filesystem`),
-  not in public storage.
+  not in public storage. Set `upload.outputDir` to a folder that is not
+  hidden: `upload-artifact` skips hidden files by default.
+- Lighthouse writes the extra headers, so the bypass secret too, into
+  each report. Before the upload, replace the secret in those files and
+  fail the job if it is still found.
 
 GitHub reports a job skipped by `if` as successful, so a required check
 can look green before Lighthouse ran. On a Quest's first PR, confirm
@@ -61,6 +65,14 @@ that the gate really blocks: it must be red on a score below threshold
 and not green before the audit ends. Record the result in
 `docs/accessibility.md`.
 > Enforcement: agent-reviewed — Warden checks the recorded result.
+
+## When branch protection is unavailable
+A private repository on GitHub Free has none: the API answers 403, for
+rulesets too. It is a "tooling" row naming the choices: a paid plan, a
+public repository, or accept. Until it is decided, the merge button stays
+enabled while CI is red, so the developer merges only with every blocking
+job green, and Warden lists the PR's checks at its Checkpoint.
+> Enforcement: manual — the developer, with Warden's list.
 
 ## A Quest not linked to Vercel yet
 There is no Preview, so step 11 never triggers:

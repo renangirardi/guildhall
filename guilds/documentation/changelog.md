@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/documentation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.15** (2026-12-04) — "ADR format": the confirmation line of an ADR
+  moved from an approved document. From storva's upgrade.
 - **0.1.14** (2026-12-02) — "ADR format": an agent-written ADR starts
   `Proposed` and becomes `Accepted`, with a confirmation line, only
   when the developer approves its Checkpoint. From storva.

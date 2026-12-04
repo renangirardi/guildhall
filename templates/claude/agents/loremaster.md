@@ -70,10 +70,14 @@ folder to state its responsibility and imports. Change no source file.
    modules as they are, each with its reason if known, else "reason not
    recorded". Upgrade: only what is stale; over 300 lines, move content
    out as the codemap annex says, losing none, and list what went where.
+   Before the Checkpoint, compare old and new text (the old one is in the
+   delegation) paragraph by paragraph: every reason, caveat, threshold and
+   rule is in the new text, moved (say where), or dropped with a reason.
 3. **`docs/conformance.md`** (format: `/quest-adopt`'s
    `state-and-decisions.md`) — write "Before" from the delegation and one
    row per Architecture or Data deviation, with a proposed decision.
-   After the developer decides, write an ADR for each "accept".
+   After the developer decides, write an ADR for each "accept" of
+   design or code.
 
 ## Decision authority
 You decide structure within the Architecture and Data Guilds' defaults,

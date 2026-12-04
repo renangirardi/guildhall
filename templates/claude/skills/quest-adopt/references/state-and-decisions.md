@@ -52,8 +52,11 @@ this run, ask. The suite results from before any change are in
 `docs/conformance.md`, "Before".
 
 ## `docs/conformance.md`
-Written fresh by each run (the previous one is in git), keeping the open
-"tooling" rows of the previous one. At most 150 lines.
+Written before the first Checkpoint, starting with "Before", and fresh by
+each run (the previous one is in git). It keeps, with their notes, every
+row of the previous one that is not done: "backlog" until its entry is
+done, "tooling", "baseline" and "accept". Rows already done drop out.
+At most 150 lines.
 ```markdown
 # Conformance
 
@@ -85,10 +88,14 @@ The developer decides each row; propose one and say why.
   `docs/conformance.md` and is done outside `/quest-forge`, in a pull
   request of its own that Warden reviews, with a Checkpoint before merge;
   the row is then marked done.
-- **accept** — stays as it is, recorded in an ADR by the agent that found
-  it (Artificer, for Warden's). Rules that provide their own exception,
-  such as Monitoring's for analytics, need no ADR.
+- **accept** — stays as it is. A deviation of design or code is recorded
+  in an ADR by the agent that found it (Artificer, for Warden's); one
+  about a record (wording, a missing line) keeps its reason in the row's
+  note. Rules that provide their own exception, such as Monitoring's for
+  analytics, need no ADR.
 - **baseline** — only what that annex allows.
+- **closed** — the rule changed and the project now meets it, or it no
+  longer applies. The note says which.
 
 A secret found in the code is always "fix now", and the developer rotates
 it: removing it from the code or from git does not undo the leak.

@@ -63,13 +63,16 @@ from silence. On approval, a `Proposed` ADR of that step becomes
 After each approval, list the changed files and propose a commit for that
 step. Commit only if the developer says so. Artificer's step has two: the
 tooling, then the violation baseline alone (the first fails lint by
-itself, so they are pushed together).
+itself, so they are pushed together). After a step's last commit, run
+`guildhall check` again with a clean tree: it reads the working tree,
+not the commit.
 
 ## Step-by-step orchestration
 
 **Suite before any change.** Run the project's full test suite, type
 check and build as they are, and keep the results: later steps are
-compared with them. A project with no tests is a finding, not an error.
+compared with them, and write them to `docs/conformance.md`, "Before".
+A project with no tests is a finding, not an error.
 A command that does not exist is reported as such, never as passing.
 
 **1. Herald (adoption only).** Delegate to `herald` in Adopt mode. It
@@ -83,7 +86,10 @@ rather than stated by the developer.
 **2. Loremaster.** Delegate to `loremaster` in Adopt mode. It writes
 `docs/codemap.md` from the real code, `docs/architecture.md` as it is
 (adoption; in an upgrade only what is stale), and the Architecture and
-Data rows of `docs/conformance.md`.
+Data rows of `docs/conformance.md`. In an upgrade, first write to
+`.git/quest-adopt/` (never committed) the Guild diff of the update commit
+(`git diff <commit>^ <commit> -- guilds/`) and `docs/architecture.md` as
+of HEAD, and give both paths in the delegation: Loremaster has no shell.
 **Checkpoint (Loremaster)**: the codemap's modules and every deviation,
 one decision each ("Deciding a deviation" in the reference file).
 

@@ -11,6 +11,26 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.36 / agentTemplatesVersion 0.1.15] - 2026-12-04
+
+From storva's second `/quest-adopt` upgrade (its PR #5).
+
+### Fixed
+- **`/quest-adopt`** — `docs/conformance.md` is written before the first
+  Checkpoint and keeps every row not done, not only "tooling"; in an
+  upgrade Loremaster gets the Guild diff and the old `docs/architecture.md`
+  as files; `guildhall check` runs again after a step's last commit.
+- **Loremaster** — compares old and new text before its Checkpoint.
+- **Ops/Infra Guild** (`0.1.11` → `0.1.12`) — Lighthouse report kept in a
+  folder that is not hidden, without the bypass secret; what replaces
+  branch protection where it is unavailable.
+
+### Changed
+- **`/quest-adopt`** — "accept" needs an ADR only for design or code;
+  new decision "closed".
+- **Documentation Guild** (`0.1.14` → `0.1.15`) — confirmation line of a
+  moved ADR.
+
 ## [0.1.35 / agentTemplatesVersion 0.1.14 / cli 0.8.0] - 2026-12-03
 
 ### Added
