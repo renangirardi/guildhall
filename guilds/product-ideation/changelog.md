@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/product-ideation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.16** (2026-12-04) — Annex `feature-brief-mode.md`: "Feature
+  size: one Artificer pass" — Herald proposes slices before writing a
+  Brief that is too large (ADR 0010).
 - **0.1.15** (2026-12-03) — "Adopt mode": Vision Mode over existing code,
   for `/quest-adopt` (ADR 0009).
 - **0.1.14** (2026-12-03) — New rule "Data and surfaces shared between

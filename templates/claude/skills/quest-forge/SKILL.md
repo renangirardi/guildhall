@@ -89,8 +89,8 @@ explicitly it is running in **Feature Brief Mode** for the one resolved
 feature (Product/Ideation Guild, "Herald's two modes"). It produces a
 complete, detailed Feature Brief at `docs/features/<slug>.md` — Title,
 Context, Scope, Out of scope, Acceptance criteria, Edge cases, Open
-questions/assumptions ("Feature Brief format — Feature Brief Mode's
-output") — covering *only* this feature, nothing else in the backlog.
+questions/assumptions — covering *only* this feature; or a split
+proposal (rule 4 of the feature-argument reference).
 If the feature was new (not previously in the backlog), Herald adds it
 there now, `status: in-progress`. If it already existed as `planned`,
 update its status to `in-progress` in `docs/feature-backlog.md`. If this

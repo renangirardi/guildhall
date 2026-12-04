@@ -1,7 +1,7 @@
 # ADR 0010: Lower token use in `/quest-forge`
 
 ## Status
-Accepted — in progress (steps 2 to 4 done, 2026-12-04); not measured.
+Accepted — in progress (steps 2 to 5 done, 2026-12-04); not measured.
 
 Confirmed by the developer in conversation, 2026-12-04.
 
@@ -35,8 +35,13 @@ layer over the Guilds (it would duplicate rules and drift):
   survives `/clear`. Their presence puts Artificer and Sentinel in fix
   mode: they read the findings, the files involved and the Guild
   sections cited, not their full lists. Warden's re-review is unchanged.
-- **Feature Brief size** (pending) — Herald proposes splitting a feature
-  that is too large for one Artificer pass.
+- **Feature size** — before writing a Feature Brief, Herald checks
+  judgment signals (more than six acceptance criteria, more than one new
+  `/lib` module or screen, a part usable on its own) and proposes slices;
+  the developer approves, edits or keeps the feature whole. A split stays
+  within one skill and its Checkpoints, rather than splitting Artificer
+  into sub-steps that would add Checkpoints.
+- **`model:` for Sentinel** (optional, not decided) — cost, not tokens.
 
 ## Consequences
 - An agent can miss a rule that lives outside its named sections. The

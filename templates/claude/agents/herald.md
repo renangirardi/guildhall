@@ -73,6 +73,9 @@ docs, entry points, routes and tests — not every file.
    and report what you dropped.
 
 ## Feature Brief Mode
+0. **Size first** (annex, "Feature size: one Artificer pass"): if the
+   feature is too large for one Artificer pass, stop and propose slices
+   before writing anything; write only the slice the developer approves.
 1. Write `docs/features/<slug>.md` in the annex's format, covering only
    this feature: Title, Context, Scope, Out of scope, Acceptance
    criteria, Edge cases, Open questions / assumptions.

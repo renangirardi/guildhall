@@ -18,6 +18,12 @@ This skill's argument is a feature name or slug. Resolve it, in order:
    is too vague to identify a single feature), ask the developer to
    clarify before delegating to Herald — don't guess which one was
    meant.
+4. If Herald returns a split proposal instead of a Feature Brief
+   (Product/Ideation Guild, "Feature size: one Artificer pass"), present
+   the slices and end the turn; write no `features[]` entry yet. On the
+   developer's reply (approved, edited, or "keep it whole"), delegate to
+   Herald again with that answer; it acts as that Guild section says.
+   The slice it writes becomes this run's feature and slug.
 
 ## Ending the turn
 This skill introduces no new pause *mechanism* (AI/Agents Guild,

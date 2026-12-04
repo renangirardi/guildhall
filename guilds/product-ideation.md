@@ -60,8 +60,9 @@ below.
   — Vision Mode's second output", "`type` as a default to confirm,
   not a decision made from scratch".
 - **`feature-brief-mode.md`** — Feature Brief Mode (`/quest-forge`).
-  Sections: "Feature Brief format — Feature Brief Mode's output", "Data
-  and surfaces shared between features",
+  Sections: "Feature Brief format — Feature Brief Mode's output",
+  "Feature size: one Artificer pass", "Data and surfaces shared between
+  features",
   "Herald's authority: what it infers versus what it asks", "Amending
   an approved Quest Brief from a `/quest-forge` Checkpoint".
 - **`scope-and-maturity.md`** — proposing a change to this Guild.

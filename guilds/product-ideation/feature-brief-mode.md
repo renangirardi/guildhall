@@ -38,6 +38,27 @@ optional" discipline as the Quest Brief above:
 > the way "Quest Brief format" above is checked; a candidate once a real
 > Quest has forged enough features to be worth automating against.
 
+## Feature size: one Artificer pass
+A Feature Brief describes what one Artificer pass builds and one
+Sentinel pass tests. Before writing, Herald checks the feature against
+these signals; if any applies, it stops and proposes a split instead:
+- more than six acceptance criteria would be needed;
+- more than one new `/lib` module, or more than one new screen, route or
+  command;
+- a part the developer could use, or ship, on its own.
+
+The proposal lists the slices, each with a slug and one sentence, and
+which one this `/quest-forge` builds — the first that works on its own.
+On approval, Herald writes the Brief for that slice only, replaces the
+original backlog entry with the slices (the others `planned`), and names
+the others by slug in "Out of scope". The developer may keep the feature whole; Herald
+then records that choice under "Open questions / assumptions".
+Why: one Artificer or Sentinel call holds the whole feature in context,
+and every fix-cycle pass repeats it; a smaller feature costs less at
+each step and fails review less often (ADR 0010).
+> Enforcement: agent-reviewed — Herald asks before writing; the signals
+> are judgment, not a count a script could check.
+
 ## Data and surfaces shared between features
 - When a feature touches a UI surface or data that another backlog entry
   also touches, "Out of scope" names that entry by slug and says which

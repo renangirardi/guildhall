@@ -11,6 +11,19 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.40 / agentTemplatesVersion 0.1.19] - 2026-12-04
+
+Feature size cap (ADR 0010, step 5).
+
+### Changed
+- **Product/Ideation Guild** (`0.1.15` → `0.1.16`) — "Feature size: one
+  Artificer pass" in the Feature Brief Mode annex: Herald proposes
+  slices before writing a Brief with more than six acceptance criteria,
+  more than one new `/lib` module or screen, or a part usable alone.
+- **Herald** — checks size first in Feature Brief Mode.
+- **`/quest-forge`** — a split proposal ends the turn with no
+  `features[]` entry; the slice Herald writes becomes the run's feature.
+
 ## [0.1.39 / agentTemplatesVersion 0.1.18] - 2026-12-04
 
 Fix mode for the Warden fix cycle (ADR 0010, step 4).
@@ -258,39 +271,3 @@ First batch of storva's `guild-proposals.md` review (batch A).
 - **Templates** (`0.1.7` → `0.1.8`) — `/quest-embark` and
   `/quest-forge` checkpoint references apply the ADR flip; Scribe flags
   an `Accepted` ADR with no confirmation line.
-
-## [0.1.25] - 2026-12-01
-
-### Changed
-- **Code Style, Data, Monitoring, Security, Testing/QA, UX/Frontend,
-  Ops/Infra Guilds** — wording only: every remaining reference to the
-  retired numbered flow ("development flow step N", "(step 8)",
-  "step-10 verification") now names the skill or agent. Ops/Infra's
-  "Framework Preset: vercel.json and step-10 verification" is renamed
-  "... first-deploy verification". Historical evidence lines
-  ("calculator-quest, step N") are kept as written. No rule changed.
-- **ADR 0008** marked implemented; `docs/spec.md` section 1 reports the
-  cycle as closed.
-
-Validated: `guildhall check` passes on guildhall (65 files); `init` for
-`web-app`, `api`, `cli` and `script` produces Quests that pass `check`;
-`update` and `review-proposals` run clean; the packed tarball contains
-`bin/`, `guilds/` and `templates/` and its CLI works.
-
-## [0.1.24 / cli 0.6.0] - 2026-12-01
-
-### Changed
-- **`bin/cli.js`** (`package.json` `0.5.1` → `0.6.0`) — `init` scaffolds
-  `docs/codemap.md` (empty Modules / Entry points / External boundaries)
-  and records `cliVersion` in `.guildhall-lock.json`; `init` and
-  `update` print the pinned CI command
-  `npx --yes github:renangirardi/guildhall#v<cliVersion> check .`
-  (`update` also refreshes `cliVersion`). Agent list output no longer
-  shows retired step numbers.
-- **`package.json`** — `files` now includes `templates/` (needed for
-  installs from git/npm, which previously shipped without agents and
-  skills); `license` corrected to `MIT` to match `LICENSE`.
-- **Ops/Infra Guild** (`0.1.7` → `0.1.8`) — CI step 4 names the pinned
-  `npx` command for the markdown size check.
-- **README / `docs/spec.md`** — how to run the CLI without a local
-  checkout; every CLI version gets a `v<version>` git tag.
