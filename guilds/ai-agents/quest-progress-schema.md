@@ -102,6 +102,11 @@ phase/feature/deploy involves, individually:
 - **`features[].note`** — optional free text: what the developer
   explicitly accepted at a Checkpoint (a flagged finding as-is, a known
   defect — Testing/QA Guild, "Known defects").
+- **`features[].fixFindings`** — optional array, written at a Warden
+  Checkpoint where the developer asks for a fix: the findings to fix, each
+  `{ file, rule, guild, summary }`. Its presence puts Artificer and
+  Sentinel in fix mode; removed when the Warden Checkpoint is approved
+  without a new fix (ADR 0010).
 - **`foundation.origin`** — optional: `"embark"` (default) or `"adopt"`.
   A foundation made by `/quest-adopt` also has `steps.warden`, and
   reaches `done` by the same rule. Pre-existing behavior is only in the

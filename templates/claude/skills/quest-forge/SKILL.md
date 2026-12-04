@@ -127,9 +127,9 @@ Checkpoint unresolved.
 **Artificer — implementation.** Delegate to `artificer`, only after
 Herald's Checkpoint above is `approved`, pointed at the Feature Brief
 just written, `docs/architecture.md`, `docs/codemap.md` and
-`docs/quest-brief.md`, in **implementation mode**. Its template covers
-the impact list, lib-first, size limits, codemap updates and the full
-suite run. On completion, set this feature's
+`docs/quest-brief.md`, in **implementation mode** — or, when the entry
+has `fixFindings`, in **fix mode**, pointed at those findings only (same
+rule for Sentinel). On completion, set this feature's
 `steps.artificer.status` to `done`, write the progress file, and proceed
 to Artificer's own Checkpoint below.
 
@@ -141,9 +141,9 @@ set that field to `approved` and proceed to Sentinel in the same reply;
 if they ask for changes, route back to Artificer and leave the
 Checkpoint unresolved.
 
-**Sentinel — tests.** Delegate to `sentinel`, only after Artificer's
-Checkpoint above is `approved`, pointed at this feature's code, its
-Feature Brief, and Artificer's impact list. On completion, set
+**Sentinel — tests.** Delegate to `sentinel` after Artificer's Checkpoint
+is `approved`, pointed at this feature's code, Feature Brief and impact
+list (fix mode: `fixFindings`, files changed). On completion, set
 `steps.sentinel.status` to `done`, write the progress file, and proceed
 to Sentinel's own Checkpoint below.
 

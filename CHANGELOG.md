@@ -11,6 +11,21 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.39 / agentTemplatesVersion 0.1.18] - 2026-12-04
+
+Fix mode for the Warden fix cycle (ADR 0010, step 4).
+
+### Changed
+- **AI/Agents Guild** (`0.1.21` → `0.1.22`) — `.quest-progress.json`
+  gains optional `features[].fixFindings`: the findings the developer
+  asked to fix, kept on disk across `/clear`.
+- **`/quest-forge`** — the Warden Checkpoint writes `fixFindings` on a
+  fix and removes it on approval; Artificer and Sentinel run in fix mode
+  while it exists.
+- **Artificer, Sentinel** — new "Fix mode": read the findings, the files
+  involved and the Guild sections cited instead of the full list; change
+  or test only what the findings name.
+
 ## [0.1.38 / agentTemplatesVersion 0.1.17] - 2026-12-04
 
 Section-scoped reading for `/quest-forge` agents (ADR 0010, step 3).

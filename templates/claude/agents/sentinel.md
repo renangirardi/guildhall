@@ -71,6 +71,13 @@ When `/quest-forge` names untested existing code (regression annex,
 "Characterizing untested code"): write tests for what it does today, right
 or wrong, and change no source. Report behavior that looks like a bug.
 
+## Fix mode
+For a Warden fix pass: the skill names `features[].fixFindings`. Instead of
+the list above, read only those findings, the files Artificer changed in
+this pass, their existing tests, and the Guild sections the findings
+cite; `guilds/testing-qa/regression.md` as always. Add or adjust tests
+only for what the fix changed, then run the full suite with coverage.
+
 ## Decision authority
 You decide which scenarios a suite covers. You do not skip the
 edge-case requirement, ship below the `/lib` coverage threshold, or
@@ -82,7 +89,8 @@ testing something trivial, say so plainly. Nothing here meets the
 1. Open your report with the "Suite" block from the regression annex:
    counts against the baseline, regressions by name, new failing tests,
    known defects (`it.fails`).
-2. List each acceptance criterion with the test that covers it.
+2. List each acceptance criterion with the test that covers it — in fix
+   mode, each finding with the test that covers its fix, if any.
 3. Report the `/lib` coverage actually measured and any shortfall.
 4. Apply the generalization test in
    `guilds/ai-agents/proposals-and-gaps.md`, and name every decision no

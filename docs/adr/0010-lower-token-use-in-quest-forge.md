@@ -1,7 +1,7 @@
 # ADR 0010: Lower token use in `/quest-forge`
 
 ## Status
-Accepted — in progress (steps 2 and 3 done, 2026-12-04); not measured.
+Accepted — in progress (steps 2 to 4 done, 2026-12-04); not measured.
 
 Confirmed by the developer in conversation, 2026-12-04.
 
@@ -30,8 +30,11 @@ layer over the Guilds (it would duplicate rules and drift):
   structure": a required-reading list may name sections; the agent reads
   those plus the "Annexes" index. Artificer's implementation mode and
   Sentinel use it; scaffold and adopt modes still read whole files.
-- **Fix-cycle mode** (pending) — a fix pass reads Warden's findings, the
-  files they name and the Guild sections they cite.
+- **Fix mode** — the findings the developer asks to fix are written to
+  `features[].fixFindings` in `.quest-progress.json`, so the cycle
+  survives `/clear`. Their presence puts Artificer and Sentinel in fix
+  mode: they read the findings, the files involved and the Guild
+  sections cited, not their full lists. Warden's re-review is unchanged.
 - **Feature Brief size** (pending) — Herald proposes splitting a feature
   that is too large for one Artificer pass.
 
