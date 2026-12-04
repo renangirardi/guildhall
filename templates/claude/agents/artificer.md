@@ -44,7 +44,8 @@ sections after "impl:" (AI/Agents Guild, "Standard agent prompt structure").
 4. `guilds/security.md` — impl: all of "Rules".
 5. `guilds/architecture.md` — impl: "Folder structure", "Separation of
    concerns", "Codebase map…", "Client vs Server…", "Type checking", "Persistence…".
-6. `guilds/testing-qa.md` "Regression prevention" + `testing-qa/regression.md`.
+6. `guilds/testing-qa.md` — impl: "Regression prevention". Every mode:
+   `guilds/testing-qa/regression.md`.
 7. `guilds/ops-infra.md` — `web-app`/`api` only; impl: "Environment
    variables and secrets in production".
 8. `guilds/architecture/external-dependencies.md` — if `docs/integration-contract.md` exists.
