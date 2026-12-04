@@ -1,7 +1,7 @@
 # AetherForge — Documento de especificação
 
 > Estado atual do projeto. Histórico de decisões: `docs/adr/` (seção 9).
-> Última atualização: 2026-12-03
+> Última atualização: 2026-12-04
 
 ---
 
@@ -32,14 +32,13 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.37`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.16`**, CLI (`package.json`) **`0.8.0`**.
-- Quest real de referência: `calculator-quest`, completa até o deploy no
-  fluxo linear antigo (ADR 0003).
-- **Quest em andamento no modelo de três fases:** `storva`; suas 48
-  propostas foram revisadas (Guilds `0.1.26` a `0.1.31`).
+  **`0.1.38`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.17`**, CLI (`package.json`) **`0.8.0`**.
+- Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
+  0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`). **Em
-  andamento:** ADR 0009 (tag `v0.7.0`); adoção ainda não provada.
+  andamento:** ADR 0009 (tag `v0.7.0`), adoção ainda não provada; ADR
+  0010 (menos tokens no `/quest-forge`), passos 2 e 3 de 5 feitos.
 
 ---
 
@@ -334,6 +333,7 @@ atual; o histórico de versões detalhado está no `CHANGELOG.md`.
 | 0007 | Mocks e contrato de integração | 2026-08-30 |
 | 0008 | Limites de tamanho, spec só com estado atual, histórico em ADRs | 2026-12-01 |
 | 0009 | Trazer projetos existentes para o estado atual | 2026-12-03 |
+| 0010 | Menos tokens no `/quest-forge` | 2026-12-04 |
 
 Referências antigas a "master spec, section 9" (MVP, retrospectiva)
 apontam para esta tabela.

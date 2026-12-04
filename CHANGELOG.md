@@ -11,6 +11,23 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.38 / agentTemplatesVersion 0.1.17] - 2026-12-04
+
+Section-scoped reading for `/quest-forge` agents (ADR 0010, step 3).
+
+### Changed
+- **AI/Agents Guild** (`0.1.20` → `0.1.21`) — "Standard agent prompt
+  structure": a required-reading list may name sections; the agent reads
+  those plus the "Annexes" index and skips Purpose, "Out of scope" and
+  "Enforcement maturity". A file with no sections named is read whole.
+- **Artificer** — implementation mode reads named sections only; scaffold
+  and adopt modes still read each Guild whole.
+- **Sentinel** — reads Testing/QA's "Rules" and two AI/Agents sections.
+- **Warden** — reads every Guild whole, as the check on the agents above.
+
+### Added
+- ADR 0010, "Lower token use in `/quest-forge`".
+
 ## [0.1.37 / agentTemplatesVersion 0.1.16] - 2026-12-04
 
 Lower token use in `/quest-forge`: every full-suite run read the
@@ -262,26 +279,3 @@ Validated: `guildhall check` passes on guildhall (65 files); `init` for
   `npx` command for the markdown size check.
 - **README / `docs/spec.md`** — how to run the CLI without a local
   checkout; every CLI version gets a `v<version>` git tag.
-
-## [agentTemplatesVersion 0.1.7] - 2026-12-01
-
-### Changed
-- **Skills** — the three "Known gap" notes are gone (agents were
-  rewritten in 0.1.5/0.1.6), and so are the delegation instructions that
-  compensated for stale templates.
-  - `/quest-embark`: Herald's Vision Mode runs as two delegations
-    (intake questions, end of turn; then drafting with the answers);
-    Loremaster's Checkpoint presents `docs/codemap.md`; Artificer runs
-    in scaffold mode.
-  - `/quest-forge`: records `features[].baseline` before Herald; new
-    "Suite gate" — Artificer, Sentinel and Warden Checkpoints open with
-    the "Suite" block, and a regression, new failure or unjustified test
-    edit blocks approval unless the developer explicitly accepts it.
-    Artificer runs in implementation mode with the codemap; Warden gets
-    the impact list.
-  - `/quest-ship`: Quartermaster runs the full suite before deploying.
-- **`docs/spec.md`** — section 4's known-gap note removed; section 1's
-  cycle status updated.
-
-Older entries (`0.1.23`, `agentTemplatesVersion` `0.1.6` and earlier):
-`CHANGELOG-archive.md`.

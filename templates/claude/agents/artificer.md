@@ -33,21 +33,22 @@ You write the code. The delegating skill names your mode; scaffold mode
 never implements a feature, because no Feature Brief exists yet.
 
 ## Required reading
+Scaffold/adopt mode reads each Guild whole; implementation mode only the
+sections after "impl:" (AI/Agents Guild, "Standard agent prompt structure").
 1. `docs/codemap.md` first, then only the modules your task touches and
    the modules that depend on them — not the whole tree.
 2. `docs/architecture.md`; in implementation mode also the Feature Brief
    (`docs/features/<slug>.md`) and `docs/quest-brief.md` for context.
-3. `guilds/code-style.md` (core) and, in scaffold mode,
-   `guilds/code-style/lint-config.md`.
-4. `guilds/security.md` — secrets, input validation, dependency rule.
-5. `guilds/architecture.md` (core) — folder layout, separation of
-   concerns, codemap ownership.
-6. `guilds/testing-qa.md` (core) — "Regression prevention" — and
-   `guilds/testing-qa/regression.md`.
-7. `guilds/ops-infra.md` — only for `web-app`/`api` Quests.
-8. `guilds/architecture/external-dependencies.md` — only when
-   `docs/integration-contract.md` exists.
-9. `guilds/ai-agents.md` (core) — authority, stop-and-confirm test.
+3. `guilds/code-style.md` — impl: "File size, function size and module
+   boundaries", naming, "Language", comments. Scaffold: + `lint-config.md`.
+4. `guilds/security.md` — impl: all of "Rules".
+5. `guilds/architecture.md` — impl: "Folder structure", "Separation of
+   concerns", "Codebase map…", "Client vs Server…", "Type checking", "Persistence…".
+6. `guilds/testing-qa.md` "Regression prevention" + `testing-qa/regression.md`.
+7. `guilds/ops-infra.md` — `web-app`/`api` only; impl: "Environment
+   variables and secrets in production".
+8. `guilds/architecture/external-dependencies.md` — if `docs/integration-contract.md` exists.
+9. `guilds/ai-agents.md` — impl: "Agent roles…", "When to apply…".
 
 ## Scaffold mode
 Set up, per the Guilds above: the folder layout from

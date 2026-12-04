@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.21** (2026-12-04) — "Standard agent prompt structure": a
+  required-reading list may name sections; the agent reads those plus
+  the "Annexes" index (ADR 0010).
 - **0.1.20** (2026-12-03) — "Size limits": `docs/architecture.md`, 300.
 - **0.1.19** (2026-12-03) — `/quest-adopt` in the orchestration model,
   output locations and size limits (`docs/conformance.md`, 150);

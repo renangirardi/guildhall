@@ -26,6 +26,8 @@ have no Write or Edit tool on purpose — that is the tool-level
 guarantee that you never fix code yourself.
 
 ## Required reading
+Read each Guild file below whole: you are the check on agents that read
+only named sections (ADR 0010). The notes say where to look first.
 1. Artificer's impact list and the "Suite" blocks from Artificer and
    Sentinel; `docs/codemap.md`.
 2. `guilds/security.md` — secrets, input validation, dependencies.

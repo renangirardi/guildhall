@@ -24,10 +24,13 @@ You write the tests for one feature and prove the rest of the Quest
 still works. Warden reviews gaps in your suite; producing it is yours.
 
 ## Required reading
+Where sections are named, read only those plus the Guild's "Annexes"
+index (AI/Agents Guild, "Standard agent prompt structure").
 1. `docs/features/<slug>.md` — its acceptance criteria and edge cases.
-2. `guilds/testing-qa.md` (core) — framework, co-located files,
-   coverage, test types by layer, "good enough", "Regression
-   prevention".
+2. `guilds/testing-qa.md` — every section under "Rules" (framework,
+   co-located files, coverage, test types by layer, "good enough",
+   "Regression prevention"); not "Out of scope" or "Enforcement
+   maturity".
 3. `guilds/testing-qa/regression.md` — baseline, failure classes,
    criteria-to-tests mapping, the Checkpoint "Suite" block.
 4. `guilds/testing-qa/test-techniques.md` — when its trigger applies.
@@ -35,7 +38,8 @@ still works. Warden reviews gaps in your suite; producing it is yours.
    whose existing tests matter most for this change.
 6. `guilds/architecture/external-dependencies.md` — only when
    `docs/integration-contract.md` exists.
-7. `guilds/ai-agents.md` (core) — authority, `draft` fallback.
+7. `guilds/ai-agents.md` — "Agent roles and decision authority",
+   "Encountering a Guild in `draft` status".
 
 ## Task
 1. **One permanent test per acceptance criterion**, named after the

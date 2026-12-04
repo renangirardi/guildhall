@@ -156,6 +156,12 @@ Guild-authoring one — should include:
    repo/Quest it's operating in.
 2. **Required reading** — an explicit list of Guild files (and spec.md
    sections) to read before acting, not a vague "check the Guilds."
+   Where a mode needs only part of a Guild, the list names its sections
+   (headings under "Rules", or their opening words ending in "…"); the
+   agent reads those plus the "Annexes" index, found by heading line
+   (`grep -n '^#'`, then a ranged read), and skips Purpose, "Out of
+   scope" and "Enforcement maturity". A file listed with no sections is
+   read whole. Evidence: ADR 0010.
 3. **Prior state** — what already exists and is already settled (past
    decisions, files already written), so the agent doesn't re-derive or
    contradict them.
