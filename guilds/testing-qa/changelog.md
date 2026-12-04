@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.8** (2026-12-04) — Annex `regression.md`: "Running the suite" —
+  counts and failures only, coverage as totals and only where reported.
+  Replaces the JSON reporter for the baseline.
 - **0.1.7** (2026-12-03) — Annex `regression.md`: "Characterizing untested
   code", for adopted projects (ADR 0009).
 - **0.1.6** (2026-12-03) — A regression is never accepted as-is (resolves

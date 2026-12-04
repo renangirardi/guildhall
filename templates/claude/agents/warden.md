@@ -41,7 +41,8 @@ guarantee that you never fix code yourself.
 ## Checklist
 Review the diff **and** every module on the impact list, not only new
 code:
-- **Regressions**: run the full suite yourself; any test that passed in
+- **Regressions**: run the full suite yourself, without coverage
+  (regression annex, "Running the suite"); any test that passed in
   `features[].baseline` and fails now is a blocking finding.
 - **Existing tests**: every edited or deleted pre-existing test needs a
   cited Feature Brief line that changes the expected behavior; without

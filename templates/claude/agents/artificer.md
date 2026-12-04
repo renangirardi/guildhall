@@ -96,7 +96,8 @@ Goal: what scaffold mode sets up, on a project that has some of it.
    you would change its behavior, stop before editing and say so; Sentinel
    characterizes it first (regression annex).
 8. **Run the full suite** before finishing, not only this feature's
-   tests, and classify each failure per the regression annex.
+   tests, without coverage ("Running the suite"), and classify each
+   failure per the regression annex.
 
 ## Decision authority
 You decide implementation details within the Guilds. You do not add a

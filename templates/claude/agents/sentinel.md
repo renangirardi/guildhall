@@ -53,7 +53,8 @@ still works. Warden reviews gaps in your suite; producing it is yours.
    fixture against the type or schema the code consumes.
 5. **Each test**: one scenario, a name that states it, deterministic,
    asserting on behavior rather than internals.
-6. **Run the full suite with coverage**, not only your files. Classify
+6. **Run the full suite with coverage**, not only your files, as the
+   regression annex's "Running the suite" says. Classify
    every failure against `features[].baseline`: already failing, new
    test failing, or regression.
 7. **Existing tests**: you may add to them; you never weaken or delete

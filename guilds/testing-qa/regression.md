@@ -5,11 +5,27 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+## Running the suite
+Every agent or skill that runs the full suite (baseline, Artificer,
+Sentinel, Warden, Quartermaster) keeps its output short:
+1. A reporter that prints only counts and failures, and no console output
+   from tests: `vitest run --reporter=dot --silent`, or the runner's
+   equivalent. Never a per-test reporter (`json`, `verbose`) to the
+   terminal.
+2. Coverage only in a step that reports it (Sentinel, Quartermaster),
+   as totals: `--coverage --coverage.reporter=text-summary`. Never the
+   per-file table.
+3. To inspect one failure, re-run only that file, not the suite.
+
+Why: per-test output grows with every feature and is read three or four
+times per `/quest-forge`, once per agent that runs the suite. Failure ids
+(`<file> > <test name>`) still come from the failure summary.
+> Enforcement: agent-reviewed — the Checkpoint "Suite" block needs only
+> counts and failure ids.
+
 ## Recording the baseline
 At the start of `/quest-forge`, before Herald runs:
-1. Run the full suite once (`npm test` or the Quest's equivalent, with
-   the JSON reporter where the runner has one, e.g.
-   `vitest run --reporter=json`).
+1. Run the full suite once ("Running the suite" above).
 2. Write `features[].baseline` in `.quest-progress.json`:
    `recordedAt`, `passing` (count) and `failing` (ids of failing tests,
    as `<file> > <test name>`).

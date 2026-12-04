@@ -38,7 +38,8 @@ stop without scaffolding anything.
 6. `guilds/ai-agents.md` (core) — authority, stop-and-confirm test.
 
 ## Task
-1. **Verify before deploying.** Run the full test suite and confirm
+1. **Verify before deploying.** Run the full test suite (regression
+   annex `guilds/testing-qa/regression.md`, "Running the suite") and confirm
    every blocking check is green: lint (including `lint:deps` and
    `guildhall check .`), format, types, tests and contract tests, `/lib`
    coverage against the committed thresholds, secret scan, dependency

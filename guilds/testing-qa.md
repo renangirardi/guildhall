@@ -17,7 +17,7 @@ Rules needed only in specific situations live in `guilds/testing-qa/`;
 read an annex when its trigger applies.
 
 - **`regression.md`** — running `/quest-forge` or `/quest-ship`, writing
-  tests, or reviewing. Sections: "Recording the baseline", "Classifying
+  tests, or reviewing. Sections: "Running the suite", "Recording the baseline", "Classifying
   a failure", "Reporting at the Checkpoint", "Acceptance criteria to
   tests", "Known defects", "Escaped regressions".
 - **`test-techniques.md`** — tests involving the clock or local dates,

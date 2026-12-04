@@ -70,9 +70,9 @@ what every Checkpoint turn-end must contain.
 ## Step-by-step orchestration
 
 **Baseline.** For a feature with no entry yet, run the full suite once
-before Herald and store the result as the entry's `baseline` when you
-create it (`recordedAt`, `passing`, `failing` ids —
-`guilds/testing-qa/regression.md`). Never rewrite it in the same run,
+before Herald, without coverage, and store it as the entry's `baseline`
+(`recordedAt`, `passing`, `failing` ids — `guilds/testing-qa/regression.md`,
+"Running the suite"). Never rewrite it in the same run,
 except after characterization tests are approved (same annex).
 
 **Suite gate (every Checkpoint from Artificer's on).** Each Checkpoint
