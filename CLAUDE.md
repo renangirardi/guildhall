@@ -25,5 +25,5 @@ in `docs/adr/`).
 ## Limits on what you do
 - Create commits and tags locally; never push or move a pushed tag.
   Pushing is the developer's call.
-- Don't edit `guild-proposals-archive.md` or `CHANGELOG-archive.md`
-  except to move resolved entries into them.
+- Don't edit `CHANGELOG-archive.md` or `guild-proposals/archive/` except to
+  move resolved entries into them.
