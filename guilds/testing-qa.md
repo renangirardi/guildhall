@@ -21,8 +21,8 @@ read an annex when its trigger applies.
   a failure", "Reporting at the Checkpoint", "Acceptance criteria to
   tests", "Known defects", "Escaped regressions".
 - **`test-techniques.md`** — tests involving the clock or local dates,
-  async absence, browser APIs, storage failures, `next/navigation`, or
-  axe matchers.
+  async absence, browser APIs, storage failures, `next/navigation`, axe
+  matchers, ordering, user-facing messages, or slow fixtures.
 - **`changelog.md`** — this Guild's version history.
 
 ### Default framework

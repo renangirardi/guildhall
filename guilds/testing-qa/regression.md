@@ -95,12 +95,29 @@ a local helper into a shared `testing/` module — need no Brief line.
 They go in their own `test:` commit, are listed under "Existing tests
 changed" as hygiene, and Warden confirms that no assertion changed.
 
+If CI blocks on coverage, Warden runs the coverage command once at the
+end of its review, reports the result in its block and deletes the
+generated `coverage/` folder, so the gate isn't first met after a push
+(quest-ledger).
+
+**Behaviour-preserving refactors.** When a Feature Brief says a refactor
+of a pure function changes no output, Sentinel proves it once with a
+seeded differential test — the base commit's copy against the new code
+on generated inputs — reports the result, and deletes that test; the
+regular tests stay (quest-ledger).
+
 ## Acceptance criteria to tests
 Sentinel lists, in its Checkpoint summary, each acceptance criterion of
 the Feature Brief next to the test that covers it. A criterion with no
 test is a gap Warden flags. Those tests are never deleted when a later
 feature lands; if a later Brief supersedes a criterion, that Brief says
 so and the test changes under rule 3.
+
+A criterion checked against the developer's real, private data can't be
+a permanent test. Agents may check it read-only (a throwaway script, a
+local server) and report numbers only, never the data; the criterion is
+met when the developer confirms the page at Warden's Checkpoint
+(quest-ledger).
 
 ## Known defects
 A defect found by QA and not fixed yet may stay in the suite as

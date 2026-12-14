@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.10** (2026-12-14) — `test-techniques.md`: order and tie-break tests,
+  user-facing messages, slow fixtures. `regression.md`: Warden runs
+  coverage once; differential proof of behaviour-preserving refactors;
+  criteria on real private data. From quest-ledger.
 - **0.1.9** (2026-12-14) — `regression.md`: run every blocking CI command
   before a Checkpoint; hygiene-only test edits; jsdom virtual-console
   stub. `test-techniques.md`: restore `TZ` without deleting it. From

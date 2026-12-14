@@ -57,7 +57,7 @@ an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
 - **`lint-config.md`** — scaffolding a Quest or changing its lint config.
-  Sections: "ESLint", "dependency-cruiser".
+  Sections: "ESLint", "dependency-cruiser", "Pure folders: globals too".
 - **`violation-baseline.md`** — `/quest-adopt`, or a Quest with a recorded
   baseline of existing violations.
 - **`scope-and-maturity.md`** — proposing a change to this Guild.

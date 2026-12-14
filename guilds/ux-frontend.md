@@ -117,6 +117,15 @@ component lives in the shared format module, never in one of the
 components, so sibling views don't import each other (quest-ledger).
 > Enforcement: agent-reviewed.
 
+### Form controls that reflect URL state
+An uncontrolled control (`defaultValue`) that shows URL state is keyed on
+that state, or a same-route reset (a "clear" link, paging) does a full
+navigation. Why: a `next/link` to the same route reuses the tree, so the
+control keeps the old value. Each keyed control gets a re-render test in
+both directions (none to active, active to none, switch), which catches
+a shared or constant key (quest-ledger).
+> Enforcement: agent-reviewed.
+
 ### Accessibility baseline (WCAG AA)
 Automated checks, run via `eslint-plugin-jsx-a11y` (layered on top of the
 Code Style Guild's `eslint-config-next`, which already bundles a basic

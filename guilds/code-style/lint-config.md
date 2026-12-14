@@ -73,3 +73,22 @@ And a script in `package.json`, which CI runs as its own step:
 
 Folders that don't exist yet are dropped from the script until they do;
 `depcruise` fails on a missing path.
+
+## Pure folders: globals too
+An import rule such as `lib-stays-pure` can't see the `process` global,
+so a "pure" module can still read `process.env` or write to
+`process.stdout`. Pair it with an ESLint override on the same folders:
+
+```js
+{
+  files: ["lib/**/*.ts"],
+  ignores: ["**/*.test.*"],
+  rules: {
+    "no-restricted-globals": ["error", "process"],
+    "no-restricted-imports": ["error", "node:process", "process"],
+  },
+},
+```
+
+Why: quest-ledger's no-I/O rules passed while a pure module read the
+environment.
