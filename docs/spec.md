@@ -1,7 +1,7 @@
 # AetherForge — Documento de especificação
 
 > Estado atual do projeto. Histórico de decisões: `docs/adr/` (seção 9).
-> Última atualização: 2026-12-04
+> Última atualização: 2026-12-14
 
 ---
 
@@ -36,9 +36,9 @@ missões, por isso o nome comporta as duas funções.
   **`0.1.20`**, CLI (`package.json`) **`0.10.0`**.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
-- **Último ciclo concluído:** ADR 0008 (2026-12-01, tag `v0.6.0`). **Em
-  andamento:** ADR 0009 (tag `v0.7.0`), adoção ainda não provada; ADR
-  0010 (menos tokens no `/quest-forge`), passos 2 a 5 feitos, economia não medida.
+- **Último ciclo concluído:** ADR 0011 (tag `v0.10.0`). **Em andamento:**
+  ADR 0009 (tag `v0.7.0`), adoção ainda não provada; ADR 0010, passos 2
+  a 5 feitos. Economia de tokens/custo de 0010 e 0011 ainda não medida.
 
 ---
 
@@ -73,15 +73,15 @@ missões, por isso o nome comporta as duas funções.
 
 **Agentes (nomes definitivos):**
 
-| Papel     | Nome              | Skill(s)                                              |
-| --------- | ----------------- | ----------------------------------------------------- |
-| Product   | **Herald**        | `/quest-embark`, `/quest-adopt`, `/quest-forge`       |
-| Architect | **Loremaster**    | `/quest-embark` + `/quest-adopt`                      |
-| Builder   | **Artificer**     | `/quest-embark`, `/quest-adopt`, `/quest-forge`       |
-| QA        | **Sentinel**      | `/quest-forge`                                        |
-| Reviewer  | **Warden**        | `/quest-forge`, `/quest-adopt`                        |
-| Ops       | **Quartermaster** | `/quest-ship`                                         |
-| Docs      | **Scribe**        | `/quest-ship` (atualização incremental)               |
+| Papel     | Nome              | Modelo   | Skill(s)                                        |
+| --------- | ----------------- | -------- | ----------------------------------------------- |
+| Product   | **Herald**        | `opus`   | `/quest-embark`, `/quest-adopt`, `/quest-forge` |
+| Architect | **Loremaster**    | `opus`   | `/quest-embark` + `/quest-adopt`                |
+| Builder   | **Artificer**     | `sonnet` | `/quest-embark`, `/quest-adopt`, `/quest-forge` |
+| QA        | **Sentinel**      | `sonnet` | `/quest-forge`                                  |
+| Reviewer  | **Warden**        | `opus`   | `/quest-forge`, `/quest-adopt`                  |
+| Ops       | **Quartermaster** | `sonnet` | `/quest-ship`                                   |
+| Docs      | **Scribe**        | `sonnet` | `/quest-ship` (atualização incremental)         |
 
 Cada nome é também o arquivo do subagente em `templates/claude/agents/`,
 escrito para o modelo de três fases.
@@ -128,10 +128,9 @@ Cada Guild condicional declara o escopo no cabeçalho (`Applies to` /
 limits for agent-read markdown"; seção 10).
 
 **Sincronização cruzada:** quando uma Guild fecha uma pendência aberta
-por outra ("belongs to Guild X"), a Guild de origem é atualizada no mesmo
-commit. Formalizado na AI/Agents Guild, com check automatizado (limitação
-conhecida: confirma que o arquivo foi tocado, não que a referência foi
-substituída — proposta aberta em `guild-proposals.md`).
+por outra ("belongs to Guild X"), a de origem é atualizada no mesmo
+commit (AI/Agents Guild; o check confirma que o arquivo foi tocado, não
+que a referência foi substituída — proposta aberta, seção 11).
 
 ---
 
@@ -204,7 +203,8 @@ humana só nos Checkpoints e nas ações `agent-recommended,
 human-confirmed` (seção 10).
 
 - Cada agente é um subagente real do Claude Code, um arquivo por papel
-  em `templates/claude/agents/`.
+  em `templates/claude/agents/`, com `model:` explícito (seção 2, ADR
+  0011); uma Quest o troca em `modelOverrides` no `quest-manifest.json`.
 - As skills ficam em `templates/claude/skills/<dir>/SKILL.md`; o comando
   vem do nome do diretório, não do campo `name:`.
 - Checkpoint não é mecanismo especial: a skill apresenta o relatório e
@@ -282,13 +282,13 @@ dependências externas) — motivo e alternativas em ADR 0001.
   `docs/features/README.md`, `docs/codemap.md`. Recusa se sobrescreveria.
 - **`update <dir>`** — re-copia Guilds e templates do `questType`, remove
   agentes/skills aposentados, cria arquivos vivos que faltam (nunca altera
-  os existentes) e imprime o relatório do `check`.
+  os existentes), aplica `modelOverrides` e imprime o relatório do `check`.
 - **`review-proposals <dirs…>`** — imprime `guild-proposals.md` e
   `process-gaps.md` de cada Quest, em seções separadas.
 - **`check [dir]`** — falha se algum markdown lido por agentes passa do
-  seu limite de linhas ou de 100 caracteres por linha (seção 10). No
-  CI de uma Quest roda via `npx github:renangirardi/guildhall#v<versão>`,
-  fixado na versão do CLI registrada no lock.
+  seu limite de linhas ou de 100 caracteres por linha (seção 10), ou se
+  um agente não declara `model:`. No CI de uma Quest roda via
+  `npx github:renangirardi/guildhall#v<versão>`, na versão do CLI do lock.
 
 **Versionamento** — três números independentes, rastreados na Quest em
 `.guildhall-lock.json`:
@@ -334,6 +334,7 @@ atual; o histórico de versões detalhado está no `CHANGELOG.md`.
 | 0008 | Limites de tamanho, spec só com estado atual, histórico em ADRs | 2026-12-01 |
 | 0009 | Trazer projetos existentes para o estado atual | 2026-12-03 |
 | 0010 | Menos tokens no `/quest-forge` | 2026-12-04 |
+| 0011 | Modelo explícito por agente | 2026-12-14 |
 
 Referências antigas a "master spec, section 9" (MVP, retrospectiva)
 apontam para esta tabela.
@@ -365,10 +366,9 @@ que bloqueia. Este spec: 400 linhas.
 
 **Caso de destaque — UX/Frontend Guild:** a condicional mais
 automatizável. Tokens (cores, espaçamento, tipografia, radius, sizing)
-como valores objetivos validados por lint contra hardcoding, com
-defaults promovidos de um app real e desvio justificado no Quest Brief;
-acessibilidade majoritariamente `automated` (axe-core/Lighthouse CI),
-algumas regras `agent-reviewed` (ex: leitor de tela).
+validados por lint contra hardcoding, defaults de um app real, desvio
+justificado no Quest Brief; acessibilidade quase toda `automated`
+(axe-core/Lighthouse CI), parte `agent-reviewed` (ex: leitor de tela).
 
 Regras `agent-reviewed` consistentes ao longo de várias Quests são
 candidatas a virar `automated` — via proposta no Chronicle (seção 6).
@@ -386,8 +386,8 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Tag de severidade em `process-gaps.md`** — adiado até haver entradas
   reais suficientes para saber se a distinção é necessária.
 - **Propostas abertas do guildhall** — ver `guild-proposals.md`
-  (sincronização cruzada envolvendo o spec; check exigindo referência de
-  volta; gate de rollback do Quartermaster no nível de ferramenta).
+  (sincronização cruzada com o spec; check exigindo referência de volta;
+  gate de rollback do Quartermaster no nível de ferramenta).
 
 ---
 

@@ -1,7 +1,7 @@
 # ADR 0011: Explicit model per agent
 
 ## Status
-Accepted — in progress (steps 2 to 5 done, 2026-12-14); not measured.
+Accepted — implemented 2026-12-14 (steps 2 to 5 and 7); not measured.
 
 Confirmed by the developer in conversation, 2026-12-14.
 
