@@ -41,8 +41,9 @@ Every agent declares its model explicitly; none inherits by accident.
   one agent in one Quest without `update` reverting it. It lives in
   `.claude/quest-manifest.json`, `modelOverrides` (agent id → model);
   `update` keeps it and, on every run, sets each agent's `model:` to its
-  override or back to the template's. Chosen over keeping a local `model:` edit because the override is
-  then visible in one place, and `update` can tell it from a stale file.
+  override or back to the template's. Chosen over keeping a local
+  `model:` edit because the override is then visible in one place, and
+  `update` can tell it from a stale file.
 - **Changing the table** — a role moves up a model when its output
   repeatedly fails Warden review or a Checkpoint for reasons of judgment,
   not of missing input; it moves down only with evidence of no loss.

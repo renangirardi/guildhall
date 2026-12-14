@@ -188,12 +188,11 @@ reasoning, in ADR 0011. A role moves up a model when its output fails
 Warden review or a Checkpoint repeatedly for lack of judgment rather than
 missing input; it moves down only with evidence of no loss in quality.
 
-A Quest changes the model of a guildhall agent in
-`.claude/quest-manifest.json`, `"modelOverrides": { "<agent id>": "<model>" }`,
-then runs `guildhall update`, never by editing the agent file, which
-`update` overwrites. `update` keeps the overrides and reapplies them;
-removing one restores the template's model on the next `update`.
-A change that should hold for every Quest is a `guild-proposals.md` entry.
+A Quest overrides a guildhall agent's model in `.claude/quest-manifest.json`
+(`"modelOverrides": { "<agent id>": "<model>" }`) and runs `guildhall update`,
+which keeps and reapplies it, or restores the template's model once it is
+removed. Never edit the agent file: `update` overwrites it. A change that
+should hold for every Quest is a `guild-proposals.md` entry.
 > Enforcement: automated (custom) — `guildhall check` fails when a file
 > in `.claude/agents/` (or `templates/claude/agents/` in guildhall) has
 > no `model:` in its frontmatter; `update` rejects an override naming an
