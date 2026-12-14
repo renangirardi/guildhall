@@ -316,7 +316,8 @@ function migrateLegacyLog(targetDir, log, today) {
   const indexLines = [];
   const used = new Set();
   for (const raw of entries) {
-    const body = `## ${raw.trim()}\n`;
+    // Trailing "---" separators between entries are dropped.
+    const body = `## ${raw.replace(/(\s*\n---\s*)+$/, "").trim()}\n`;
     const title = raw.split(/\r?\n/)[0].replace(/^(Proposal|Proposta|Entry):\s*/i, "").trim();
     const date = (raw.match(/\b\d{4}-\d{2}-\d{2}\b/) || [today])[0];
     const base = `${date}-${slugify(title)}`;

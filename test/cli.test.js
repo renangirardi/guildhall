@@ -247,7 +247,7 @@ test("update migrates a single-file log without losing entries", (t) => {
   fs.rmSync(path.join(q.dir, "guild-proposals"), { recursive: true });
   const first = "## Proposal: Ship it fast\n\n**Guild afetada**: Ops/Infra — \"Deploy\n**Evidence**: storva, 2026-12-02\n";
   const second = "## Proposal: Ship it fast\n\n**Guild**: Security\nNo date here.\n";
-  q.write("guild-proposals.md", `# Guild proposals\n\nIntro.\n\n${first}\n${second}`);
+  q.write("guild-proposals.md", `# Guild proposals\n\nIntro.\n\n---\n\n${first}\n---\n\n${second}\n---\n`);
   q.write("guild-proposals-archive.md", "# Archive\n\n## Old one\n");
 
   const result = q.run("update");
