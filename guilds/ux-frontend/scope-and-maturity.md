@@ -13,7 +13,7 @@
   standard or what a pass/fail bar looks like beyond "makes sense." No
   real Quest with a UI has been built under the full system yet (the MVP
   predates this Guild) to validate a concrete protocol against. Worth a
-  `guild-proposals.md` entry once a web-app Quest actually exercises this
+  `guild-proposals/` entry once a web-app Quest actually exercises this
   check, not guessed at now.
 - **A breakpoint/responsive token scale** — "Design tokens" defines
   color, spacing, and typography scales but no breakpoint scale, since no
@@ -27,7 +27,7 @@ covered:
   rather than reopens: start with tokens only. A component (Button,
   Input, Card…) is only worth extracting into a design system once it
   repeats consistently across 2-3 Quests with a UI — the same
-  generalization test used to promote a `guild-proposals.md` entry into a
+  generalization test used to promote a `guild-proposals/` entry into a
   Guild rule (spec section 6). Revisit once that repetition is real, not
   before.
 - **Dark mode / theming strategy** — no Quest has needed one yet. The
@@ -46,7 +46,7 @@ covered:
 
 These are candidates for a future revision of this Guild once real Quests
 surface a concrete need, not something to re-propose from scratch via
-`guild-proposals.md` — the same generalization discipline the
+`guild-proposals/` — the same generalization discipline the
 Architecture, Security, and Data Guilds' own "Out of scope" sections
 already apply to their deferred items.
 

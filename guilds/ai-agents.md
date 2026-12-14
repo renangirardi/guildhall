@@ -12,7 +12,7 @@ invoked across the Quest-phase skills (master spec, section 5; see
 skills themselves) are supposed to behave while consuming and applying
 those standards — what each agent role can decide alone, when a proposed
 action needs a human's explicit go-ahead, when a new pattern belongs in
-`guild-proposals.md`, and what to do when the Guild an agent needs isn't
+`guild-proposals/`, and what to do when the Guild an agent needs isn't
 finished yet. It formalizes practices that were already happening
 informally across the other seven Guilds before this one existed.
 Consulted by every agent, at every phase of that model — not just one.
@@ -36,8 +36,8 @@ by name (`guilds/ai-agents.md`, "<section>") resolves to the file below.
 - **`output-locations.md`** — before writing output. Section: "Standard
   agent output locations".
 - **`proposals-and-gaps.md`** — logging a candidate rule or a gap.
-  Sections: "Logging a `guild-proposals.md` entry", "Logging a
-  `process-gaps.md` entry".
+  Sections: "How the two logs are stored", "Logging a
+  `guild-proposals/` entry", "Logging a `process-gaps/` entry".
 - **`guild-maintenance.md`** — editing a Guild, agent, skill or the
   spec. Sections: "Size limits for agent-read markdown", "Editing an
   active Guild is `agent-recommended, human-confirmed`", "Cross-guild
@@ -134,7 +134,7 @@ When an agent needs a Guild that's still `status: draft` mid-task:
   → follow the Code Style Guild's language policy and whatever
   conventions comparable finished Guilds already use), label that
   decision explicitly as "no Guild coverage — used judgment" in the
-  agent's own output, and treat it as a `guild-proposals.md` candidate
+  agent's own output, and treat it as a `guild-proposals/` candidate
   under the rule above — a gap surfaced by hitting a draft Guild is
   exactly the kind of thing worth capturing.
 - **Escalate instead of proceeding** only when the missing Guild's rule
@@ -155,7 +155,7 @@ When an agent needs a Guild that's still `status: draft` mid-task:
   design and the Data Guild's default disagree in a specific case) — no
   resolution rule is defined, and nothing states this was deliberate.
 
-Worth a `guild-proposals.md` entry once a real Quest actually surfaces
+Worth a `guild-proposals/` entry once a real Quest actually surfaces
 one of these, rather than guessed at now with nothing to validate
 against.
 
@@ -166,7 +166,7 @@ against.
 
 This last one is a candidate for a future revision of this Guild once
 real Quests surface a concrete need, not something to re-propose from
-scratch via `guild-proposals.md`.
+scratch via `guild-proposals/`.
 
 ## Enforcement maturity
 "Cross-guild synchronization" was the obvious first candidate here — it

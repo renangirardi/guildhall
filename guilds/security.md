@@ -172,7 +172,7 @@ implementation.
   scoped out. There's no validated default the way Next.js/Vercel/Prisma
   became defaults after the MVP proved them out (master spec, section 3:
   a Guild rule "is born from real repetition," not invented ahead of
-  evidence). Worth a `guild-proposals.md` entry once a real Quest
+  evidence). Worth a `guild-proposals/` entry once a real Quest
   actually needs auth and a pattern can be validated against it, rather
   than guessed at here with nothing to test it against.
 

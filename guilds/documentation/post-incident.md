@@ -23,7 +23,7 @@ process to have an incident in.
     failing for 12 minutes; no user-facing downtime, since stale cached
     responses kept serving").
   - **Follow-up** — the fix that shipped, and whether the incident
-    surfaced a gap worth a `guild-proposals.md` entry under the
+    surfaced a gap worth a `guild-proposals/` entry under the
     AI/Agents Guild's generalization test (e.g. a Guild rule that would
     have caught this earlier).
 - **Level of detail** — personal-project scale, not an enterprise

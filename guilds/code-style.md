@@ -35,7 +35,7 @@ rather than restating them:
   question of when a `/lib` doc-comment is warranted.
 - The AI/Agents Guild's Reviewer role (Warden) is defined as "Security +
   Code Style checklist, **including the language check**" — that's the
-  Language rule below. Its "Logging a `guild-proposals.md` entry" rule
+  Language rule below. Its "Logging a `guild-proposals/` entry" rule
   also points here directly: a Quest-specific decision gets documented
   "inline (a code comment only if the WHY is non-obvious, per the Code
   Style Guild)."

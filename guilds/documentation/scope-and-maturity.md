@@ -12,7 +12,7 @@
   — no standard tool or format has been chosen. Nothing here says why;
   it just hasn't been picked yet.
 
-Worth a `guild-proposals.md` entry once a real Quest's architecture is
+Worth a `guild-proposals/` entry once a real Quest's architecture is
 complex enough that a diagram would actually help a reader, rather than
 guessed at now with nothing to validate against.
 
@@ -30,7 +30,7 @@ guessed at now with nothing to validate against.
 
 These four are candidates for a future revision of this Guild once real
 Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md`.
+via `guild-proposals/`.
 
 ## Enforcement maturity
 The README section-presence check already matured directly into

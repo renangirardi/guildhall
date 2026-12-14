@@ -11,6 +11,18 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.43] - 2026-12-14
+
+One file per proposal and process gap (ADR 0012, step 2).
+
+### Changed
+- **AI/Agents Guild** (`0.1.24` → `0.1.25`) — new "How the two logs are
+  stored": `guild-proposals/` and `process-gaps/` are folders with a
+  `README.md` index, one `YYYY-MM-DD-slug.md` per entry and `archive/`.
+  Size limits: index 200 lines, one entry 80.
+- **All Guilds** — references to `guild-proposals.md` and
+  `process-gaps.md` now name the folders; no rule changed.
+
 ## [0.1.42 / agentTemplatesVersion 0.1.20] - 2026-12-14
 
 Per-Quest model override (ADR 0011, step 5).

@@ -5,11 +5,33 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
-## Logging a `guild-proposals.md` entry
+## How the two logs are stored
+`guild-proposals/` and `process-gaps/`, at the Quest's root (and at
+guildhall's own), share one layout (ADR 0012):
+- **One file per entry**, named `YYYY-MM-DD-short-title.md` — the date
+  it was logged plus a kebab-case slug of its title; on a clash, add
+  `-2`. It holds one entry in its log's format (spec section 6 for a
+  proposal; the folder's `README.md` for a gap), ending in a
+  `**Status**` line.
+- **`README.md` is the index**: the log's rules and entry format, then
+  one line per open entry: `- [Title](file.md) — <Guild> — <Quest, date>`
+  (a gap names the area it affects instead of a Guild). To see what is
+  open, read the index, not every entry.
+- **Writing an entry** — create the file and add its index line in the
+  same step. Before writing, scan the index: if an open entry already
+  covers the finding, add the new evidence to that file instead.
+- **Resolving an entry** — accepted, rejected or closed entries move to
+  `archive/` in the same folder, and their index line is removed.
+  `archive/` is not read by default.
+> Enforcement: automated (custom) for size — `guildhall check` limits
+> `README.md` and each entry ("Size limits", `guild-maintenance.md`);
+> agent-reviewed for the index matching the files.
+
+## Logging a `guild-proposals/` entry
 Use the master spec's own generalization test (section 3), reworded for
 a decision made mid-Quest: *if 5 completely different Quests hit this
 same situation, would the same rule apply to all of them?*
-- **Yes** → it's a candidate Guild rule. Log it in `guild-proposals.md`
+- **Yes** → it's a candidate Guild rule. Log it in `guild-proposals/`
   using the format in spec section 6, even without certainty it'll be
   accepted — capture is automatic and cheap; promotion is human and
   deliberate (spec section 6's stated principle).
@@ -17,7 +39,7 @@ same situation, would the same rule apply to all of them?*
   this Quest — its data, its scale, its audience) → it's a Quest-specific
   decision. Document it inline instead (a code comment only if the WHY
   is non-obvious, per the Code Style Guild) — not in
-  `guild-proposals.md`.
+  `guild-proposals/`.
 - A proposal doesn't have to be a brand-new idea. Filling a gap a Guild
   already flagged as open — an "Out of scope" line, or a note like the
   `tsc` type-check gap the Ops/Infra Guild left for the Architecture or
@@ -26,8 +48,8 @@ same situation, would the same rule apply to all of them?*
 > Enforcement: agent-reviewed — applying the generalization test is a
 > judgment call by definition.
 
-## Logging a `process-gaps.md` entry
-"Logging a `guild-proposals.md` entry" above only covers the case where
+## Logging a `process-gaps/` entry
+"Logging a `guild-proposals/` entry" above only covers the case where
 an agent affirmatively concludes something generalizes into a candidate
 Guild rule. It says nothing about the case one step short of that: an
 agent identifies something real, but concludes that acting on it, or
@@ -46,17 +68,17 @@ is effectively lost the moment the Quest moves past that step.
   boundary, or because acting on it would itself need the
   `agent-recommended, human-confirmed` gate this Guild already defines
   and there's no way to see that through in the current turn.
-- **What to log**: an entry in `process-gaps.md` — distributed to every
-  new Quest by `guildhall init` the same way `guild-proposals.md` is
+- **What to log**: an entry in `process-gaps/` — distributed to every
+  new Quest by `guildhall init` the same way `guild-proposals/` is
   (see the master spec, section 7, and `bin/cli.js`) — in the format
-  that file's own header documents: what was observed, why it wasn't
+  its folder's `README.md` documents: what was observed, why it wasn't
   escalated as a Guild proposal, a suggested next step if the agent has
   one, and a status.
-- **Why a separate file, not a `guild-proposals.md` entry marked
+- **Why a separate log, not a `guild-proposals/` entry marked
   "rejected"**: the two questions are genuinely different. A
-  `guild-proposals.md` entry asks "should this become a Guild rule?" —
-  a yes/no/defer decision, per "Logging a `guild-proposals.md` entry"
-  above. A `process-gaps.md` entry asks "should someone act on this at
+  `guild-proposals/` entry asks "should this become a Guild rule?" —
+  a yes/no/defer decision, per "Logging a `guild-proposals/` entry"
+  above. A `process-gaps/` entry asks "should someone act on this at
   all, and if so, how?" — the answer might turn out to be a Guild rule,
   but just as easily a one-off fix, a maintenance Quest, or a formal
   incident. Folding the second question into the first would force
@@ -75,6 +97,6 @@ is effectively lost the moment the Quest moves past that step.
 > Enforcement: agent-reviewed — recognizing "this is real but not my
 > scope right now," like the generalization test above, is a judgment
 > call. `guildhall review-proposals` surfaces logged entries from every
-> known Quest's `process-gaps.md` for human review, in a section kept
-> separate from `guild-proposals.md` — accept/reject doesn't apply the
+> known Quest's `process-gaps/` for human review, in a section kept
+> separate from `guild-proposals/` — accept/reject doesn't apply the
 > same way to a process gap as it does to a candidate rule.

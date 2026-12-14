@@ -29,7 +29,7 @@ having gotten there (see below).
 
 The first three are candidates for a future revision of this Guild once
 real Quests surface a concrete need, not something to re-propose from
-scratch via `guild-proposals.md`. The fourth already has a home — the
+scratch via `guild-proposals/`. The fourth already has a home — the
 Monitoring/Observability Guild — so there's nothing left to revisit here.
 
 ## Enforcement maturity

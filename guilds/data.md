@@ -156,7 +156,7 @@ Closes the Monitoring Guild's "Dependency-aware healthchecks" item.
   because no Quest with a database has gone through a full build yet, not
   because this Guild weighed it and chose to wait.
 
-Worth a `guild-proposals.md` entry once a real Quest with a database
+Worth a `guild-proposals/` entry once a real Quest with a database
 actually needs local seed data, rather than guessed at now with nothing
 to validate against.
 
@@ -174,7 +174,7 @@ to validate against.
 
 These four are candidates for a future revision of this Guild once real
 Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md`.
+via `guild-proposals/`.
 
 ## Enforcement maturity
 The point-in-time-recovery check in "Backup and retention" was the

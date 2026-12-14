@@ -152,7 +152,7 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
   dependency the same way is still undefined, with no stated reason it
   was left out — it simply hasn't been built yet.
 
-Worth a `guild-proposals.md` entry once a Quest that actually depends on
+Worth a `guild-proposals/` entry once a Quest that actually depends on
 a third-party API for its core function needs this, rather than guessed
 at now with nothing to validate against.
 
@@ -168,7 +168,7 @@ at now with nothing to validate against.
 
 These four are candidates for a future revision of this Guild once real
 Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md`.
+via `guild-proposals/`.
 
 ## Enforcement maturity
 The most likely `agent-reviewed` rule to mature into `automated` (per the

@@ -109,5 +109,5 @@ When a regression is found after its feature was marked `done` (by the
 developer, in production, or by a later run's suite), the agent that
 finds it:
 1. Adds a failing test that reproduces it (rule 4), then the fix.
-2. Logs a `process-gaps.md` entry naming which rule should have caught it
+2. Logs a `process-gaps/` entry naming which rule should have caught it
    and why it didn't.

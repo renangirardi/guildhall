@@ -75,8 +75,8 @@ convention.
   *where*, never re-derives *what* goes in it.
 - A row marked "not yet standardized" is the same kind of honestly-
   labeled gap this Guild's own "Out of scope" section already uses
-  elsewhere — worth a `guild-proposals.md` entry once a real Quest
-  surfaces a concrete need for it (per "Logging a `guild-proposals.md`
+  elsewhere — worth a `guild-proposals/` entry once a real Quest
+  surfaces a concrete need for it (per "Logging a `guild-proposals/`
   entry", `proposals-and-gaps.md`), not guessed at now.
 - Any other Guild that needs to reference where a given agent's output
   lives points back to this list instead of restating the path —

@@ -149,10 +149,10 @@ Use this test, in order:
    isn't obvious from the code, a single code comment is enough (see
    "Code documentation" below); most decisions need neither.
 
-An ADR is not a substitute for a `guild-proposals.md` entry, and the two
+An ADR is not a substitute for a `guild-proposals/` entry, and the two
 are not mutually exclusive: an ADR records a decision specific to *this*
 Quest; a proposal records a candidate rule that would generalize to other
-Quests (AI/Agents Guild's "Logging a `guild-proposals.md` entry"). The
+Quests (AI/Agents Guild's "Logging a `guild-proposals/` entry"). The
 same decision can warrant both — write the ADR for this Quest's record,
 and separately apply the generalization test to decide if it also belongs
 in the proposal log.

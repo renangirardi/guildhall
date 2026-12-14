@@ -20,7 +20,7 @@ Both are silent only because no Quest of that type has been built yet,
 not because narrowing scope here was a deliberate call — the same kind of
 honestly-labeled gap as the `tsc` ownership question this Guild just
 closed in the Ops/Infra Guild, before it was closed. Worth a
-`guild-proposals.md` entry once a cli or script Quest is actually
+`guild-proposals/` entry once a cli or script Quest is actually
 attempted, rather than guessed at now with no real Quest to validate
 against.
 
@@ -50,7 +50,7 @@ covered:
 
 These four are candidates for a future revision of this Guild once real
 Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md` — that generalization test already passed when
+via `guild-proposals/` — that generalization test already passed when
 this Guild was scoped.
 
 ## Enforcement maturity

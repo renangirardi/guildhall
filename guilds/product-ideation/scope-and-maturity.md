@@ -12,7 +12,7 @@
   `/quest-forge` Checkpoint is now a rule ("Amending an approved Quest
   Brief from a `/quest-forge` Checkpoint"); no real Quest has needed a
   vision-level change surfaced at deploy time yet. Worth a
-  `guild-proposals.md` entry once one does.
+  `guild-proposals/` entry once one does.
 
 **Conscious minimum-scope decisions**, by contrast — deliberately not yet
 covered:
@@ -44,7 +44,7 @@ covered:
 
 These are candidates for a future revision of this Guild once a real Quest
 surfaces a concrete need, not something to re-propose from scratch via
-`guild-proposals.md` — the same generalization discipline the Architecture,
+`guild-proposals/` — the same generalization discipline the Architecture,
 Security, and Code Style Guilds' own "Out of scope" sections already apply
 to their deferred items.
 

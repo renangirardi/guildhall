@@ -16,7 +16,7 @@ only cover a web-app Quest on the default Next.js stack:
   Architecture Guild already flagged in its own "Out of scope": that
   Guild hasn't defined a default stack for a cli/script Quest yet, so
   this Guild has nothing concrete to configure tooling against. Worth a
-  `guild-proposals.md` entry once the Architecture Guild's cli/script
+  `guild-proposals/` entry once the Architecture Guild's cli/script
   default stack gap closes and a real cli/script Quest is attempted —
   not guessed at now with no Quest to validate against.
 
@@ -38,7 +38,7 @@ covered:
 
 These are candidates for a future revision of this Guild once real
 Quests surface a concrete need, not something to re-propose from scratch
-via `guild-proposals.md` — the same generalization discipline the
+via `guild-proposals/` — the same generalization discipline the
 Architecture and Security Guilds' own "Out of scope" sections apply to
 their deferred items.
 

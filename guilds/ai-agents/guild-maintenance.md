@@ -22,7 +22,8 @@ longer lines). Blank lines count.
 | Skill reference file (`templates/claude/skills/*/references/*.md`) | 200 |
 | ADR (`docs/adr/NNNN-short-title.md`) | 80 |
 | `CHANGELOG.md`, active part | 300 |
-| `guild-proposals.md`, `process-gaps.md`, active entries | 200 each |
+| `guild-proposals/README.md`, `process-gaps/README.md` (index) | 200 each |
+| One entry in `guild-proposals/` or `process-gaps/` | 80 |
 | `docs/architecture.md` (Quest) | 300 |
 | `docs/integration-contract.md` | 200 |
 | `docs/feature-backlog.md`, `docs/codemap.md`, `docs/conformance.md` | 150 each |
@@ -39,9 +40,10 @@ never by dropping a rule or cramming text:
   agent reads an annex only when its task needs it. A skill does the
   same with reference files next to its `SKILL.md`.
 - **Resolved entries are archived.** Accepted, rejected or closed
-  entries move to `<name>-archive.md` next to the active file (e.g.
-  `CHANGELOG-archive.md`, `guild-proposals-archive.md`), which agents
-  don't read by default and which has no limit.
+  entries move out of the active file — to `<name>-archive.md` next to
+  it (e.g. `CHANGELOG-archive.md`), or to the `archive/` folder of
+  `guild-proposals/` and `process-gaps/` (`proposals-and-gaps.md`).
+  Archives are not read by default and have no limit.
 > Enforcement: automated (custom) — `guildhall check` fails when any
 > file exceeds its line limit or the line-width limit, in guildhall and
 > in an installed Quest, so it can gate a commit or CI run. Evidence:
@@ -98,7 +100,7 @@ exists, which is what makes it a rule here instead of a one-off habit.
 > Documentation Guild) hit exactly this blind spot: the "Out of scope"
 > line was correctly removed, but the back-reference in "Incident
 > response" was initially missed, and the automated check had no way to
-> catch that. Logged as a `guild-proposals.md` candidate for guildhall
+> catch that. Logged as a `guild-proposals/` candidate for guildhall
 > itself: tightening the script to also require a positive reference to
 > the closing Guild's name somewhere in the origin file's diff, not just
 > touching the file.

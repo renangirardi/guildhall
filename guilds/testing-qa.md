@@ -173,8 +173,8 @@ report format and examples: annex `regression.md`.
    delivered Feature Brief maps to at least one test that stays in the
    suite; Sentinel names the test for each criterion.
 7. **Escaped regressions are logged** — a regression found after a
-   feature was marked `done` gets a `process-gaps.md` entry (AI/Agents
-   Guild, "Logging a `process-gaps.md` entry") plus a test per rule 4.
+   feature was marked `done` gets a `process-gaps/` entry (AI/Agents
+   Guild, "Logging a `process-gaps/` entry") plus a test per rule 4.
 - Automated gates outside the skills (pre-push hook, CI, coverage that
   may not drop, contract tests against mocks) belong to the Ops/Infra
   Guild, "Regression gates".
@@ -206,7 +206,7 @@ None of these three carry a stated reason for being left out the way,
 for example, the Security Guild's CORS or rate-limiting deferrals do —
 they're silent because no Quest has been built at the scale or maturity
 to surface them, not because this Guild weighed them and chose to wait.
-Worth a `guild-proposals.md` entry once a real Quest actually needs one
+Worth a `guild-proposals/` entry once a real Quest actually needs one
 of these, rather than guessed at now with nothing to validate against.
 
 **Conscious minimum-scope decisions:** none — every item previously
