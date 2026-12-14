@@ -245,7 +245,7 @@ test("update migrates a single-file log without losing entries", (t) => {
   const q = quest(t);
   q.run("init");
   fs.rmSync(path.join(q.dir, "guild-proposals"), { recursive: true });
-  const first = "## Proposal: Ship it fast\n\n**Guild afetada**: Ops/Infra\n**Evidence**: storva, 2026-12-02\n";
+  const first = "## Proposal: Ship it fast\n\n**Guild afetada**: Ops/Infra — \"Deploy\n**Evidence**: storva, 2026-12-02\n";
   const second = "## Proposal: Ship it fast\n\n**Guild**: Security\nNo date here.\n";
   q.write("guild-proposals.md", `# Guild proposals\n\nIntro.\n\n${first}\n${second}`);
   q.write("guild-proposals-archive.md", "# Archive\n\n## Old one\n");
@@ -260,7 +260,7 @@ test("update migrates a single-file log without losing entries", (t) => {
   const today = new Date().toISOString().slice(0, 10);
   assert.strictEqual(q.read(`guild-proposals/${today}-ship-it-fast.md`), second);
   const index = q.read("guild-proposals/README.md");
-  assert.match(index, /- \[Ship it fast\]\(2026-12-02-ship-it-fast\.md\) — Ops\/Infra/);
+  assert.match(index, /- \[Ship it fast\]\(2026-12-02-ship-it-fast\.md\) — Ops\/Infra$/m);
   assert.match(index, /- \[Ship it fast\]\(\d{4}-\d{2}-\d{2}-ship-it-fast\.md\) — Security/);
 
   const review = q.run("review-proposals");
