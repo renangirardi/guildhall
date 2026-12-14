@@ -66,9 +66,10 @@ This installs, into `./my-quest`:
   skills to read `appliesTo` at runtime).
 - `.guildhall-lock.json` — records the installed guild/agent versions
   and quest type, so `update` knows what to refresh.
-- `guild-proposals.md` and `process-gaps.md` — scaffolded empty, for
-  agents to log candidate Guild rules and out-of-scope findings as the
-  Quest progresses.
+- `guild-proposals/` and `process-gaps/` — each a folder with a
+  `README.md` index, for agents to log candidate Guild rules and
+  out-of-scope findings as the Quest progresses, one file per entry
+  (ADR 0012).
 - `docs/feature-backlog.md`, `docs/codemap.md` and `docs/features/` —
   scaffolded empty, populated by the agents in `/quest-embark` and
   `/quest-forge`.
@@ -87,7 +88,10 @@ guildhall update ./my-quest
 It installs whatever the current version ships for the Quest's type,
 removes agents and skills guildhall once installed and has retired (never
 your own), creates missing living files without touching existing ones,
-and prints the markdown check as a report.
+migrates a pre-0.11 `guild-proposals.md` or `process-gaps.md` into its
+folder (one file per entry, old archive in `archive/legacy.md`; it only
+removes the old files after writing the new ones), and prints the
+markdown check as a report.
 
 To run one guildhall agent on another model in this Quest only, don't
 edit its file — `update` overwrites it. Add an override to
@@ -108,13 +112,13 @@ Review proposals logged by agents across one or more Quests:
 guildhall review-proposals ./my-quest ./another-quest
 ```
 
-Prints each Quest's `guild-proposals.md` (candidate Guild rules) and
-`process-gaps.md` (real findings an agent judged out of its scope to act
-on or propose right now — see `guilds/ai-agents.md`, "Logging a
-`process-gaps.md` entry") in separate sections. Promotion of a proposal
-into an actual guild file is always manual — this command only surfaces
-proposals and process gaps for human review, per the master spec
-(section 6).
+Prints each Quest's open entries in `guild-proposals/` (candidate Guild
+rules) and `process-gaps/` (real findings an agent judged out of its
+scope to act on or propose right now — see
+`guilds/ai-agents/proposals-and-gaps.md`) in separate sections;
+`archive/` is skipped. Promotion of a proposal into an actual guild file
+is always manual — this command only surfaces proposals and process gaps
+for human review, per the master spec (section 6).
 
 Check that every markdown file agents read stays within its size limit
 (works on guildhall itself and on an installed Quest):

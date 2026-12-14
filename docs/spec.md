@@ -36,7 +36,7 @@ missões, por isso o nome comporta as duas funções.
   **`0.1.21`**, CLI (`package.json`) **`0.11.0`**.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
-- **Último ciclo concluído:** ADR 0011 (tag `v0.10.0`). **Em andamento:**
+- **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
   ADR 0009 (tag `v0.7.0`), adoção ainda não provada; ADR 0010, passos 2
   a 5 feitos. Economia de tokens/custo de 0010 e 0011 ainda não medida.
 
@@ -57,9 +57,9 @@ missões, por isso o nome comporta as duas funções.
 - **Feature Brief** — `docs/features/<slug>.md`, requisitos detalhados
   de uma única feature (critérios de aceite, escopo, casos de borda),
   escrito por `/quest-forge <feature>`.
-- **Chronicle** — `guild-proposals.md`, propostas de regra de Guild
+- **Chronicle** — `guild-proposals/`, propostas de regra de Guild
   surgidas numa Quest, aguardando revisão humana (seção 6).
-- **Process gaps** — `process-gaps.md`, achados reais que um agente
+- **Process gaps** — `process-gaps/`, achados reais que um agente
   concluiu não serem seu escopo agir ou virar regra agora (seção 6).
 - **Codemap** — `docs/codemap.md`, índice curto dos módulos de uma Quest:
   o que cada um faz e do que depende (Architecture Guild, em definição).
@@ -230,8 +230,8 @@ human-confirmed` (seção 10).
 ## 6. Mecanismo de aprendizado (Guild ← Quest)
 
 1. Durante uma Quest, qualquer agente que identifique uma lacuna ou
-   padrão reutilizável registra uma proposta em `guild-proposals.md` (na
-   própria Quest), no formato:
+   padrão reutilizável registra uma proposta em `guild-proposals/` (na
+   própria Quest), um arquivo por proposta, no formato:
 
    ```markdown
    ## Proposta: <título>
@@ -241,31 +241,29 @@ human-confirmed` (seção 10).
    **Regra proposta**: <a regra em si>
    **Evidência**: <Quest e data>
    **Teste de generalização**: <por que se aplicaria a outras Quests>
+   **Status**: aberta
    ```
 
 2. Periodicamente, você revisa as propostas de todas as Quests com
    `guildhall review-proposals` (seção 7).
 3. Você decide: aceitar (vira regra na Guild, com bump de versão e
-   changelog), rejeitar (fica registrado) ou adiar.
+   changelog), rejeitar ou adiar; resolvida, a entrada vai para `archive/`.
 4. Quests existentes ficam fixas na versão que instalaram até um
    `update` manual.
 
 **Princípio:** captura automática (qualquer agente propõe), promoção
 sempre humana.
 
-**`process-gaps.md`:** para o que um agente concluiu ser real, mas fora
-do seu escopo agir ou propor como regra agora. Mesmo mecanismo de
-distribuição do Chronicle, formato próprio (observado, por que não virou
-proposta, próximo passo sugerido, status), regra obrigatória na
-AI/Agents Guild ("Logging a `process-gaps.md` entry"). Revisado em seção
-separada pelo `review-proposals`. Sem tag de severidade (seção 11).
+**`process-gaps/`:** achados reais que o agente concluiu não serem seu
+escopo agir ou propor como regra agora. Mesma distribuição e
+armazenamento do Chronicle, formato próprio (observado, por que não virou
+proposta, próximo passo, status), regra na AI/Agents Guild. Revisado em
+seção separada pelo `review-proposals`. Sem tag de severidade (seção 11).
 
-**`guild-proposals.md` do próprio guildhall:** distinto do de cada Quest
-— propostas sobre o mecanismo de Guilds/CLI. O estado de cada proposta
-(aberta, aceita, resolvida) vive só lá.
-
-**Tamanho:** os dois arquivos têm limite de 200 linhas ativas; entradas
-resolvidas vão para um arquivo de arquivo morto ao lado (seção 10).
+**Armazenamento** (ADR 0012): um arquivo `YYYY-MM-DD-slug.md` por entrada
+e um índice `README.md`, o único lido por padrão (200 linhas; entrada,
+80); `archive/` não tem limite nem é lido (seção 10). O guildhall tem seu
+`guild-proposals/` próprio, sobre o mecanismo de Guilds/CLI.
 
 ---
 
@@ -278,13 +276,14 @@ dependências externas) — motivo e alternativas em ADR 0001.
   (núcleo e anexos) do tipo, agentes aplicáveis (`.claude/agents/`), as skills
   (`.claude/skills/`), o manifesto de agentes
   (`.claude/quest-manifest.json`) e escreve uma vez os arquivos vivos:
-  `guild-proposals.md`, `process-gaps.md`, `docs/feature-backlog.md`,
+  `guild-proposals/` e `process-gaps/` (com índice), `docs/feature-backlog.md`,
   `docs/features/README.md`, `docs/codemap.md`. Recusa se sobrescreveria.
 - **`update <dir>`** — re-copia Guilds e templates do `questType`, remove
   agentes/skills aposentados, cria arquivos vivos que faltam (nunca altera
-  os existentes), aplica `modelOverrides` e imprime o relatório do `check`.
-- **`review-proposals <dirs…>`** — imprime `guild-proposals.md` e
-  `process-gaps.md` de cada Quest, em seções separadas.
+  os existentes; migra registros de arquivo único, ADR 0012), aplica
+  `modelOverrides` e imprime o relatório do `check`.
+- **`review-proposals <dirs…>`** — imprime as entradas abertas de
+  `guild-proposals/` e `process-gaps/` de cada Quest, em seções separadas.
 - **`check [dir]`** — falha se algum markdown lido por agentes passa do
   seu limite de linhas ou de 100 caracteres por linha (seção 10), ou se
   um agente não declara `model:`. No CI de uma Quest roda via
@@ -335,6 +334,7 @@ atual; o histórico de versões detalhado está no `CHANGELOG.md`.
 | 0009 | Trazer projetos existentes para o estado atual | 2026-12-03 |
 | 0010 | Menos tokens no `/quest-forge` | 2026-12-04 |
 | 0011 | Modelo explícito por agente | 2026-12-14 |
+| 0012 | Um arquivo por proposta e por process gap | 2026-12-14 |
 
 Referências antigas a "master spec, section 9" (MVP, retrospectiva)
 apontam para esta tabela.
@@ -383,9 +383,9 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Stack padrão para Quests `cli` e `script`** — gap real: Architecture,
   Code Style e outras só definem conteúdo para `web-app`/`api`. Resolver
   quando uma Quest desse tipo for tentada.
-- **Tag de severidade em `process-gaps.md`** — adiado até haver entradas
+- **Tag de severidade em `process-gaps/`** — adiado até haver entradas
   reais suficientes para saber se a distinção é necessária.
-- **Propostas abertas do guildhall** — ver `guild-proposals.md`
+- **Propostas abertas do guildhall** — ver `guild-proposals/README.md`
   (sincronização cruzada com o spec; check exigindo referência de volta;
   gate de rollback do Quartermaster no nível de ferramenta).
 
