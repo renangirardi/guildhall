@@ -14,6 +14,7 @@ description: >-
   user: "ship those two"
   assistant: "Delegating to quartermaster to verify the blocking checks and deploy."
   </example>
+model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

@@ -14,6 +14,7 @@ description: >-
   user: "deploy approved"
   assistant: "Delegating to scribe to update the README for what shipped."
   </example>
+model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

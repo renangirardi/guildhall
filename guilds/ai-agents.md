@@ -25,10 +25,11 @@ needed only in specific situations live in `guilds/ai-agents/`; read an
 annex when its trigger applies. A reference to a section of this Guild
 by name (`guilds/ai-agents.md`, "<section>") resolves to the file below.
 
-- **`orchestration.md`** — running or editing a skill, invoking an
-  agent. Sections: "Orchestration model — three Quest-phase skills",
-  "Per-agent Checkpoints — a human approval after every step, in every
-  skill", "Standard agent prompt structure".
+- **`orchestration.md`** — running or editing a skill, invoking or
+  editing an agent. Sections: "Orchestration model — three Quest-phase
+  skills", "Per-agent Checkpoints — a human approval after every step,
+  in every skill", "Standard agent prompt structure", "Agent model
+  choice".
 - **`quest-progress-schema.md`** — reading or writing
   `.quest-progress.json`. Section: "`.quest-progress.json` — schema
   for the three-phase model".
@@ -147,8 +148,9 @@ When an agent needs a Guild that's still `status: draft` mid-task:
 
 **Real gap, not a conscious decision:**
 - **Cost or token budget management** per agent — "Size limits for
-  agent-read markdown" (annex `guild-maintenance.md`) caps what an agent reads, but there is
-  still no budget for what an agent spends on a task.
+  agent-read markdown" (annex `guild-maintenance.md`) caps what an agent reads, and
+  "Agent model choice" (annex `orchestration.md`) sets what each token
+  costs, but there is still no budget for what an agent spends on a task.
 - **Arbitration when two agents' outputs conflict** (e.g. the Architect's
   design and the Data Guild's default disagree in a specific case) — no
   resolution rule is defined, and nothing states this was deliberate.

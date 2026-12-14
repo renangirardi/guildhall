@@ -19,6 +19,7 @@ description: >-
   user: "approved, build it"
   assistant: "Delegating to artificer to implement csv-export, lib first."
   </example>
+model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 
@@ -73,8 +74,7 @@ Goal: what scaffold mode sets up, on a project that has some of it.
 1. **Impact list first.** Before writing code, list the modules you will
    touch and every module that depends on them, from the codemap. It
    goes in your report; Warden reviews all of it.
-2. **Lib first, then UI.** Pure logic in `/lib`, working on its own,
-   then the route or UI layer that uses it — even for small features.
+2. **Lib first, then UI** — always. Pure `/lib` logic that works alone, then the route/UI using it.
 3. **Stay within limits.** Files under 300 lines, functions under 50.
    Near a limit, split by responsibility; never loosen the lint config.
 4. **Existing tests are not yours to bend.** Never edit or delete an

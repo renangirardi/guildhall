@@ -22,6 +22,7 @@ description: >-
   user: "/quest-forge csv-export"
   assistant: "Delegating to herald in Feature Brief Mode for csv-export."
   </example>
+model: opus
 tools: Read, Write, Edit, Glob, Grep
 ---
 

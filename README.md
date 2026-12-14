@@ -18,7 +18,7 @@ Without a local checkout (e.g. in a Quest's CI), run a tagged version
 straight from GitHub — the repository must be readable from there:
 
 ```bash
-npx --yes github:renangirardi/guildhall#v0.8.0 check .
+npx --yes github:renangirardi/guildhall#v0.9.0 check .
 ```
 
 Every CLI version bump gets a matching `v<version>` git tag;
@@ -87,7 +87,7 @@ guildhall update ./my-quest
 It installs whatever the current version ships for the Quest's type,
 removes agents and skills guildhall once installed and has retired (never
 your own), creates missing living files without touching existing ones,
-and prints the size check as a report.
+and prints the markdown check as a report.
 
 Review proposals logged by agents across one or more Quests:
 
@@ -112,7 +112,8 @@ guildhall check ./my-quest
 
 Exits with an error listing each file over its line limit or with lines
 over 100 characters — see `guilds/ai-agents.md`, "Size limits for
-agent-read markdown."
+agent-read markdown" — and each agent file (`.claude/agents/`, your own
+included) whose frontmatter declares no `model:` — "Agent model choice".
 
 ## Adding or editing a guild
 

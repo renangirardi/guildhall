@@ -16,6 +16,7 @@ description: >-
   user: "brief looks good, go on"
   assistant: "Delegating to loremaster to design the architecture and the first codemap."
   </example>
+model: opus
 tools: Read, Write, Edit, Glob, Grep
 ---
 

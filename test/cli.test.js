@@ -168,3 +168,14 @@ test("update reports an oversized file without failing; check fails", (t) => {
   assert.match(result.stdout, /FAIL docs\/adr\/0001-long\.md/);
   assert.strictEqual(q.run("check").status, 1);
 });
+
+test("check fails on an agent file that declares no model", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write(".claude/agents/custom.md", "---\nname: custom\nmodel: sonnet\n---\nBody.\n");
+  assert.strictEqual(q.run("check").status, 0);
+  q.write(".claude/agents/custom.md", "---\nname: custom\n---\nmodel: sonnet\n");
+  const result = q.run("check");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stdout, /FAIL \.claude\/agents\/custom\.md\n\s+no `model:` in frontmatter/);
+});

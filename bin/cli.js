@@ -346,7 +346,7 @@ function cmdInit({ positional, flags }) {
   console.log(`Installed ${installedSkills.length} skill(s) in ${path.join(targetDir, ".claude", "skills")}`);
   installedSkills.forEach((s) => console.log(`  - ${s}`));
   console.log(`Wrote agent manifest to ${path.join(targetDir, ".claude", "quest-manifest.json")}`);
-  console.log(`CI markdown size check: ${ciCheckCommand(CLI_VERSION)}`);
+  console.log(`CI markdown check: ${ciCheckCommand(CLI_VERSION)}`);
 }
 
 function cmdUpdate({ positional }) {
@@ -415,7 +415,7 @@ function cmdUpdate({ positional }) {
   });
 
   // A report, not a gate: CI's own `check` step is what blocks.
-  console.log("\nSize check:");
+  console.log("\nMarkdown check:");
   runCheck(targetDir);
 }
 
@@ -475,11 +475,16 @@ function cmdReviewProposals({ positional }) {
 // relative to the checked directory, so the same table covers guildhall
 // itself (templates/claude/...) and an installed Quest (.claude/...).
 // Markdown files that match no pattern — archives, READMEs — are unchecked.
-const SIZE_LIMITS = [
+// `requiresModel`: AI/Agents Guild, "Agent model choice" (ADR 0011).
+const MARKDOWN_RULES = [
   { pattern: /^docs\/spec\.md$/, maxLines: 400 },
   { pattern: /^guilds\/[^/]+\.md$/, maxLines: 250 },
   { pattern: /^guilds\/[^/]+\/[^/]+\.md$/, maxLines: 200 }, // Guild annex
-  { pattern: /^(templates\/claude|\.claude)\/agents\/[^/]+\.md$/, maxLines: 120 },
+  {
+    pattern: /^(templates\/claude|\.claude)\/agents\/[^/]+\.md$/,
+    maxLines: 120,
+    requiresModel: true,
+  },
   { pattern: /^(templates\/claude|\.claude)\/skills\/[^/]+\/SKILL\.md$/, maxLines: 200 },
   { pattern: /^(templates\/claude|\.claude)\/skills\/[^/]+\/references\/[^/]+\.md$/, maxLines: 200 },
   { pattern: /^docs\/adr\/[^/]+\.md$/, maxLines: 80 },
@@ -505,7 +510,13 @@ function listMarkdownFiles(rootDir, relDir = "") {
   return files;
 }
 
-function checkFile(rootDir, rel, maxLines) {
+// True when the file opens with YAML frontmatter holding a non-empty `model:`.
+function declaresModel(content) {
+  const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
+  return frontmatter !== null && /^model:[ \t]*\S/m.test(frontmatter[1]);
+}
+
+function checkFile(rootDir, rel, { maxLines, requiresModel }) {
   const content = fs.readFileSync(path.join(rootDir, rel), "utf-8");
   const lines = content.replace(/\r?\n$/, "").split(/\r?\n/);
   const problems = [];
@@ -521,24 +532,27 @@ function checkFile(rootDir, rel, maxLines) {
     const shown = wide.slice(0, 10).join(", ") + (wide.length > 10 ? ", ..." : "");
     problems.push(`${wide.length} line(s) over ${MAX_LINE_WIDTH} chars: ${shown}`);
   }
+  if (requiresModel && !declaresModel(content)) {
+    problems.push("no `model:` in frontmatter");
+  }
   return problems;
 }
 
-// Prints the size report and returns the number of files over a limit.
+// Prints the markdown report and returns the number of failing files.
 function runCheck(rootDir) {
   let checked = 0;
   let failed = 0;
   for (const rel of listMarkdownFiles(rootDir).sort()) {
-    const limit = SIZE_LIMITS.find((l) => l.pattern.test(rel));
-    if (!limit) continue;
+    const rule = MARKDOWN_RULES.find((r) => r.pattern.test(rel));
+    if (!rule) continue;
     checked++;
-    const problems = checkFile(rootDir, rel, limit.maxLines);
+    const problems = checkFile(rootDir, rel, rule);
     if (problems.length === 0) continue;
     failed++;
     console.log(`FAIL ${rel}`);
     problems.forEach((p) => console.log(`     ${p}`));
   }
-  console.log(`\n${checked} file(s) checked, ${failed} over a limit.`);
+  console.log(`\n${checked} file(s) checked, ${failed} failing.`);
   return failed;
 }
 
@@ -575,13 +589,14 @@ function main() {
           "    refuses to overwrite existing files",
           "  guildhall update [target-dir]",
           "    refreshes Guilds, agents and skills, removes retired ones,",
-          "    creates missing living files, and prints the size check",
+          "    creates missing living files, and prints the markdown check",
           "  guildhall review-proposals [quest-dir...]",
           "    prints guild-proposals.md and process-gaps.md from each Quest,",
           "    in separate sections",
           "  guildhall check [dir]",
           "    fails if any agent-read markdown file exceeds its size limit",
-          "    (guilds/ai-agents.md, \"Size limits for agent-read markdown\")",
+          "    (guilds/ai-agents.md, \"Size limits for agent-read markdown\"),",
+          "    or an agent file declares no `model:` (\"Agent model choice\")",
         ].join("\n")
       );
       process.exit(command ? 1 : 0);

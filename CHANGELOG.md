@@ -11,6 +11,21 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.41 / agentTemplatesVersion 0.1.20] - 2026-12-14
+
+Explicit model per agent (ADR 0011, steps 3 and 4).
+
+### Changed
+- **AI/Agents Guild** (`0.1.22` → `0.1.23`) — "Agent model choice": every
+  agent file declares `model:`; judgment roles take the most capable
+  model, volume roles a cheaper one.
+- **Agents** — `model: opus` for Herald, Loremaster and Warden;
+  `model: sonnet` for Artificer, Sentinel, Quartermaster and Scribe.
+- **`bin/cli.js`** (`package.json` `0.8.0` → `0.9.0`) — `check` fails on
+  an agent file (`.claude/agents/`, a Quest's own agents included) whose
+  frontmatter has no `model:`; the report reads "Markdown check" and
+  counts failing files.
+
 ## [0.1.40 / agentTemplatesVersion 0.1.19] - 2026-12-04
 
 Feature size cap (ADR 0010, step 5).

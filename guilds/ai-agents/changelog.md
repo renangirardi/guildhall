@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.23** (2026-12-14) — new "Agent model choice" in the
+  orchestration annex: every agent file declares `model:`, checked by
+  `guildhall check` (ADR 0011).
 - **0.1.22** (2026-12-04) — `.quest-progress.json` schema gains optional
   `features[].fixFindings`, which puts a fix pass in fix mode (ADR 0010).
 - **0.1.21** (2026-12-04) — "Standard agent prompt structure": a

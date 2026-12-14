@@ -14,6 +14,7 @@ description: >-
   user: "implementation approved"
   assistant: "Delegating to sentinel to write the csv-export tests and run the full suite."
   </example>
+model: sonnet
 tools: Read, Write, Edit, Glob, Grep, Bash
 ---
 

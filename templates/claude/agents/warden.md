@@ -15,6 +15,7 @@ description: >-
   user: "tests approved"
   assistant: "Delegating to warden to review csv-export and its impact list."
   </example>
+model: opus
 tools: Read, Glob, Grep, Bash
 ---
 
