@@ -192,4 +192,4 @@ a rollback confirmation).
    write-up to a later `/quest-ship` run.
 4. Apply the generalization test (`docs/spec.md` section 6) to any gap
    this skill didn't anticipate: five-unrelated-Quests test decides
-   `guild-proposals.md` versus an inline note.
+   `guild-proposals/` (rules in its `README.md`) versus an inline note.

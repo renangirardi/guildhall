@@ -180,5 +180,5 @@ current state in `.quest-progress.json`, and end your own turn too.
 4. If you hit a gap this skill didn't anticipate, apply the
    generalization test from `docs/spec.md` section 6: if it would recur
    for five unrelated Quests, log it in this Quest's
-   `guild-proposals.md`; if it's specific to this Quest, note it inline
-   and move on.
+   `guild-proposals/` (rules in its `README.md`); if it's specific to this
+   Quest, note it inline and move on.

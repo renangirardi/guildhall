@@ -197,4 +197,4 @@ gate — if one fires, let the turn end there and record state in
    what's ready — including this one.
 4. Apply the generalization test (`docs/spec.md` section 6) to any gap
    this skill didn't anticipate: five-unrelated-Quests test decides
-   `guild-proposals.md` versus an inline note.
+   `guild-proposals/` (rules in its `README.md`) versus an inline note.

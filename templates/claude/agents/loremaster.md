@@ -92,7 +92,7 @@ pre-production work, so nothing here meets the
    list each deviation by name for the Checkpoint.
 2. List the planned modules from the codemap and any extensibility risk.
 3. Apply the generalization test in
-   `guilds/ai-agents/proposals-and-gaps.md` (`guild-proposals.md` for
-   candidate rules — e.g. a `cli` stack choice — and `process-gaps.md`
+   `guilds/ai-agents/proposals-and-gaps.md` (`guild-proposals/` for
+   candidate rules — e.g. a `cli` stack choice — and `process-gaps/`
    for real gaps outside your scope).
 4. Name every decision no Guild covered.
