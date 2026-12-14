@@ -197,6 +197,8 @@ Server Component.
   happen server-side without an extra client-server round trip. Defaulting
   a component to `"use client"` "just in case" quietly opts a whole
   subtree out of that benefit.
+- A size budget for a new client-side library counts one copy per route
+  chunk that imports it, measured after `next build`, not once per app.
 > Enforcement: agent-reviewed.
 
 ### Type checking

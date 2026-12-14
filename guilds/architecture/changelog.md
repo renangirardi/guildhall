@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.20** (2026-12-14) — "Client vs Server Components": a client
+  library's size budget counts one copy per route chunk. From storva.
 - **0.1.19** (2026-12-03) — `codemap.md`: "Features" section for flat
   folders over 20 files; `docs/architecture.md` capped at 300 lines. From
   storva's upgrade.

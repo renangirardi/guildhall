@@ -14,10 +14,14 @@
   and `fake-indexeddb`.
 - Local-calendar logic is tested with instants built from local
   components, not from UTC strings.
-- Time-zone and DST cases set `process.env.TZ` per test and restore it.
-  This needs `pool: "forks"`: in worker threads the variable does not
-  change the time zone, so the test would prove nothing. Assert the
-  offset once, so a wrong setup fails.
+- Time-zone and DST cases set `process.env.TZ` per test and restore it
+  to the zone resolved before the change (`process.env.TZ ??
+  Intl.DateTimeFormat().resolvedOptions().timeZone`), never by deleting
+  `TZ`: on Windows a deleted `TZ` does not return to the system zone,
+  and the next test runs in the wrong one. This needs `pool: "forks"`:
+  in worker threads the variable does not change the time zone, so the
+  test would prove nothing. Assert the offset once, so a wrong setup
+  fails.
 > Enforcement: agent-reviewed.
 
 ## Asserting that something is absent

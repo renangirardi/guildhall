@@ -16,6 +16,11 @@ Sentinel, Warden, Quartermaster) keeps its output short:
    as totals: `--coverage --coverage.reporter=text-summary`. Never the
    per-file table.
 3. To inspect one failure, re-run only that file, not the suite.
+4. `--silent` does not mute jsdom's virtual console ("Not implemented"
+   messages, e.g. canvas `getContext` from axe's color-contrast rule).
+   Stub the missing API in the test setup (e.g.
+   `HTMLCanvasElement.prototype.getContext`), and confirm the axe
+   results are unchanged after the stub.
 
 Why: per-test output grows with every feature and is read three or four
 times per `/quest-forge`, once per agent that runs the suite. Failure ids
@@ -62,6 +67,11 @@ Evidence: ADR 0009.
 > to untested existing code with no characterization test.
 
 ## Reporting at the Checkpoint
+Before their Checkpoints, Artificer and Sentinel run every command the
+Quest's CI blocks on — lint, type check, tests, build and
+`guildhall check .` — not only the suite, and the block says so. Why:
+storva's CI went red on a 101-character line no local step had run.
+
 Every Checkpoint from Artificer on opens with one block:
 
 ```markdown
@@ -79,6 +89,11 @@ A Checkpoint whose block shows a regression, or an existing-test change
 without a justifying Brief line, cannot be approved, not even by explicit
 acceptance: the code is fixed, or the developer changes the Feature Brief
 and the test changes with that line as its justification (rule 3).
+
+**Hygiene-only edits** to existing tests — setup or teardown, or moving
+a local helper into a shared `testing/` module — need no Brief line.
+They go in their own `test:` commit, are listed under "Existing tests
+changed" as hygiene, and Warden confirms that no assertion changed.
 
 ## Acceptance criteria to tests
 Sentinel lists, in its Checkpoint summary, each acceptance criterion of

@@ -121,8 +121,10 @@ error via an ESLint override added at scaffold time) and `axe-core`
 layer rule already requires, via `vitest-axe` or equivalent):
 - **Color contrast** — 4.5:1 minimum for normal text, 3:1 for large text
   (18pt+, or 14pt+ bold) and UI components, checked against `tokens.ts`
-  color pairs (axe in jsdom cannot check it). Pairs that fail in the
-  default palette: annex `default-tokens.md`.
+  color pairs (axe in jsdom cannot check it): each pair the Quest relies
+  on is a named row in a unit test of the token module, with one shared
+  WCAG ratio helper. Pairs that fail in the default palette: annex
+  `default-tokens.md`.
 - **Alt text** — every image has meaningful `alt` text, or an explicit
   `alt=""` for a genuinely decorative one. Never omitted.
 - **Semantic HTML** — interactive elements use their native tag
@@ -169,7 +171,8 @@ gets a `README.md` (Documentation Guild) and a `docs/quest-brief.md`
   same discipline the README's "Quest Brief link" rule already uses to
   avoid a second copy that can drift.
 - Logs the Lighthouse CI Accessibility score history (or a link to where
-  CI records it) and every manual screen-reader/keyboard spot check
+  CI records it), each score naming the routes it covers, plus the routes
+  not audited yet; and every manual screen-reader/keyboard spot check
   performed: what pattern was tested, with what tool, and the outcome.
 - Personal-project scale, matching the Documentation Guild's own
   incident-doc discipline: one markdown file, no ceremony beyond what

@@ -11,6 +11,20 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.45] - 2026-12-14
+
+storva proposals review, batch B (seven proposals accepted, one reduced).
+
+### Changed
+- **Testing/QA Guild** (`0.1.8` → `0.1.9`) — Artificer and Sentinel run
+  every blocking CI command before their Checkpoints; hygiene-only test
+  edits go in a `test:` commit; stub jsdom's virtual console; restore
+  `TZ` to the resolved zone, never by deleting it.
+- **UX/Frontend Guild** (`0.1.5` → `0.1.6`) — token contrast pairs are
+  unit-test rows; audit scores name the routes they cover.
+- **Architecture Guild** (`0.1.19` → `0.1.20`) — a client library's size
+  budget is per route chunk, after `next build`.
+
 ## [0.1.44] - 2026-12-14
 
 storva proposals review, batch A (six proposals accepted).
@@ -281,19 +295,3 @@ Fourth batch of storva's `guild-proposals.md` review (batch D).
 - **UX/Frontend Guild** — contrast is not checked by axe in jsdom.
 - **Templates** (`0.1.8` → `0.1.9`) — Sentinel, Warden and
   `/quest-forge` apply "Known defects"; Sentinel reads the new annex.
-
-## [0.1.28] - 2026-12-03
-
-Third batch of storva's `guild-proposals.md` review (batch C).
-
-### Added
-- **UX/Frontend Guild** (`0.1.4` → `0.1.5`) — annex
-  `interaction-patterns.md` (modals, unavailable controls, reordering,
-  accessible names, decimal inputs, auto-saved forms); `borderStrong`
-  token role; table of default pairs that fail WCAG AA; optional
-  `/styles/controls.ts`. Existing Quests add `borderStrong` to
-  `tokens.ts` when they update.
-
-### Changed
-- **Security Guild** — "Input validation" points to the form rules
-  (cross-guild sync). No rule changed.
