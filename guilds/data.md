@@ -101,6 +101,14 @@ annex when its trigger applies.
 > recovery is not enabled; the same check re-runs periodically (e.g. a
 > scheduled CI job) since a project can be reconfigured after scaffold.
 
+### Versioned file formats
+A reader that still supports an older version of a stored file rewrites
+that file, in the new version, only when a record is added or updated —
+never only because its version is older. Why: comparing bytes always
+differs for an old file, so every import rewrote it (quest-ledger).
+> Enforcement: agent-reviewed — Sentinel's idempotency test covers an
+> old-version file with no new records.
+
 ### Migrations in CI/CD
 Closes the Ops/Infra Guild's "Database migrations" item.
 - `prisma migrate deploy` runs as its own CI/CD job, positioned after

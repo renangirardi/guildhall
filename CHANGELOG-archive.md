@@ -5,6 +5,25 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.30 / agentTemplatesVersion 0.1.10] - 2026-12-03
+
+Fifth batch of storva's `guild-proposals.md` review (batch E).
+
+### Added
+- **Ops/Infra Guild** (`0.1.9` → `0.1.10`) — annex `pipeline-cases.md`:
+  Dependabot PRs skip PR hygiene by author, Lighthouse Preview recipe
+  (unproven), and the gates for a Quest that commits to `main`.
+
+### Changed
+- **Monitoring Guild** (`0.1.7` → `0.1.8`) — analytics exception.
+- **Code Style Guild** — standard `.prettierignore`; Dependabot pointer.
+- **Security Guild** — Dependabot skips only PR hygiene (cross-guild
+  sync). Neither Guild has its own changelog; this entry is the record.
+- **Templates** (`0.1.9` → `0.1.10`) — Artificer scaffolds
+  `.prettierignore` and `dependabot.yml`; Warden, Quartermaster and
+  `/quest-ship` report `manually verified` / `unverified`.
+- **Archives** — entries `0.1.18` to `0.1.20` moved.
+
 ## [0.1.29 / agentTemplatesVersion 0.1.9] - 2026-12-03
 
 Fourth batch of storva's `guild-proposals.md` review (batch D).

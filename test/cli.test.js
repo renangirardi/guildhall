@@ -247,7 +247,7 @@ test("update migrates a single-file log without losing entries", (t) => {
   fs.rmSync(path.join(q.dir, "guild-proposals"), { recursive: true });
   const first = "## Proposal: Ship it fast\n\n**Guild afetada**: Ops/Infra — \"Deploy\n**Evidence**: storva, 2026-12-02\n";
   const second = "## Proposal: Ship it fast\n\n- **Guild**: Security, \"Dependencies\n  and more\"; Ops\nNo date here.\n";
-  q.write("guild-proposals.md", `# Guild proposals\n\nIntro.\n\n---\n\n${first}\n---\n\n${second}\n---\n`);
+  q.write("guild-proposals.md", `# Guild proposals\n\nIntro.\n\n## Active entries\n\nA note.\n\n---\n\n${first}\n---\n\n${second}\n---\n`);
   q.write("guild-proposals-archive.md", "# Archive\n\n## Old one\n");
 
   const result = q.run("update");
@@ -255,7 +255,11 @@ test("update migrates a single-file log without losing entries", (t) => {
   assert.match(result.stdout, /Migrated 2 proposal\(s\)/);
   assert.ok(!q.has("guild-proposals.md"));
   assert.ok(!q.has("guild-proposals-archive.md"));
-  assert.strictEqual(q.read("guild-proposals/archive/legacy.md"), "# Archive\n\n## Old one\n");
+  assert.strictEqual(
+    q.read("guild-proposals/archive/legacy.md"),
+    "# Archive\n\n## Old one\n\n# Non-entry sections of guild-proposals.md\n\n## Active entries\n\nA note.\n",
+  );
+  assert.doesNotMatch(q.read("guild-proposals/README.md"), /Active entries\]/);
   assert.strictEqual(q.read("guild-proposals/2026-12-02-ship-it-fast.md"), first);
   const today = new Date().toISOString().slice(0, 10);
   assert.strictEqual(q.read(`guild-proposals/${today}-ship-it-fast.md`), second);
@@ -286,4 +290,13 @@ test("check limits one log entry to 80 lines", (t) => {
   assert.strictEqual(result.status, 1);
   assert.match(result.stdout, /FAIL guild-proposals\/2026-12-14-long\.md/);
   assert.doesNotMatch(result.stdout, /archive/);
+});
+
+test("check limits an integration-contract annex to 200 lines", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write("docs/integration-contract/fetch-usage.md", "x\n".repeat(201));
+  const result = q.run("check");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stdout, /FAIL docs\/integration-contract\/fetch-usage\.md/);
 });

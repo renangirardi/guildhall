@@ -1,6 +1,6 @@
 {
   "name": "guildhall",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "description": "AetherForge — guild standards distributed as an installable CLI",
   "bin": {
     "guildhall": "./bin/cli.js"

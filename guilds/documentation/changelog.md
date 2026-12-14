@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/documentation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.17** (2026-12-14) — "ADR format": a later Brief that refines an
+  accepted ADR adds a dated note; a new ADR only on reversal. From quest-ledger.
 - **0.1.16** (2026-12-14) — "README format": a "What it does" list under the
   title, kept by Scribe at each `/quest-ship`. From storva.
 - **0.1.15** (2026-12-04) — "ADR format": the confirmation line of an ADR

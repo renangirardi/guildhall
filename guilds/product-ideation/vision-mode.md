@@ -136,6 +136,10 @@ modes" above. It is a loose, working list, not a second Quest Brief:
   writing that feature's Brief, so the backlog stays the honest record of
   every feature the Quest has taken on, not just the ones anticipated up
   front.
+- One entry per capability that works and ships on its own: an entry
+  whose parts each answer a separate question is two entries, and an
+  "and" in a slug is the sign. Why: quest-ledger's `-e-` entries failed
+  the "Feature size" check at every `/quest-forge`, costing a split.
 > Enforcement: agent-reviewed — no script yet checks the one-to-two-
 > sentence discipline or that `status` values stay in sync with
 > `.quest-progress.json`; both are candidates once a real Quest's backlog

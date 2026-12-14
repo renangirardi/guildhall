@@ -310,14 +310,21 @@ function migrateLegacyLog(targetDir, log, today) {
   const legacyPath = path.join(targetDir, `${log.dir}.md`);
   const legacyArchivePath = path.join(targetDir, `${log.dir}-archive.md`);
   const logDir = path.join(targetDir, log.dir);
-  const entries = fs.readFileSync(legacyPath, "utf-8").split(/^## /m).slice(1);
+  // Only "## Proposal:" / "## Proposta:" / "## Entry:" sections are entries;
+  // any other "## " section (e.g. a file's own "Active entries" note) is
+  // kept verbatim in archive/legacy.md instead of becoming an entry.
+  const sections = fs.readFileSync(legacyPath, "utf-8").split(/^## /m).slice(1);
+  const isEntry = (raw) => /^(Proposal|Proposta|Entry)\b/i.test(raw);
+  const entries = sections.filter(isEntry);
+  // Trailing "---" separators between sections are dropped.
+  const strip = (raw) => raw.replace(/(\s*\n---\s*)+$/, "").trim();
+  const notes = sections.filter((raw) => !isEntry(raw)).map((raw) => `## ${strip(raw)}`);
 
   fs.mkdirSync(logDir, { recursive: true });
   const indexLines = [];
   const used = new Set();
   for (const raw of entries) {
-    // Trailing "---" separators between entries are dropped.
-    const body = `## ${raw.replace(/(\s*\n---\s*)+$/, "").trim()}\n`;
+    const body = `## ${strip(raw)}\n`;
     const title = raw.split(/\r?\n/)[0].replace(/^(Proposal|Proposta|Entry):\s*/i, "").trim();
     const date = (raw.match(/\b\d{4}-\d{2}-\d{2}\b/) || [today])[0];
     const base = `${date}-${slugify(title)}`;
@@ -332,11 +339,14 @@ function migrateLegacyLog(targetDir, log, today) {
     indexLines.push(wrapListItem(`- [${title}](${name})${guild ? ` — ${guild.trim()}` : ""}`));
   }
   fs.writeFileSync(path.join(logDir, "README.md"), log.readme + indexLines.join("\n") + "\n");
-  if (fs.existsSync(legacyArchivePath)) {
+  const hasArchive = fs.existsSync(legacyArchivePath);
+  if (hasArchive || notes.length > 0) {
+    const parts = hasArchive ? [fs.readFileSync(legacyArchivePath, "utf-8").trimEnd()] : [];
+    if (notes.length > 0) parts.push(`# Non-entry sections of ${log.dir}.md`, ...notes);
     fs.mkdirSync(path.join(logDir, "archive"), { recursive: true });
-    fs.copyFileSync(legacyArchivePath, path.join(logDir, "archive", "legacy.md"));
-    fs.rmSync(legacyArchivePath);
+    fs.writeFileSync(path.join(logDir, "archive", "legacy.md"), parts.join("\n\n") + "\n");
   }
+  if (hasArchive) fs.rmSync(legacyArchivePath);
   fs.rmSync(legacyPath);
   return entries.length;
 }
@@ -668,7 +678,7 @@ const MARKDOWN_RULES = [
   { pattern: /^(guild-proposals|process-gaps)\/README\.md$/, maxLines: 200 },
   { pattern: /^(guild-proposals|process-gaps)\/[^/]+\.md$/, maxLines: 80 }, // one entry
   { pattern: /^docs\/architecture\.md$/, maxLines: 300 },
-  { pattern: /^docs\/integration-contract\.md$/, maxLines: 200 },
+  { pattern: /^docs\/integration-contract(\.md|\/[^/]+\.md)$/, maxLines: 200 },
   { pattern: /^docs\/(feature-backlog|codemap|conformance)\.md$/, maxLines: 150 },
 ];
 const MAX_LINE_WIDTH = 100;

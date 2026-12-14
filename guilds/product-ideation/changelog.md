@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/product-ideation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.18** (2026-12-14) — `feature-brief-mode.md`: widening criteria list the
+  assertions they change; URL parameters state absent/empty/unknown/
+  repeated values. `vision-mode.md`: one backlog entry per capability
+  that ships alone. From quest-ledger.
 - **0.1.17** (2026-12-14) — `feature-brief-mode.md`: examples in acceptance
   criteria must be storable; re-check a backlog entry's size when work
   is deferred into it. From storva.

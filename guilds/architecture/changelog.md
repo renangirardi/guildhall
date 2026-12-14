@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.21** (2026-12-14) — `external-dependencies.md`: the integration
+  contract splits into `docs/integration-contract/<operation>.md` at its
+  size limit. From quest-ledger.
 - **0.1.20** (2026-12-14) — "Client vs Server Components": a client
   library's size budget counts one copy per route chunk. From storva.
 - **0.1.19** (2026-12-03) — `codemap.md`: "Features" section for flat

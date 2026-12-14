@@ -195,6 +195,12 @@ Proposed | Accepted | Superseded by ADR-000X
 > agent-reviewed: Scribe flags an `Accepted` ADR with no confirmation
 > line.
 
+When a later Feature Brief refines an accepted ADR (a path, a name, a
+limit) without reversing it, the ADR's decision text stays and gets a
+dated note naming the feature and what changed; a new ADR is written only
+when the decision itself is reversed (quest-ledger).
+> Enforcement: agent-reviewed.
+
 ### Code documentation
 This Guild does not introduce a separate commenting policy — it applies
 the Code Style Guild's "no dead code" rule and general philosophy

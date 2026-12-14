@@ -31,7 +31,13 @@ optional" discipline as the Quest Brief above:
    data the Quest's stored schema accepts (formats, ranges, required
    fields); an input the schema refuses belongs in "Edge cases", saying
    it is refused. Why: a criterion whose own example can't be stored can
-   never pass (storva, `workout-history`).
+   never pass (storva, `workout-history`). A criterion that widens what
+   an earlier feature restricted lists each existing test assertion it
+   changes, by file and line, and says what stays asserted, so Sentinel
+   doesn't guess how far to loosen them (quest-ledger).
+   A Brief that adds a URL or query parameter states what an absent,
+   empty, unknown or repeated value does: the page never crashes, never
+   silently changes totals, and says what it ignored (quest-ledger).
 6. **Edge cases** — inputs, states, or conditions specific to this
    feature that Sentinel's tests (Testing/QA Guild) and Warden's review
    need to know about explicitly, rather than discovering them

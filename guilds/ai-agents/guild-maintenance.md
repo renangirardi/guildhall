@@ -26,6 +26,7 @@ longer lines). Blank lines count.
 | One entry in `guild-proposals/` or `process-gaps/` | 80 |
 | `docs/architecture.md` (Quest) | 300 |
 | `docs/integration-contract.md` | 200 |
+| `docs/integration-contract/<operation>.md` | 200 |
 | `docs/feature-backlog.md`, `docs/codemap.md`, `docs/conformance.md` | 150 each |
 
 The limits apply both in guildhall and inside every Quest that installs

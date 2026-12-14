@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.27** (2026-12-14) — "Size limits": `docs/integration-contract/<op>.md`,
+  200 lines. From quest-ledger.
 - **0.1.26** (2026-12-14) — `quest-progress-schema.md`: a `/quest-forge`
   paused before Herald's Checkpoint is removed from `features[]`;
   resuming records the baseline again. From storva.

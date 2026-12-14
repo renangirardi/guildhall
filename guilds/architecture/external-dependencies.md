@@ -90,6 +90,11 @@ feature-backlog.md` already uses:
   OpenAPI-style stub with no surrounding context does not satisfy this —
   the contract is meant to bootstrap a Quest Brief, not just describe an
   interface.
+- **Split when it reaches its size limit** — once
+  `docs/integration-contract.md` would pass its limit (AI/Agents Guild,
+  "Size limits"), each operation's entry moves to
+  `docs/integration-contract/<operation>.md` and the core file keeps one
+  pointer line per operation (quest-ledger).
 > Enforcement: automated (custom) — a scaffold-time script checks
 > `mocks/` and `docs/integration-contract.md` exist when Herald's intake
 > flagged an external dependency, the same shape as the "Folder

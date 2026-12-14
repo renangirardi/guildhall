@@ -112,6 +112,11 @@ preference.
 > a scaffold-time script; whether a chosen palette or scale is *good* is
 > not this Guild's concern.
 
+A display constant (a label, a placeholder) used by more than one
+component lives in the shared format module, never in one of the
+components, so sibling views don't import each other (quest-ledger).
+> Enforcement: agent-reviewed.
+
 ### Accessibility baseline (WCAG AA)
 Automated checks, run via `eslint-plugin-jsx-a11y` (layered on top of the
 Code Style Guild's `eslint-config-next`, which already bundles a basic
