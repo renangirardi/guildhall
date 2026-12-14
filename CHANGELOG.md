@@ -11,6 +11,19 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.46 / cli 0.11.1] - 2026-12-14
+
+storva proposals review, batch C.
+
+### Changed
+- **AI/Agents Guild** (`0.1.25` → `0.1.26`) — `quest-progress-schema.md`:
+  a `/quest-forge` paused before Herald's Checkpoint is removed from
+  `features[]` and its backlog entry goes back to `planned`; resuming
+  records the baseline again.
+- **`bin/cli.js`** (`package.json` `0.11.0` → `0.11.1`) — the index a
+  migration writes keeps only the first Guild name, also when the field
+  goes on after a comma or semicolon.
+
 ## [0.1.45] - 2026-12-14
 
 storva proposals review, batch B (seven proposals accepted, one reduced).
@@ -275,23 +288,3 @@ Fifth batch of storva's `guild-proposals.md` review (batch E).
   `.prettierignore` and `dependabot.yml`; Warden, Quartermaster and
   `/quest-ship` report `manually verified` / `unverified`.
 - **Archives** — entries `0.1.18` to `0.1.20` moved.
-
-## [0.1.29 / agentTemplatesVersion 0.1.9] - 2026-12-03
-
-Fourth batch of storva's `guild-proposals.md` review (batch D).
-
-### Added
-- **Testing/QA Guild** (`0.1.4` → `0.1.5`) — annex `test-techniques.md`;
-  "Known defects" in `regression.md` (`it.fails` only with recorded
-  developer acceptance, never for a regression); shared helpers in
-  `testing/`; alias resolution from `tsconfig.json` without naming the
-  plugin; axe matchers must work and type-check. Its changelog moved to
-  an annex.
-
-### Changed
-- **AI/Agents Guild** (`0.1.16` → `0.1.17`) — schema documents
-  `features[].note`.
-- **Architecture Guild** (`0.1.16` → `0.1.17`) — optional `/testing`.
-- **UX/Frontend Guild** — contrast is not checked by axe in jsdom.
-- **Templates** (`0.1.8` → `0.1.9`) — Sentinel, Warden and
-  `/quest-forge` apply "Known defects"; Sentinel reads the new annex.

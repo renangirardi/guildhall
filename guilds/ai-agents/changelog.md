@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.26** (2026-12-14) — `quest-progress-schema.md`: a `/quest-forge`
+  paused before Herald's Checkpoint is removed from `features[]`;
+  resuming records the baseline again. From storva.
 - **0.1.25** (2026-12-14) — new "How the two logs are stored":
   `guild-proposals/` and `process-gaps/` are folders, one file per entry,
   a `README.md` index and `archive/` (ADR 0012). New size limits.

@@ -325,10 +325,10 @@ function migrateLegacyLog(targetDir, log, today) {
     for (let n = 2; used.has(name); n++) name = `${base}-${n}.md`;
     used.add(name);
     fs.writeFileSync(path.join(logDir, name), body);
-    // The Guild name only: the field may go on with " — <section>", even
-    // across lines, which would be cut mid-phrase in the index.
+    // The first Guild name only: the field may go on with " — <section>",
+    // ", annex ..." or "; <other Guild>", even across lines.
     const guildField = (raw.match(/\*\*(?:Guild afetada|Affected Guild|Guild)\*\*:?\s*(.+)/i) || [])[1];
-    const guild = guildField && guildField.split(" — ")[0];
+    const guild = guildField && guildField.split(/ — |[,;]/)[0];
     indexLines.push(wrapListItem(`- [${title}](${name})${guild ? ` — ${guild.trim()}` : ""}`));
   }
   fs.writeFileSync(path.join(logDir, "README.md"), log.readme + indexLines.join("\n") + "\n");

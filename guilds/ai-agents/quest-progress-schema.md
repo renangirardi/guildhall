@@ -96,6 +96,12 @@ phase/feature/deploy involves, individually:
   characterization tests are approved; a
   test passing here and failing later is a regression (Testing/QA Guild,
   "Regression prevention").
+- **A `/quest-forge` paused before Herald's Checkpoint** (e.g. so an
+  upgrade can run) has no paused state: remove its `features[]` entry
+  and set its backlog entry back to `planned`. A draft Brief may stay in
+  `docs/features/`, marked as a draft at its top; Herald treats it as
+  input, not as approved. Resuming is a new `/quest-forge`, so the
+  baseline is recorded again before Herald (storva).
 - **`features[].characterization`** — optional `{ status, checkpoint }`,
   like a `steps` entry; only in an adopted project (Testing/QA Guild,
   "Characterizing untested code").
