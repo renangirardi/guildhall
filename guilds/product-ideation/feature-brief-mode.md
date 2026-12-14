@@ -27,7 +27,11 @@ optional" discipline as the Quest Brief above:
 5. **Acceptance criteria** — full, checkable, feature-level detail — see
    "Acceptance criteria must be verifiable" below, which applies at full
    strength here, unlike the general, app-level criteria Vision Mode
-   writes into the Quest Brief.
+   writes into the Quest Brief. Every concrete example in a criterion is
+   data the Quest's stored schema accepts (formats, ranges, required
+   fields); an input the schema refuses belongs in "Edge cases", saying
+   it is refused. Why: a criterion whose own example can't be stored can
+   never pass (storva, `workout-history`).
 6. **Edge cases** — inputs, states, or conditions specific to this
    feature that Sentinel's tests (Testing/QA Guild) and Warden's review
    need to know about explicitly, rather than discovering them
@@ -58,6 +62,14 @@ and every fix-cycle pass repeats it; a smaller feature costs less at
 each step and fails review less often (ADR 0010).
 > Enforcement: agent-reviewed — Herald asks before writing; the signals
 > are judgment, not a count a script could check.
+
+The same check runs when work is deferred into an existing `planned`
+backlog entry — from any Checkpoint or an upgrade: the agent that defers
+it re-checks that entry against the signals above and proposes the split
+in the same report, instead of leaving it to be found at the entry's own
+`/quest-forge`. Why: storva's `malformed-record-handling` grew past one
+Artificer pass through three separate deferrals no one re-checked.
+> Enforcement: agent-reviewed.
 
 ## Data and surfaces shared between features
 - When a feature touches a UI surface or data that another backlog entry

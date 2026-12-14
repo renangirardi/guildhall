@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/product-ideation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.17** (2026-12-14) — `feature-brief-mode.md`: examples in acceptance
+  criteria must be storable; re-check a backlog entry's size when work
+  is deferred into it. From storva.
 - **0.1.16** (2026-12-04) — Annex `feature-brief-mode.md`: "Feature
   size: one Artificer pass" — Herald proposes slices before writing a
   Brief that is too large (ADR 0010).

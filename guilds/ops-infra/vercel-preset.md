@@ -1,8 +1,8 @@
 # Ops/Infra Guild — Framework Preset
 
 > Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
-> scaffolding or deploying to Vercel (`vercel.json` and its
-> verification).
+> scaffolding or deploying to Vercel (`vercel.json`, its
+> verification, the Node major in `engines`).
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
@@ -47,3 +47,11 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   > Enforcement: agent-reviewed — a read-only inspection an agent
   > performs and reports on, not a CI script; Vercel exposes no
   > pre-deploy hook for this today.
+
+## Node major pinned in `engines`
+`package.json`'s `engines.node` pins the major (e.g. `"24.x"`), the same
+one CI uses and the Vercel project setting names. An open range such as
+`">=20"` lets Vercel pick its newest major, so production builds on a
+Node that CI never ran (storva: a build warning on Node 26.x).
+> Enforcement: agent-reviewed — Warden compares `engines.node` with the
+> CI workflow's `node-version`.

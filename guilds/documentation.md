@@ -43,7 +43,12 @@ the Ops/Infra Guild's own applicability line; no "Accessibility" section
 for a Quest with no UI, per the UX/Frontend Guild's own applicability
 line):
 1. **Title + one-line description** — what the Quest does, in one
-   sentence.
+   sentence. Below it, once the Quest has shipped, a short **What it
+   does** list: one line per user-visible capability live in the latest
+   deploy, added by Scribe at each `/quest-ship` for that deploy's
+   `featuresIncluded`. It links nothing out; the Feature Briefs hold
+   the detail. Why: after a few deploys, the one sentence no longer
+   tells a reader what they can actually do with the app (storva).
 2. **Quest Brief link** — a pointer to the Quest's own requirements
    document (e.g. `docs/quest-brief.md`), not a restatement of it. The
    Quest Brief is the source of truth for *what* was requested; the

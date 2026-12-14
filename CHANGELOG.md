@@ -11,6 +11,22 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.44] - 2026-12-14
+
+storva proposals review, batch A (six proposals accepted).
+
+### Changed
+- **Product/Ideation Guild** (`0.1.16` → `0.1.17`) — examples in
+  acceptance criteria must be data the schema accepts; deferring work
+  into a `planned` backlog entry re-checks its size.
+- **Monitoring Guild** (`0.1.8` → `0.1.9`) — "Incident response": save
+  logs first on short-retention plans; an empty log query is green only
+  if a known request appears in it.
+- **Documentation Guild** (`0.1.15` → `0.1.16`) — "README format": a
+  "What it does" list under the title, kept by Scribe.
+- **Ops/Infra Guild** (`0.1.12` → `0.1.13`) — pin the Node major in
+  `engines` on Vercel.
+
 ## [0.1.43 / agentTemplatesVersion 0.1.21 / cli 0.11.0] - 2026-12-14
 
 One file per proposal and process gap (ADR 0012, steps 2 to 4).

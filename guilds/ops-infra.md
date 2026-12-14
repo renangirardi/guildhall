@@ -23,7 +23,8 @@ an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
 - **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
-  "Framework Preset: vercel.json and first-deploy verification".
+  "Framework Preset: vercel.json and first-deploy verification", "Node
+  major pinned in `engines`".
 - **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, skipped jobs,
   the secret scan on PRs, Lighthouse on a Preview, no branch protection,
   no Vercel link yet, or committing directly to `main`. Sections:

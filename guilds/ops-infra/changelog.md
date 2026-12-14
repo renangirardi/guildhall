@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.13** (2026-12-14) — `vercel-preset.md`: new "Node major pinned in
+  `engines`". From storva.
 - **0.1.12** (2026-12-04) — `pipeline-cases.md`: the Lighthouse report
   goes to a folder that is not hidden, with the bypass secret removed;
   new "When branch protection is unavailable". From storva's upgrade.
