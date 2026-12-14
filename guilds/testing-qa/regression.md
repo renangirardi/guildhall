@@ -98,7 +98,9 @@ changed" as hygiene, and Warden confirms that no assertion changed.
 If CI blocks on coverage, Warden runs the coverage command once at the
 end of its review, reports the result in its block and deletes the
 generated `coverage/` folder, so the gate isn't first met after a push
-(quest-ledger).
+(quest-ledger). When a coverage run raises the committed thresholds
+(Ops/Infra Guild's ratchet), that change belongs to the agent whose run
+did it — usually Sentinel — and its block lists the new numbers.
 
 **Behaviour-preserving refactors.** When a Feature Brief says a refactor
 of a pure function changes no output, Sentinel proves it once with a

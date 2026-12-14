@@ -36,6 +36,8 @@ when its rule below applies):
 ```
 
 ## Rules for each section
+- **Every row within 100 characters** (`guildhall check`): a table row
+  can't wrap, so shorten the text — a module's details live in its code.
 - **Modules** — one row per module (a folder with one responsibility),
   in dependency order where practical: modules others depend on first.
   "Responsibility" is one line with no "and". "Depends on" lists other

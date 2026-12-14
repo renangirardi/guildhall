@@ -11,6 +11,21 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.49 / agentTemplatesVersion 0.1.22] - 2026-12-14
+
+quest-ledger review, batch C: four process gaps fixed.
+
+### Changed
+- **Documentation Guild** (`0.1.17` → `0.1.18`) — the ADR confirmation
+  line wraps at 100 characters.
+- **Architecture Guild** (`0.1.21` → `0.1.22`) — codemap rows within 100
+  characters.
+- **Testing/QA Guild** (`0.1.10` → `0.1.11`) — the agent whose coverage
+  run raises the thresholds reports it.
+- **`/quest-forge`** (`agentTemplatesVersion` `0.1.21` → `0.1.22`) — an
+  approved split proposal goes verbatim to the next Herald; `guildhall
+  check` runs after an ADR becomes `Accepted`.
+
 ## [0.1.48] - 2026-12-14
 
 quest-ledger proposals review, batch B (eight proposals accepted, one in
@@ -273,15 +288,3 @@ From storva's `/quest-adopt` upgrade (its PR #4).
 - **AI/Agents Guild** (`0.1.17` → `0.1.18`) — progress schema gains
   optional `foundation.origin` and `upgrades`.
 - **Archives** — entries `0.1.21` to `0.1.23` moved.
-
-## [cli 0.7.0] - 2026-12-03 (ADR 0009)
-
-### Changed
-- **`bin/cli.js`** (`package.json` `0.6.0` → `0.7.0`) — `update` selects
-  Guilds and agents by `questType`, removes retired agents and skills
-  (only names in the lock or a fixed list), creates missing living files
-  even at the same version, and ends with the size-check report. `init`
-  refuses a directory with a lock, and one where it would overwrite
-  files.
-- **Tests** — `test/cli.test.js` (`npm test`, `node:test`, no
-  dependencies); the README's release procedure runs it.

@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.22** (2026-12-14) — `codemap.md`: every row within 100 characters.
+  From quest-ledger.
 - **0.1.21** (2026-12-14) — `external-dependencies.md`: the integration
   contract splits into `docs/integration-contract/<operation>.md` at its
   size limit. From quest-ledger.

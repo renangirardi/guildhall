@@ -22,7 +22,9 @@ This skill's argument is a feature name or slug. Resolve it, in order:
    (Product/Ideation Guild, "Feature size: one Artificer pass"), present
    the slices and end the turn; write no `features[]` entry yet. On the
    developer's reply (approved, edited, or "keep it whole"), delegate to
-   Herald again with that answer; it acts as that Guild section says.
+   Herald again with that answer and the split proposal it approved,
+   verbatim — a fresh Herald has no memory of its own earlier report.
+   It acts as that Guild section says.
    The slice it writes becomes this run's feature and slug.
 
 ## Ending the turn
@@ -32,7 +34,9 @@ above is the same "present, then end the turn" pattern — but it now
 applies after each of the four agents (and after each pass through the
 fix-retry cycle), not once at the very end. When a Checkpoint is
 approved, any `Proposed` ADR that agent wrote becomes `Accepted` with
-its confirmation line (Documentation Guild, "ADR format").
+its confirmation line (Documentation Guild, "ADR format"); run
+`guildhall check .` on it afterwards — the line can push it over 100
+characters.
 Resuming mid-feature (e.g. if Artificer's implementation spans multiple sessions, or a Checkpoint
 is still pending) follows the same "Resuming" discipline `/quest-embark`
 uses: re-read `.quest-progress.json`, find this feature's entry, locate
