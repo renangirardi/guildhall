@@ -179,3 +179,56 @@ test("check fails on an agent file that declares no model", (t) => {
   assert.strictEqual(result.status, 1);
   assert.match(result.stdout, /FAIL \.claude\/agents\/custom\.md\n\s+no `model:` in frontmatter/);
 });
+
+function setModelOverrides(q, overrides) {
+  const manifest = JSON.parse(q.read(".claude/quest-manifest.json"));
+  manifest.modelOverrides = overrides;
+  q.write(".claude/quest-manifest.json", JSON.stringify(manifest));
+}
+
+test("update applies modelOverrides and keeps them across a template refresh", (t) => {
+  const q = quest(t);
+  q.run("init");
+  setModelOverrides(q, { artificer: "opus" });
+  let result = q.run("update");
+  assert.strictEqual(result.status, 0);
+  assert.match(result.stdout, /Model: artificer -> opus \(override\)/);
+  assert.match(q.read(".claude/agents/artificer.md"), /^model: opus$/m);
+  assert.match(q.read(".claude/agents/sentinel.md"), /^model: sonnet$/m);
+
+  q.editLock((lock) => (lock.agentTemplatesVersion = "0.0.0"));
+  result = q.run("update");
+  assert.strictEqual(result.status, 0);
+  assert.match(q.read(".claude/agents/artificer.md"), /^model: opus$/m);
+  const manifest = JSON.parse(q.read(".claude/quest-manifest.json"));
+  assert.deepStrictEqual(manifest.modelOverrides, { artificer: "opus" });
+  assert.strictEqual(q.run("check").status, 0);
+});
+
+test("update rejects invalid modelOverrides before changing anything", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.editLock((lock) => (lock.agentTemplatesVersion = "0.0.0"));
+  const before = q.read(LOCK);
+  for (const overrides of [{ nobody: "opus" }, { artificer: "opus\nevil: x" }, ["opus"]]) {
+    setModelOverrides(q, overrides);
+    const result = q.run("update");
+    assert.strictEqual(result.status, 1);
+    assert.match(result.stderr, /Fix \.claude\/quest-manifest\.json/);
+    assert.strictEqual(q.read(LOCK), before);
+  }
+  assert.match(q.read(".claude/agents/artificer.md"), /^model: sonnet$/m);
+});
+
+test("update restores the template model when an override is removed", (t) => {
+  const q = quest(t);
+  q.run("init");
+  setModelOverrides(q, { warden: "sonnet" });
+  q.run("update");
+  assert.match(q.read(".claude/agents/warden.md"), /^model: sonnet$/m);
+  setModelOverrides(q, {});
+  const result = q.run("update");
+  assert.strictEqual(result.status, 0);
+  assert.match(result.stdout, /Model: warden -> opus\n/);
+  assert.match(q.read(".claude/agents/warden.md"), /^model: opus$/m);
+});

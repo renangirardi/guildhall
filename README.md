@@ -18,7 +18,7 @@ Without a local checkout (e.g. in a Quest's CI), run a tagged version
 straight from GitHub — the repository must be readable from there:
 
 ```bash
-npx --yes github:renangirardi/guildhall#v0.9.0 check .
+npx --yes github:renangirardi/guildhall#v0.10.0 check .
 ```
 
 Every CLI version bump gets a matching `v<version>` git tag;
@@ -88,6 +88,19 @@ It installs whatever the current version ships for the Quest's type,
 removes agents and skills guildhall once installed and has retired (never
 your own), creates missing living files without touching existing ones,
 and prints the markdown check as a report.
+
+To run one guildhall agent on another model in this Quest only, don't
+edit its file — `update` overwrites it. Add an override to
+`.claude/quest-manifest.json` and run `update`, which keeps it from then on
+(remove it and run `update` again to go back to the template's model):
+
+```json
+"modelOverrides": { "artificer": "opus" }
+```
+
+`update` stops without changing anything if an override names an agent
+the Quest doesn't have or a value that isn't a model name or id. See
+`guilds/ai-agents.md`, "Agent model choice".
 
 Review proposals logged by agents across one or more Quests:
 

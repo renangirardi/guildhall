@@ -103,7 +103,10 @@ function writeLock(targetDir, lock) {
   fs.writeFileSync(lockPathOf(targetDir), JSON.stringify(lock, null, 2));
 }
 
-function installAgentsAndSkills(targetDir, agents) {
+// `modelOverrides` in a Quest's quest-manifest.json is the developer's, not
+// guildhall's: re-copying the manifest keeps it (AI/Agents Guild, "Agent
+// model choice"; ADR 0011).
+function installAgentsAndSkills(targetDir, agents, modelOverrides = {}) {
   const outClaudeDir = path.join(targetDir, ".claude");
   const outAgentsDir = path.join(outClaudeDir, "agents");
   fs.mkdirSync(outAgentsDir, { recursive: true });
@@ -111,7 +114,73 @@ function installAgentsAndSkills(targetDir, agents) {
     fs.copyFileSync(path.join(AGENTS_DIR, agent.file), path.join(outAgentsDir, agent.file));
   }
   copyDirRecursive(SKILLS_DIR, path.join(outClaudeDir, "skills"));
-  fs.copyFileSync(AGENT_MANIFEST_PATH, path.join(outClaudeDir, "quest-manifest.json"));
+  const questManifest = loadAgentManifest();
+  if (Object.keys(modelOverrides).length > 0) questManifest.modelOverrides = modelOverrides;
+  fs.writeFileSync(
+    path.join(outClaudeDir, "quest-manifest.json"),
+    JSON.stringify(questManifest, null, 2) + "\n"
+  );
+}
+
+// The YAML frontmatter block an agent file opens with; group 1 is its body.
+const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/;
+
+// A model name or id goes into YAML frontmatter, so only plain tokens
+// (`opus`, `claude-sonnet-5-5`, `opus[1m]`) are accepted.
+const MODEL_VALUE = /^[A-Za-z0-9][A-Za-z0-9._[\]-]*$/;
+
+// Reads and validates `modelOverrides` from an installed quest-manifest.json.
+// Returns { overrides, errors }; any error means nothing should be written.
+function readModelOverrides(targetDir, agents) {
+  const manifestPath = path.join(targetDir, ".claude", "quest-manifest.json");
+  if (!fs.existsSync(manifestPath)) return { overrides: {}, errors: [] };
+  let overrides;
+  try {
+    overrides = JSON.parse(fs.readFileSync(manifestPath, "utf-8")).modelOverrides;
+  } catch (err) {
+    return { overrides: {}, errors: [`.claude/quest-manifest.json is not valid JSON: ${err.message}`] };
+  }
+  if (overrides === undefined) return { overrides: {}, errors: [] };
+  if (typeof overrides !== "object" || overrides === null || Array.isArray(overrides)) {
+    return { overrides: {}, errors: ["modelOverrides must be an object of agent id -> model"] };
+  }
+  const agentIds = new Set(agents.map((a) => a.id));
+  const errors = [];
+  for (const [id, model] of Object.entries(overrides)) {
+    if (!agentIds.has(id)) errors.push(`modelOverrides.${id}: no such agent in this Quest`);
+    else if (typeof model !== "string" || !MODEL_VALUE.test(model)) {
+      errors.push(`modelOverrides.${id}: "${model}" is not a model name or id`);
+    }
+  }
+  return { overrides, errors };
+}
+
+function frontmatterModel(content) {
+  const frontmatter = content.match(FRONTMATTER);
+  const model = frontmatter && frontmatter[1].match(/^model:[ \t]*(\S+)/m);
+  return model ? model[1] : undefined;
+}
+
+// Sets `model:` in each guildhall agent's frontmatter to its override, or
+// back to the template's when the override was removed. Returns the
+// files changed, as { id, model }.
+function applyModelOverrides(targetDir, agents, overrides) {
+  const changed = [];
+  for (const agent of agents) {
+    const model =
+      overrides[agent.id] ??
+      frontmatterModel(fs.readFileSync(path.join(AGENTS_DIR, agent.file), "utf-8"));
+    const file = path.join(targetDir, ".claude", "agents", agent.file);
+    if (model === undefined || !fs.existsSync(file)) continue;
+    const content = fs.readFileSync(file, "utf-8");
+    const updated = content.replace(FRONTMATTER, (frontmatter) =>
+      frontmatter.replace(/^model:[^\r\n]*/m, `model: ${model}`)
+    );
+    if (updated === content) continue;
+    fs.writeFileSync(file, updated);
+    changed.push({ id: agent.id, model });
+  }
+  return changed;
 }
 
 // Everything `init` would overwrite. A guilds/<id>/ directory counts even
@@ -367,6 +436,12 @@ function cmdUpdate({ positional }) {
     console.error(`Unknown questType "${lock.questType}" in ${LOCK_FILE}. Fix it and run again.`);
     process.exit(1);
   }
+  const { overrides, errors } = readModelOverrides(targetDir, agents);
+  if (errors.length > 0) {
+    console.error("Fix .claude/quest-manifest.json and run again:");
+    errors.forEach((e) => console.error(`  - ${e}`));
+    process.exit(1);
+  }
 
   if (lock.cliVersion !== CLI_VERSION) {
     console.log(`CLI v${lock.cliVersion || "(unrecorded)"} -> v${CLI_VERSION}. Update the CI step to:`);
@@ -390,7 +465,7 @@ function cmdUpdate({ positional }) {
     console.log(`Updated ${guilds.length} guild(s) from v${lock.guildhallVersion} to v${manifest.version}.`);
   }
   if (agentsOutdated) {
-    installAgentsAndSkills(targetDir, agents);
+    installAgentsAndSkills(targetDir, agents, overrides);
     console.log(
       `Updated ${agents.length} agent(s) and ${listSkillDirs().length} skill(s) from v${lock.agentTemplatesVersion} to v${agentManifest.version}.`
     );
@@ -400,6 +475,11 @@ function cmdUpdate({ positional }) {
       `Already up to date (guilds v${manifest.version}, agent templates v${agentManifest.version}).`
     );
   }
+  // Applied on every run, so adding or removing an override takes effect
+  // on the next `update` even when nothing else is outdated.
+  applyModelOverrides(targetDir, agents, overrides).forEach(({ id, model }) =>
+    console.log(`Model: ${id} -> ${model}${overrides[id] ? " (override)" : ""}`)
+  );
 
   removeRetired(targetDir, lock, agents).forEach((rel) => console.log(`Removed retired ${rel}`));
   scaffoldLivingFiles(targetDir).forEach((rel) => console.log(`Created missing ${rel}`));
@@ -512,8 +592,7 @@ function listMarkdownFiles(rootDir, relDir = "") {
 
 // True when the file opens with YAML frontmatter holding a non-empty `model:`.
 function declaresModel(content) {
-  const frontmatter = content.match(/^---\r?\n([\s\S]*?)\r?\n---(\r?\n|$)/);
-  return frontmatter !== null && /^model:[ \t]*\S/m.test(frontmatter[1]);
+  return frontmatterModel(content) !== undefined;
 }
 
 function checkFile(rootDir, rel, { maxLines, requiresModel }) {
@@ -589,7 +668,8 @@ function main() {
           "    refuses to overwrite existing files",
           "  guildhall update [target-dir]",
           "    refreshes Guilds, agents and skills, removes retired ones,",
-          "    creates missing living files, and prints the markdown check",
+          "    creates missing living files, applies modelOverrides from",
+          "    .claude/quest-manifest.json, and prints the markdown check",
           "  guildhall review-proposals [quest-dir...]",
           "    prints guild-proposals.md and process-gaps.md from each Quest,",
           "    in separate sections",

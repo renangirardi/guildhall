@@ -11,6 +11,19 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.42 / agentTemplatesVersion 0.1.20] - 2026-12-14
+
+Per-Quest model override (ADR 0011, step 5).
+
+### Changed
+- **AI/Agents Guild** (`0.1.23` → `0.1.24`) — "Agent model choice": a
+  Quest overrides an agent's model in `.claude/quest-manifest.json`
+  (`modelOverrides`), never by editing the agent file.
+- **`bin/cli.js`** (`package.json` `0.9.0` → `0.10.0`) — `update` keeps
+  `modelOverrides` when it re-copies the manifest and, on every run, sets
+  each agent's `model:` to its override or back to the template's; it stops before writing anything if an
+  override names an agent the Quest lacks or isn't a model name or id.
+
 ## [0.1.41 / agentTemplatesVersion 0.1.20] - 2026-12-14
 
 Explicit model per agent (ADR 0011, steps 3 and 4).
@@ -264,25 +277,3 @@ Second batch of storva's `guild-proposals.md` review (batch B).
 - **Testing/QA Guild** — the e2e gap points to the offline check
   (cross-guild sync). No rule changed.
 - **`docs/spec.md`** — section 1 versions, not updated in 0.1.26.
-
-## [0.1.26 / agentTemplatesVersion 0.1.8] - 2026-12-02
-
-First batch of storva's `guild-proposals.md` review (batch A).
-
-### Changed
-- **Product/Ideation Guild** (`0.1.12` → `0.1.13`) — the core file no
-  longer says a Feature Brief has no Checkpoint (stale since ADR 0006).
-  Feature Brief Mode drafts bounded open calls with proposed defaults,
-  listed under "Open questions / assumptions" for its Checkpoint. New
-  rule "Amending an approved Quest Brief from a `/quest-forge`
-  Checkpoint": edited in place, with a note naming that Checkpoint and
-  the replaced wording; no ADR unless architectural.
-- **Documentation Guild** (`0.1.13` → `0.1.14`) — "ADR format": an
-  agent-written ADR starts `Proposed`; the orchestrating skill flips it
-  to `Accepted` with a confirmation line when its Checkpoint is
-  approved.
-- **AI/Agents Guild** (`0.1.15` → `0.1.16`) — "Per-agent Checkpoints"
-  points to that flip.
-- **Templates** (`0.1.7` → `0.1.8`) — `/quest-embark` and
-  `/quest-forge` checkpoint references apply the ADR flip; Scribe flags
-  an `Accepted` ADR with no confirmation line.

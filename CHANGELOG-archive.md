@@ -5,6 +5,28 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.26 / agentTemplatesVersion 0.1.8] - 2026-12-02
+
+First batch of storva's `guild-proposals.md` review (batch A).
+
+### Changed
+- **Product/Ideation Guild** (`0.1.12` → `0.1.13`) — the core file no
+  longer says a Feature Brief has no Checkpoint (stale since ADR 0006).
+  Feature Brief Mode drafts bounded open calls with proposed defaults,
+  listed under "Open questions / assumptions" for its Checkpoint. New
+  rule "Amending an approved Quest Brief from a `/quest-forge`
+  Checkpoint": edited in place, with a note naming that Checkpoint and
+  the replaced wording; no ADR unless architectural.
+- **Documentation Guild** (`0.1.13` → `0.1.14`) — "ADR format": an
+  agent-written ADR starts `Proposed`; the orchestrating skill flips it
+  to `Accepted` with a confirmation line when its Checkpoint is
+  approved.
+- **AI/Agents Guild** (`0.1.15` → `0.1.16`) — "Per-agent Checkpoints"
+  points to that flip.
+- **Templates** (`0.1.7` → `0.1.8`) — `/quest-embark` and
+  `/quest-forge` checkpoint references apply the ADR flip; Scribe flags
+  an `Accepted` ADR with no confirmation line.
+
 ## [0.1.25] - 2026-12-01
 
 ### Changed

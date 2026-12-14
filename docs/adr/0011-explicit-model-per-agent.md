@@ -1,7 +1,7 @@
 # ADR 0011: Explicit model per agent
 
 ## Status
-Accepted — in progress (step 2 of 7 done, 2026-12-14); not measured.
+Accepted — in progress (steps 2 to 5 done, 2026-12-14); not measured.
 
 Confirmed by the developer in conversation, 2026-12-14.
 
@@ -17,7 +17,8 @@ not lower tokens; it lowers what each token costs against the usage
 limit. The two are complementary.
 
 Claude Code already reads `model: opus | sonnet | haiku | inherit` from
-a subagent's frontmatter, so no CLI code is needed to apply a choice.
+a subagent's frontmatter, so applying a choice needs no CLI code; only
+keeping a Quest's own choice across `update` does.
 
 ## Decision
 Every agent declares its model explicitly; none inherits by accident.
@@ -37,10 +38,11 @@ Every agent declares its model explicitly; none inherits by accident.
 - **Guild rule** — AI/Agents Guild: every agent template declares
   `model:`, `automated (custom)` through `guildhall check`.
 - **Per-Quest override** — a developer may need a different model for
-  one agent in one Quest without `update` reverting it. The mechanism
-  (keep a local `model:` on `update`, or an override in
-  `.claude/quest-manifest.json`) is decided in step 5; it is the only
-  step that changes the CLI.
+  one agent in one Quest without `update` reverting it. It lives in
+  `.claude/quest-manifest.json`, `modelOverrides` (agent id → model);
+  `update` keeps it and, on every run, sets each agent's `model:` to its
+  override or back to the template's. Chosen over keeping a local `model:` edit because the override is
+  then visible in one place, and `update` can tell it from a stale file.
 - **Changing the table** — a role moves up a model when its output
   repeatedly fails Warden review or a Checkpoint for reasons of judgment,
   not of missing input; it moves down only with evidence of no loss.
