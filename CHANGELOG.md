@@ -11,9 +11,9 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
-## [0.1.43 / agentTemplatesVersion 0.1.21] - 2026-12-14
+## [0.1.43 / agentTemplatesVersion 0.1.21 / cli 0.11.0] - 2026-12-14
 
-One file per proposal and process gap (ADR 0012, steps 2 and 3).
+One file per proposal and process gap (ADR 0012, steps 2 to 4).
 
 ### Changed
 - **AI/Agents Guild** (`0.1.24` → `0.1.25`) — new "How the two logs are
@@ -25,6 +25,12 @@ One file per proposal and process gap (ADR 0012, steps 2 and 3).
 - **Agents and skills** (`agentTemplatesVersion` `0.1.20` → `0.1.21`) —
   Herald, Loremaster, Quartermaster and the three phase skills name the
   folders; the skills point to the folder's `README.md` for its rules.
+- **`bin/cli.js`** (`package.json` `0.10.0` → `0.11.0`) — `init` and
+  `update` create `guild-proposals/README.md` and `process-gaps/README.md`;
+  `update` migrates a single-file log into one file per `## ` entry plus
+  an index, moving `<log>-archive.md` to `archive/legacy.md`, and only
+  then removes the old files. `review-proposals` reads the folders (not
+  `archive/`) and flags the old format. `check`: index 200 lines, entry 80.
 
 ## [0.1.42 / agentTemplatesVersion 0.1.20] - 2026-12-14
 
@@ -275,21 +281,3 @@ Third batch of storva's `guild-proposals.md` review (batch C).
 ### Changed
 - **Security Guild** — "Input validation" points to the form rules
   (cross-guild sync). No rule changed.
-
-## [0.1.27] - 2026-12-03
-
-Second batch of storva's `guild-proposals.md` review (batch B).
-
-### Added
-- **Data Guild** — annex `client-side-persistence.md`: IndexedDB (Dexie)
-  default when there is no backend, append-only schema history, never
-  writing to a newer database, unreadable records, modeling, and
-  export/import backup. The core file is scoped to server databases.
-- **Architecture Guild** (`0.1.15` → `0.1.16`) — annex `offline-pwa.md`:
-  Serwist default, static offline routes, update prompt, offline
-  client-side navigation, the offline check, and a dated recipe.
-
-### Changed
-- **Testing/QA Guild** — the e2e gap points to the offline check
-  (cross-guild sync). No rule changed.
-- **`docs/spec.md`** — section 1 versions, not updated in 0.1.26.

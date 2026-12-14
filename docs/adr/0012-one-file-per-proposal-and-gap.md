@@ -1,7 +1,9 @@
 # ADR 0012: One file per proposal and per process gap
 
 ## Status
-Accepted — not yet implemented.
+Accepted — implemented 2026-12-14 (guildhallVersion 0.1.43,
+agentTemplatesVersion 0.1.21, CLI 0.11.0). guildhall's own logs and the
+spec still to migrate.
 
 Confirmed by the developer in conversation, 2026-12-14.
 

@@ -220,6 +220,144 @@ function removeRetired(targetDir, lock, agents) {
 
 // Living files: written once, when missing, by `init` and `update`; an
 // existing one is never touched. Returns the paths created.
+// guild-proposals/ and process-gaps/: one file per entry, a README.md index
+// of open entries, resolved entries in archive/ (AI/Agents Guild, "How the
+// two logs are stored"; ADR 0012). Each Quest owns its log once created —
+// init/update never rewrite an existing README.md or entry.
+const LOGS = [
+  {
+    dir: "guild-proposals",
+    noun: "proposal",
+    readme:
+      "# Guild proposals\n\n" +
+      "Candidate Guild rules found while building this Quest: a decision\n" +
+      "that would apply the same way to five unrelated Quests. Rules:\n" +
+      "`guilds/ai-agents/proposals-and-gaps.md`, \"How the two logs are\n" +
+      "stored\" and \"Logging a `guild-proposals/` entry\".\n\n" +
+      "- One file per entry, `YYYY-MM-DD-short-title.md`, at most 80 lines.\n" +
+      "- Add its line under \"Open entries\" in the same step.\n" +
+      "- Resolved entries move to `archive/` and leave the index.\n\n" +
+      "Entry format:\n\n" +
+      "    ## Proposal: <title>\n\n" +
+      "    **Guild**: <affected Guild>\n" +
+      "    **Context**: <what prompted it>\n" +
+      "    **Proposed rule**: <the rule itself>\n" +
+      "    **Evidence**: <Quest and date>\n" +
+      "    **Generalization test**: <why it applies to other Quests>\n" +
+      "    **Status**: open\n\n" +
+      "## Open entries\n\n" +
+      "Format: `- [Title](file.md) — <Guild> — <Quest, date>`\n\n",
+  },
+  {
+    dir: "process-gaps",
+    noun: "process gap",
+    readme:
+      "# Process gaps\n\n" +
+      "Real findings an agent concluded were not its scope to act on, or\n" +
+      "to propose as a Guild rule, right now. Rules:\n" +
+      "`guilds/ai-agents/proposals-and-gaps.md`, \"How the two logs are\n" +
+      "stored\" and \"Logging a `process-gaps/` entry\". No severity tag yet.\n\n" +
+      "- One file per entry, `YYYY-MM-DD-short-title.md`, at most 80 lines.\n" +
+      "- Add its line under \"Open entries\" in the same step.\n" +
+      "- Resolved entries move to `archive/` and leave the index.\n\n" +
+      "Entry format:\n\n" +
+      "    ## Entry: <short title>\n\n" +
+      "    - **Logged by**: <agent, step>\n" +
+      "    - **What was observed**: <the finding>\n" +
+      "    - **Why it wasn't escalated as a Guild proposal**: <reasoning>\n" +
+      "    - **Suggested next step**: <fix now, maintenance Quest, etc.>\n" +
+      "    - **Status**: logged, not yet reviewed.\n\n" +
+      "## Open entries\n\n" +
+      "Format: `- [Title](file.md) — <affected area> — <Quest, date>`\n\n",
+  },
+];
+
+// Kebab-case slug of a title, at most 50 chars, cut at a word boundary.
+function slugify(text) {
+  const slug = text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  const head = slug.slice(0, 51);
+  const cut = slug.length <= 50 ? slug : head.slice(0, head.lastIndexOf("-")) || head.slice(0, 50);
+  return cut || "entry";
+}
+
+// Wraps a markdown list item at spaces to MAX_LINE_WIDTH, continuation
+// lines indented two spaces; a link's "](target)" never contains a space,
+// so it is never split.
+function wrapListItem(text) {
+  const lines = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const next = line ? `${line} ${word}` : word;
+    if ([...next].length > MAX_LINE_WIDTH && line) {
+      lines.push(line);
+      line = `  ${word}`;
+    } else {
+      line = next;
+    }
+  }
+  return [...lines, line].join("\n");
+}
+
+// Splits a pre-0.11 single-file log into one file per "## " entry plus an
+// index, and moves its archive file to archive/legacy.md. Every new file is
+// written before the old ones are removed, so a failure loses nothing.
+function migrateLegacyLog(targetDir, log, today) {
+  const legacyPath = path.join(targetDir, `${log.dir}.md`);
+  const legacyArchivePath = path.join(targetDir, `${log.dir}-archive.md`);
+  const logDir = path.join(targetDir, log.dir);
+  const entries = fs.readFileSync(legacyPath, "utf-8").split(/^## /m).slice(1);
+
+  fs.mkdirSync(logDir, { recursive: true });
+  const indexLines = [];
+  const used = new Set();
+  for (const raw of entries) {
+    const body = `## ${raw.trim()}\n`;
+    const title = raw.split(/\r?\n/)[0].replace(/^(Proposal|Proposta|Entry):\s*/i, "").trim();
+    const date = (raw.match(/\b\d{4}-\d{2}-\d{2}\b/) || [today])[0];
+    const base = `${date}-${slugify(title)}`;
+    let name = `${base}.md`;
+    for (let n = 2; used.has(name); n++) name = `${base}-${n}.md`;
+    used.add(name);
+    fs.writeFileSync(path.join(logDir, name), body);
+    const guild = (raw.match(/\*\*(?:Guild afetada|Affected Guild|Guild)\*\*:?\s*(.+)/i) || [])[1];
+    indexLines.push(wrapListItem(`- [${title}](${name})${guild ? ` — ${guild.trim()}` : ""}`));
+  }
+  fs.writeFileSync(path.join(logDir, "README.md"), log.readme + indexLines.join("\n") + "\n");
+  if (fs.existsSync(legacyArchivePath)) {
+    fs.mkdirSync(path.join(logDir, "archive"), { recursive: true });
+    fs.copyFileSync(legacyArchivePath, path.join(logDir, "archive", "legacy.md"));
+    fs.rmSync(legacyArchivePath);
+  }
+  fs.rmSync(legacyPath);
+  return entries.length;
+}
+
+// Creates each log's folder and README.md if missing; migrates a legacy
+// single-file log when the folder doesn't exist yet.
+function scaffoldLogs(targetDir, created) {
+  const today = new Date().toISOString().slice(0, 10);
+  for (const log of LOGS) {
+    const logDir = path.join(targetDir, log.dir);
+    const legacyPath = path.join(targetDir, `${log.dir}.md`);
+    if (fs.existsSync(legacyPath) && !fs.existsSync(logDir)) {
+      const count = migrateLegacyLog(targetDir, log, today);
+      console.log(`Migrated ${count} ${log.noun}(s) from ${log.dir}.md to ${log.dir}/.`);
+    } else if (!fs.existsSync(path.join(logDir, "README.md"))) {
+      fs.mkdirSync(logDir, { recursive: true });
+      fs.writeFileSync(path.join(logDir, "README.md"), log.readme);
+      created.push(`${log.dir}/README.md`);
+    }
+    if (fs.existsSync(legacyPath) && fs.existsSync(logDir)) {
+      console.log(`Warning: both ${log.dir}.md and ${log.dir}/ exist; move ${log.dir}.md's entries by hand.`);
+    }
+  }
+}
+
 function scaffoldLivingFiles(targetDir) {
   const created = [];
   const create = (filePath, content) => {
@@ -227,50 +365,10 @@ function scaffoldLivingFiles(targetDir) {
     created.push(path.relative(targetDir, filePath).split(path.sep).join("/"));
   };
 
-  // Scaffold the proposal log if it doesn't exist yet.
-  const proposalsPath = path.join(targetDir, "guild-proposals.md");
-  if (!fs.existsSync(proposalsPath)) {
-    create(
-      proposalsPath,
-      "# Guild proposals\n\n" +
-        "Log improvement proposals discovered while building this Quest.\n" +
-        "See the master spec, section 6, for the entry format and review flow.\n"
-    );
-  }
-
-  // Scaffold the process-gaps log if it doesn't exist yet — same
-  // distribution pattern as guild-proposals.md above (written once at
-  // init, never overwritten by update once a Quest has its own entries).
-  // Distinct from guild-proposals.md: this file is for a real finding an
-  // agent judged out of its scope to act on or propose as a Guild rule
-  // right now, not a candidate rule itself — see guilds/ai-agents.md,
-  // "Logging a `process-gaps.md` entry."
-  const processGapsPath = path.join(targetDir, "process-gaps.md");
-  if (!fs.existsSync(processGapsPath)) {
-    create(
-      processGapsPath,
-      "# Process gaps\n\n" +
-        "Log a real finding an agent concluded was not its scope to act on\n" +
-        "or escalate as a guild-proposals.md entry right now. See\n" +
-        "guilds/ai-agents.md, \"Logging a `process-gaps.md` entry,\" for when\n" +
-        "to use this file instead of (or alongside) guild-proposals.md.\n\n" +
-        "No severity tag (e.g. incident vs. note) yet — left open until the\n" +
-        "mechanism has seen real use.\n\n" +
-        "Entry format:\n\n" +
-        "    ## Entry: <short title>\n" +
-        "    - **Logged by**: <agent, step>\n" +
-        "    - **What was observed**: <the finding>\n" +
-        "    - **Why it wasn't escalated as a Guild proposal**: <the agent's\n" +
-        "      reasoning for not logging this as a rule proposal>\n" +
-        "    - **Suggested next step**: <what the agent recommends, if it has\n" +
-        "      an opinion — fix now, spin off a maintenance Quest, escalate as\n" +
-        "      a formal incident, etc.>\n" +
-        "    - **Status**: logged, not yet reviewed.\n"
-    );
-  }
+  scaffoldLogs(targetDir, created);
 
   // Scaffold the feature backlog and the Feature Brief directory —
-  // same distribution pattern as guild-proposals.md and process-gaps.md
+  // same distribution pattern as guild-proposals/ and process-gaps/
   // above (written once at init, never overwritten by update once a
   // Quest has its own content): docs/feature-backlog.md and
   // docs/features/ become living Quest documents the moment
@@ -499,17 +597,25 @@ function cmdUpdate({ positional }) {
   runCheck(targetDir);
 }
 
-function scanEntryFile(targets, filename) {
-  // Shared scan for both guild-proposals.md and process-gaps.md: each
-  // Quest directory's file, split into "## "-delimited entries.
+// Open entries of one log across Quest directories: every .md in the log's
+// folder except README.md, in name (date) order; archive/ is skipped.
+function scanLog(targets, log) {
   const results = [];
   let total = 0;
   for (const dir of targets) {
-    const filePath = path.join(path.resolve(dir), filename);
-    if (!fs.existsSync(filePath)) continue;
-    const content = fs.readFileSync(filePath, "utf-8");
-    const entries = content.split(/^## /m).slice(1);
-    if (entries.length === 0) continue;
+    const root = path.resolve(dir);
+    if (fs.existsSync(path.join(root, `${log.dir}.md`))) {
+      console.log(`\n${dir}: ${log.dir}.md is the pre-0.11 format; run "update" to migrate it.`);
+    }
+    const logDir = path.join(root, log.dir);
+    if (!fs.existsSync(logDir)) continue;
+    const files = fs
+      .readdirSync(logDir, { withFileTypes: true })
+      .filter((f) => f.isFile() && f.name.endsWith(".md") && f.name !== "README.md")
+      .map((f) => f.name)
+      .sort();
+    if (files.length === 0) continue;
+    const entries = files.map((f) => ({ file: f, body: fs.readFileSync(path.join(logDir, f), "utf-8") }));
     results.push({ dir, entries });
     total += entries.length;
   }
@@ -517,44 +623,30 @@ function scanEntryFile(targets, filename) {
 }
 
 function cmdReviewProposals({ positional }) {
-  // Scans one or more Quest directories (positional args) for
-  // guild-proposals.md and process-gaps.md, printing each in its own,
-  // clearly labeled section. The two are reviewed separately on purpose:
-  // a guild-proposals.md entry is a candidate Guild rule with an
-  // accept/reject/defer decision (master spec, section 6); a
-  // process-gaps.md entry is a real finding an agent judged out of its
-  // scope to act on or propose right now — there's no rule to accept or
-  // reject, only a decision on whether/how to follow up (see
-  // guilds/ai-agents.md, "Logging a `process-gaps.md` entry"). Neither
-  // this command nor `init`/`update` ever writes to /guilds — promotion
-  // into a guild file stays manual either way.
+  // Prints the open entries of guild-proposals/ and process-gaps/ from one
+  // or more Quest directories, each log in its own section. They are
+  // reviewed separately on purpose: a proposal is a candidate Guild rule
+  // to accept, reject or defer (master spec, section 6); a process gap
+  // has no rule to accept, only a decision on whether to follow up
+  // (AI/Agents Guild, "Logging a `process-gaps/` entry"). Nothing here
+  // writes to /guilds — promotion into a Guild stays manual.
   const targets = positional.length > 0 ? positional : ["."];
-
-  console.log("=== Guild proposals ===");
-  const proposals = scanEntryFile(targets, "guild-proposals.md");
-  for (const { dir, entries } of proposals.results) {
-    console.log(`\n${dir} (${entries.length} proposal(s)):`);
-    entries.forEach((entry) => console.log(`## ${entry.trim()}\n`));
-  }
-  if (proposals.total === 0) {
-    console.log("No guild proposals found.");
-  }
-
-  console.log("\n=== Process gaps ===");
-  const gaps = scanEntryFile(targets, "process-gaps.md");
-  for (const { dir, entries } of gaps.results) {
-    console.log(`\n${dir} (${entries.length} process gap(s)):`);
-    entries.forEach((entry) => console.log(`## ${entry.trim()}\n`));
-  }
-  if (gaps.total === 0) {
-    console.log("No process gaps found.");
-  }
+  LOGS.forEach((log, i) => {
+    const title = log.readme.split("\n")[0].replace(/^# /, "");
+    console.log(`${i > 0 ? "\n" : ""}=== ${title} ===`);
+    const { results, total } = scanLog(targets, log);
+    for (const { dir, entries } of results) {
+      console.log(`\n${dir} (${entries.length} ${log.noun}(s)):`);
+      entries.forEach(({ file, body }) => console.log(`[${log.dir}/${file}]\n${body.trim()}\n`));
+    }
+    if (total === 0) console.log(`No ${log.noun}s found.`);
+  });
 }
 
 // AI/Agents Guild, "Size limits for agent-read markdown". Paths are
 // relative to the checked directory, so the same table covers guildhall
 // itself (templates/claude/...) and an installed Quest (.claude/...).
-// Markdown files that match no pattern — archives, READMEs — are unchecked.
+// Markdown files that match no pattern (archives, most READMEs) are unchecked.
 // `requiresModel`: AI/Agents Guild, "Agent model choice" (ADR 0011).
 const MARKDOWN_RULES = [
   { pattern: /^docs\/spec\.md$/, maxLines: 400 },
@@ -569,7 +661,8 @@ const MARKDOWN_RULES = [
   { pattern: /^(templates\/claude|\.claude)\/skills\/[^/]+\/references\/[^/]+\.md$/, maxLines: 200 },
   { pattern: /^docs\/adr\/[^/]+\.md$/, maxLines: 80 },
   { pattern: /^CHANGELOG\.md$/, maxLines: 300 },
-  { pattern: /^(guild-proposals|process-gaps)\.md$/, maxLines: 200 },
+  { pattern: /^(guild-proposals|process-gaps)\/README\.md$/, maxLines: 200 },
+  { pattern: /^(guild-proposals|process-gaps)\/[^/]+\.md$/, maxLines: 80 }, // one entry
   { pattern: /^docs\/architecture\.md$/, maxLines: 300 },
   { pattern: /^docs\/integration-contract\.md$/, maxLines: 200 },
   { pattern: /^docs\/(feature-backlog|codemap|conformance)\.md$/, maxLines: 150 },
@@ -663,15 +756,16 @@ function main() {
           "    installs Guild docs (guilds/) and the agent-orchestration",
           "    templates (.claude/agents/, .claude/skills/ — quest-embark,",
           "    quest-forge, quest-ship — .claude/quest-manifest.json), and",
-          "    scaffolds guild-proposals.md, process-gaps.md,",
+          "    scaffolds guild-proposals/, process-gaps/,",
           "    docs/feature-backlog.md, docs/codemap.md and docs/features/;",
           "    refuses to overwrite existing files",
           "  guildhall update [target-dir]",
           "    refreshes Guilds, agents and skills, removes retired ones,",
-          "    creates missing living files, applies modelOverrides from",
+          "    creates missing living files, migrates single-file logs to",
+          "    folders, applies modelOverrides from",
           "    .claude/quest-manifest.json, and prints the markdown check",
           "  guildhall review-proposals [quest-dir...]",
-          "    prints guild-proposals.md and process-gaps.md from each Quest,",
+          "    prints open guild-proposals/ and process-gaps/ entries per Quest,",
           "    in separate sections",
           "  guildhall check [dir]",
           "    fails if any agent-read markdown file exceeds its size limit",

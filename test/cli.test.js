@@ -91,13 +91,13 @@ test("update creates missing living files at the same version, keeping others", 
   const q = quest(t);
   q.run("init");
   fs.rmSync(path.join(q.dir, "docs/codemap.md"));
-  q.write("process-gaps.md", "my gaps");
+  q.write("process-gaps/README.md", "my gaps");
   const result = q.run("update");
   assert.strictEqual(result.status, 0);
   assert.match(result.stdout, /Already up to date/);
   assert.match(result.stdout, /Created missing docs.codemap\.md/);
   assert.ok(q.has("docs/codemap.md"));
-  assert.strictEqual(q.read("process-gaps.md"), "my gaps");
+  assert.strictEqual(q.read("process-gaps/README.md"), "my gaps");
 });
 
 test("update installs agents and Guilds added since init", (t) => {
@@ -231,4 +231,59 @@ test("update restores the template model when an override is removed", (t) => {
   assert.strictEqual(result.status, 0);
   assert.match(result.stdout, /Model: warden -> opus\n/);
   assert.match(q.read(".claude/agents/warden.md"), /^model: opus$/m);
+});
+
+test("init scaffolds both logs as folders with an index", (t) => {
+  const q = quest(t);
+  q.run("init");
+  assert.match(q.read("guild-proposals/README.md"), /## Open entries/);
+  assert.match(q.read("process-gaps/README.md"), /## Open entries/);
+  assert.ok(!q.has("guild-proposals.md"));
+});
+
+test("update migrates a single-file log without losing entries", (t) => {
+  const q = quest(t);
+  q.run("init");
+  fs.rmSync(path.join(q.dir, "guild-proposals"), { recursive: true });
+  const first = "## Proposal: Ship it fast\n\n**Guild afetada**: Ops/Infra\n**Evidence**: storva, 2026-12-02\n";
+  const second = "## Proposal: Ship it fast\n\n**Guild**: Security\nNo date here.\n";
+  q.write("guild-proposals.md", `# Guild proposals\n\nIntro.\n\n${first}\n${second}`);
+  q.write("guild-proposals-archive.md", "# Archive\n\n## Old one\n");
+
+  const result = q.run("update");
+  assert.strictEqual(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Migrated 2 proposal\(s\)/);
+  assert.ok(!q.has("guild-proposals.md"));
+  assert.ok(!q.has("guild-proposals-archive.md"));
+  assert.strictEqual(q.read("guild-proposals/archive/legacy.md"), "# Archive\n\n## Old one\n");
+  assert.strictEqual(q.read("guild-proposals/2026-12-02-ship-it-fast.md"), first);
+  const today = new Date().toISOString().slice(0, 10);
+  assert.strictEqual(q.read(`guild-proposals/${today}-ship-it-fast.md`), second);
+  const index = q.read("guild-proposals/README.md");
+  assert.match(index, /- \[Ship it fast\]\(2026-12-02-ship-it-fast\.md\) — Ops\/Infra/);
+  assert.match(index, /- \[Ship it fast\]\(\d{4}-\d{2}-\d{2}-ship-it-fast\.md\) — Security/);
+
+  const review = q.run("review-proposals");
+  assert.match(review.stdout, /2 proposal\(s\)/);
+  assert.match(review.stdout, /No process gaps found\./);
+});
+
+test("update leaves a single-file log alone when the folder already exists", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write("process-gaps.md", "## Entry: kept\n");
+  const result = q.run("update");
+  assert.match(result.stdout, /both process-gaps\.md and process-gaps\/ exist/);
+  assert.strictEqual(q.read("process-gaps.md"), "## Entry: kept\n");
+});
+
+test("check limits one log entry to 80 lines", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.write("guild-proposals/2026-12-14-long.md", "x\n".repeat(81));
+  q.write("guild-proposals/archive/2026-12-01-old.md", "x\n".repeat(500));
+  const result = q.run("check");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stdout, /FAIL guild-proposals\/2026-12-14-long\.md/);
+  assert.doesNotMatch(result.stdout, /archive/);
 });
