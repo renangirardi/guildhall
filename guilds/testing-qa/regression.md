@@ -67,10 +67,14 @@ Evidence: ADR 0009.
 > to untested existing code with no characterization test.
 
 ## Reporting at the Checkpoint
-Before their Checkpoints, Artificer and Sentinel run every command the
-Quest's CI blocks on — lint, type check, tests, build and
-`guildhall check .` — not only the suite, and the block says so. Why:
-storva's CI went red on a 101-character line no local step had run.
+Before its Checkpoint, every agent that edited files (Artificer and
+Sentinel, in any mode) runs every local command the Quest's CI blocks on
+(Ops/Infra Guild, "What blocks a deploy": lint, format check, type check,
+tests, module boundaries, `guildhall check .`), not only the suite, and
+lists each with its exit status under "CI checks". One repo script that
+runs them all (e.g. `npm run check:ci`) keeps the list in step with CI.
+Why: storva's CI went red on a 101-character line no local step had run,
+and three later features each lost a fix cycle to a command left out.
 
 Every Checkpoint from Artificer on opens with one block:
 
@@ -80,20 +84,38 @@ Every Checkpoint from Artificer on opens with one block:
 - New tests failing: none
 - Already failing: none
 - Known defects (`it.fails`): none
+- CI checks: lint 0, format:check 0, typecheck 0, lint:deps 0, guildhall check . 0
 - Existing tests changed: `lib/price.test.ts > rounds half up` —
   Feature Brief "Rounding", line 3: totals now round half-even
 - Impact list reviewed: `lib/pricing/`, `lib/cart/` (depends on pricing)
 ```
 
-A Checkpoint whose block shows a regression, or an existing-test change
-without a justifying Brief line, cannot be approved, not even by explicit
-acceptance: the code is fixed, or the developer changes the Feature Brief
-and the test changes with that line as its justification (rule 3).
+A Checkpoint whose block shows a regression, a CI-blocking command
+missing or failing, or an existing-test change without a justifying
+Brief line, cannot be approved, not even by explicit acceptance: the
+code is fixed, or the developer changes the Feature Brief and the test
+changes with that line as its justification (rule 3).
 
-**Hygiene-only edits** to existing tests — setup or teardown, or moving
-a local helper into a shared `testing/` module — need no Brief line.
-They go in their own `test:` commit, are listed under "Existing tests
-changed" as hygiene, and Warden confirms that no assertion changed.
+**Authorising by subject.** When a feature removes or replaces a
+behaviour, its Brief may authorise test changes by subject instead of a
+closed list of files: "tests whose subject is X" (deleted) and "tests
+that used X only as an example input" (retargeted, assertions kept; the
+helpers, keys and constants that pointed at X are renamed, Code Style
+Guild, "Naming conventions"). The block lists every file and test
+actually changed. Warden checks both ways: each change fits an
+authorised subject or line, and each Brief line that names a test
+matches a change that happened (storva).
+
+**Hygiene-only edits** to existing tests — setup or teardown, moving a
+local helper into a shared `testing/` module, or a flush of pending work
+before an assertion (`await act(async () => {})`, or a wait on a
+concrete settled signal) — need no Brief line, as long as no assertion
+changes. They go in their own `test:` commit, are listed under "Existing
+tests changed" as hygiene, and Warden confirms that no assertion changed.
+With React Testing Library, a test that asserts on an effect's cleanup
+after an unmount or a `waitFor` flushes first: `waitFor` and `findBy*`
+resolve on a DOM change, before React runs passive effects (storva, a
+failure about 1 run in 25).
 
 If CI blocks on coverage, Warden runs the coverage command once at the
 end of its review, reports the result in its block and deletes the

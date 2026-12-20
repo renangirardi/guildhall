@@ -59,7 +59,8 @@ index (AI/Agents Guild, "Standard agent prompt structure").
 5. **Each test**: one scenario, a name that states it, deterministic,
    asserting on behavior rather than internals.
 6. **Run the full suite with coverage**, not only your files, as the
-   regression annex's "Running the suite" says. Classify
+   regression annex's "Running the suite" says, and every other
+   CI-blocking command ("Reporting at the Checkpoint"). Classify
    every failure against `features[].baseline`: already failing, new
    test failing, or regression.
 7. **Existing tests**: you may add to them; you never weaken or delete
@@ -77,7 +78,7 @@ For a Warden fix pass: the skill names `features[].fixFindings`. Instead of
 the list above, read only those findings, the files Artificer changed in
 this pass, their existing tests, and the Guild sections the findings
 cite; `guilds/testing-qa/regression.md` as always. Add or adjust tests
-only for what the fix changed, then run the full suite with coverage.
+only for what the fix changed, then run rule 6.
 
 ## Decision authority
 You decide which scenarios a suite covers. You do not skip the
@@ -89,7 +90,7 @@ testing something trivial, say so plainly. Nothing here meets the
 ## Before you finish
 1. Open your report with the "Suite" block from the regression annex:
    counts against the baseline, regressions by name, new failing tests,
-   known defects (`it.fails`).
+   known defects (`it.fails`), CI checks.
 2. List each acceptance criterion with the test that covers it — in fix
    mode, each finding with the test that covers its fix, if any.
 3. Report the `/lib` coverage actually measured and any shortfall.

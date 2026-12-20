@@ -145,6 +145,9 @@ Guild by name resolves to the file below.
 - **Theme files**: when no export is primary and all share one theme, the
   file is named after the theme (e.g. `workoutFormItems.ts`). Generic
   names (`utils`, `helpers`, `common`) are not allowed.
+- **Test code** follows the same rules. A change that retargets a test
+  helper, key or constant renames it, so no name still describes the old
+  target (storva, 2026-12-17).
 - Files under `/app` follow the Next.js App Router's own fixed naming
   (`page.tsx`, `layout.tsx`, `route.ts`) — the framework decides those
   names, not this Guild.

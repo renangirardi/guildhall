@@ -5,6 +5,16 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.32] - 2026-12-03
+
+### Added
+- **Code Style Guild** — annex `violation-baseline.md` (ADR 0009): existing
+  violations are recorded once, at `/quest-adopt`; only new ones block.
+  No own changelog; this is the record.
+- **AI/Agents Guild** (`0.1.17` → `0.1.18`) — progress schema gains
+  optional `foundation.origin` and `upgrades`.
+- **Archives** — entries `0.1.21` to `0.1.23` moved.
+
 ## [cli 0.7.0] - 2026-12-03 (ADR 0009)
 
 ### Changed

@@ -43,12 +43,19 @@ Outside `/quest-adopt`, no command that adds an entry is run.
 
 ## What the tools do not see
 ESLint counts violations per file and rule. A file already listed can grow
-with no error, and one long function can replace another. So a feature
-that touches a listed file:
-- reports the file's line count, and its longest function, before and
-  after, at Artificer's Checkpoint;
+with no error, and one long function can replace another. So every agent
+that edits a listed file (Sentinel's test edits included):
+- reports the file's counted lines, and its longest function, before and
+  after, at its own Checkpoint, measured as below;
 - increases neither. New code goes to a new module (Architecture Guild,
   "Codebase map and module granularity").
+
+To measure, feed `git show <base>:<file>`, then the file itself, to
+`npx eslint --stdin --stdin-filename <file> -f json --rule '<json>'`, where
+`<json>` sets `max-lines` and `max-lines-per-function` to `max: 1` with the
+config's own skip options. The largest "(N)" each rule reports is the
+count. Why: a listed file grew in four storva features with every check
+green, and each cost a fix cycle at Warden's review.
 
 Moving a listed file drops its entry: the new path fails. Split it then,
 or ask the developer before moving it.

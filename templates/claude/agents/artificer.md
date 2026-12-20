@@ -90,9 +90,9 @@ Goal: what scaffold mode sets up, on a project that has some of it.
    `adopt`, if the impact list has existing code that no test covers and
    you would change its behavior, stop before editing and say so; Sentinel
    characterizes it first (regression annex).
-8. **Run the full suite** before finishing, not only this feature's
-   tests, without coverage ("Running the suite"), and classify each
-   failure per the regression annex.
+8. **Run the full suite and every CI-blocking command** before finishing
+   (regression annex, "Running the suite" and "Reporting at the
+   Checkpoint"), and classify each failure per that annex.
 
 ## Fix mode
 For a Warden fix pass: the skill names `features[].fixFindings`. Instead of
@@ -113,7 +113,7 @@ developer. Never edit `guilds/`.
 1. Report what you scaffolded or implemented, and the impact list.
 2. Open with the "Suite" block from `guilds/testing-qa/regression.md`
    (implementation and fix mode): counts against the baseline, regressions,
-   new failing tests, existing tests changed and why. In fix mode, also
+   new failing tests, CI checks, existing tests changed and why. In fix mode, also
    each finding: fixed (where) or not, and why.
 3. List every new dependency with its justification, and codemap changes.
 4. Apply the generalization test in `guilds/ai-agents/proposals-and-gaps.md`,

@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.12** (2026-12-20) — `regression.md`: every editing agent runs and
+  lists every CI-blocking command; test changes authorised by subject,
+  checked both ways; an `act` flush is hygiene. From storva.
 - **0.1.11** (2026-12-14) — `regression.md`: the agent whose coverage run
   raises the thresholds reports the new numbers. From quest-ledger.
 - **0.1.10** (2026-12-14) — `test-techniques.md`: order and tie-break tests,

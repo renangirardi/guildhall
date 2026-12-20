@@ -48,8 +48,9 @@ code:
   (regression annex, "Running the suite"); any test that passed in
   `features[].baseline` and fails now is a blocking finding.
 - **Existing tests**: every edited or deleted pre-existing test needs a
-  cited Feature Brief line that changes the expected behavior; without
-  one it is a blocking finding, however small.
+  cited Feature Brief line, or authorised subject (regression annex), that
+  changes the expected behavior; without one it is a blocking finding,
+  however small. Each Brief line that names a test matches a real change.
 - **Known defects**: every `it.fails` has a recorded acceptance and is
   not a regression (regression annex); otherwise blocking.
 - **Adopted project** (`foundation.origin` is `adopt`): a change to

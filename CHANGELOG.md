@@ -11,6 +11,25 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.50 / agentTemplatesVersion 0.1.23] - 2026-12-20
+
+storva proposals, batch A (Testing/QA and Code Style).
+
+### Changed
+- **Testing/QA Guild** (`0.1.11` → `0.1.12`) — every agent that edited
+  files runs every CI-blocking command before its Checkpoint and lists
+  each exit status under "CI checks"; a missing or failing one blocks
+  approval. A Brief may authorise test changes by subject; Warden checks
+  both directions. A flush of pending React work that changes no
+  assertion is hygiene.
+- **Code Style Guild** — the naming rules cover test code: a retargeted
+  helper, key or constant is renamed. `violation-baseline.md`: every
+  editing agent reports a listed file's counted lines and longest
+  function, measured with a stated `eslint --stdin` command.
+- **Artificer, Sentinel, Warden** (`agentTemplatesVersion` `0.1.22` →
+  `0.1.23`) — run and report the CI checks; Warden checks test changes
+  by subject and in both directions.
+
 ## [0.1.49 / agentTemplatesVersion 0.1.22] - 2026-12-14
 
 quest-ledger review, batch C: four process gaps fixed.
@@ -278,13 +297,3 @@ From storva's `/quest-adopt` upgrade (its PR #4).
   **`/quest-forge`** and **`/quest-ship`** stop on an unfinished upgrade.
 - **`bin/cli.js`** (still `0.7.0`) — `check` covers
   `docs/conformance.md` (150 lines).
-
-## [0.1.32] - 2026-12-03
-
-### Added
-- **Code Style Guild** — annex `violation-baseline.md` (ADR 0009): existing
-  violations are recorded once, at `/quest-adopt`; only new ones block.
-  No own changelog; this is the record.
-- **AI/Agents Guild** (`0.1.17` → `0.1.18`) — progress schema gains
-  optional `foundation.origin` and `upgrades`.
-- **Archives** — entries `0.1.21` to `0.1.23` moved.
