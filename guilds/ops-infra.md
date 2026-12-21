@@ -158,7 +158,8 @@ the skills enforce the rest at each Checkpoint.
   deployment, with production variables and its own URL, that is not
   live yet. Setup: annex `vercel-preset.md` (ADR 0013).
 - **Production** — changes only at `/quest-ship`: Quartermaster verifies
-  the staged deployment and promotes it (ADR 0014). A host with no staged
+  the staged deployment and promotes it (ADR 0014), for new features or
+  any other app change (Dependabot, fixes). A host with no staged
   deployments: annex `pipeline-cases.md`.
 - **Preview** — every pull request gets an automatic preview deployment
   via Vercel's GitHub integration, with its own URL, at no extra

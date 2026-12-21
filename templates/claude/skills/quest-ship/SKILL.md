@@ -42,26 +42,28 @@ Same three-file expectation as the other two skills, for the
    (`/quest-adopt` if the project already has code) first; same if the
    last `upgrades` entry isn't `done` — there is nothing to ship without an approved Brief and
    architecture.
-2. Compute the set of **shippable features**: every entry in `features`
-   with `status: done` whose `slug` does not already appear in any
-   prior `deploys[].featuresIncluded` array. This is the "what's new
-   since the last deploy" set this skill's Checkpoint reviews.
-3. If that set is empty — every `done` feature has already shipped, and
-   nothing new is ready — say so plainly and stop. Do not deploy just
-   because the skill was invoked; `/quest-ship` publishes what's ready,
-   not "runs regardless." (A Quest with zero prior deploys and at least
-   one `done` feature always has a non-empty set the first time this
-   runs.)
+2. Compute what's new since the last deploy:
+   - **Shippable features**: every `features` entry with `status: done`
+     whose `slug` is in no prior `deploys[].featuresIncluded`.
+   - **Other app changes**: commits on `main` since the live commit (the
+     last `deploys[].commit`; for an older entry without one, the commit
+     production serves, else first-parent commits since its `deployedAt`)
+     that touch anything but Markdown docs, `guilds/`, `.claude/`,
+     `.guildhall-lock.json`, `guild-proposals/` and `process-gaps/` —
+     e.g. Dependabot updates, fixes, config. Merging no longer deploys
+     (ADR 0013), so these reach production only through a ship.
+3. If both are empty, say so plainly and stop: name any docs-only commits
+   that stay unpublished because they don't change the app. Never deploy
+   just because the skill was invoked.
 
 ## Step-by-step orchestration
 
 **Checkpoint (scope) — pre-deploy review.** Present the
 shippable-features set computed above (each feature's slug and a
 one-line summary from its `docs/features/<slug>.md` "Context" section),
-any Warden findings still open against them (re-read from the relevant
-`/quest-forge` session if not already durable — the same "don't assume
-the developer already saw this" discipline the retired `/quest-flow`
-skill's Checkpoints used), and the blocking-CI status (including any
+the other app changes (one line per commit or PR),
+any Warden findings still open against them (re-read them; don't assume
+the developer saw them), and the blocking-CI status (including any
 `manually verified` or `unverified` item). Record this
 run's pending deploy state (the shippable-features set) somewhere
 durable before ending your turn — do not hold it only in conversation
@@ -78,16 +80,15 @@ does anything, so mid-flow state has somewhere to live:
     "quartermaster": { "status": "pending", "checkpoint": "pending" },
     "scribe": { "status": "pending", "checkpoint": "pending" }
   },
+  "commit": null,
   "featuresIncluded": ["<slug>", "..."]
 }
 ```
 (`deployedAt` fills in once the deployment goes live — see
 "Recording the deploy" below.) If they want to exclude a feature or
 request changes, route back through `/quest-forge` for that feature
-(which now runs its own fix-retry cycle with a Checkpoint after every
-step, not an unattended loop — AI/Agents Guild, "Per-agent Checkpoints")
-and re-present a revised scope Checkpoint — never silently shrink or
-grow the feature set without the developer seeing the updated list.
+(its own fix cycle, a Checkpoint per step) and re-present a revised
+scope Checkpoint — never shrink or grow the set without showing it.
 Never infer approval from silence or from the developer moving on to a
 different topic. This scope Checkpoint's own `checkpoint` field — the
 top-level one on the `deploys` entry, not either agent's `steps` entry —
@@ -153,7 +154,8 @@ ship's docs PR, production unchanged; then `/quest-forge <next>`).
 By the time this section applies, the `deploys` entry already exists
 (created at the scope Checkpoint above) with both `steps` entries now
 `{ "status": "done", "checkpoint": "approved" }`. `deployedAt` is the
-time production started serving it (set at Quartermaster's Checkpoint),
+time production started serving it and `commit` the `main` commit it
+serves (both set at Quartermaster's Checkpoint),
 or `null` with a `note` for a `cli`/`script` Quest:
 ```json
 {
@@ -163,25 +165,21 @@ or `null` with a `note` for a `cli`/`script` Quest:
     "quartermaster": { "status": "done", "checkpoint": "approved" },
     "scribe": { "status": "done", "checkpoint": "approved" }
   },
+  "commit": "<main commit production serves>",
   "featuresIncluded": ["<slug>", "..."],
-  "note": "<optional — e.g. 'cli Quest, no real deploy target'>"
+  "note": "<optional — e.g. 'dependency updates only', 'cli Quest'>"
 }
 ```
 per the AI/Agents Guild's `.quest-progress.json` schema.
-`featuresIncluded` is exactly the approved feature set from the scope
-Checkpoint — never retroactively edited to include a feature forged
-after this deploy ran (AI/Agents Guild, same schema section: "it does
-not retroactively include features forged after that deploy already
-ran"). Write the progress file before ending your turn.
+`featuresIncluded` is exactly the approved feature set (empty when only
+other app changes shipped), never edited afterwards. Write the progress
+file before ending your turn.
 
 ## Respecting gates that live inside the subagents
-Same rule as the other two skills: this skill's own gates are the scope
-Checkpoint and the two per-agent Checkpoints above. It does not route
-around Quartermaster's Rollback or Incident-response
-`agent-recommended, human-confirmed` gates, or any other subagent gate —
-if one fires mid-invocation, let the turn end there and record state in
-`.quest-progress.json` (e.g. this run's deploy still pending, waiting on
-a rollback confirmation).
+Its gates are the three Checkpoints above. It never routes around
+Quartermaster's Rollback or Incident-response gates, or any subagent
+gate: if one fires, end the turn and record the state in
+`.quest-progress.json` (e.g. waiting on a rollback confirmation).
 
 ## Before you finish (any step, any turn)
 1. Write `.quest-progress.json` with the current state before ending

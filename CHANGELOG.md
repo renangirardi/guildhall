@@ -11,6 +11,23 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.56 / agentTemplatesVersion 0.1.27] - 2026-12-21
+
+Since merging no longer deploys, `/quest-ship` also ships app changes
+that are not features.
+
+### Fixed
+- **`/quest-ship`** (`agentTemplatesVersion` `0.1.26` → `0.1.27`) — "anything
+  new?" also counts commits on `main` since the live commit that change
+  the app (Dependabot, fixes, config); docs-only, `guilds/` and `.claude/`
+  changes still don't trigger a ship. Each `deploys` entry records
+  `commit`. Found on storva: a Guildhall update merged after the switch
+  left `main` ahead of production with no feature to ship.
+- **AI/Agents Guild** (`0.1.29` → `0.1.30`) — schema: `deploys[].commit`,
+  empty `featuresIncluded` allowed.
+- **Ops/Infra Guild** (`0.1.16` → `0.1.17`) — "Environment strategy" says
+  so.
+
 ## [0.1.55 / agentTemplatesVersion 0.1.26] - 2026-12-21
 
 Quartermaster promotes the staged deployment (ADR 0014).
@@ -275,20 +292,3 @@ Fix mode for the Warden fix cycle (ADR 0010, step 4).
 - **Artificer, Sentinel** — new "Fix mode": read the findings, the files
   involved and the Guild sections cited instead of the full list; change
   or test only what the findings name.
-
-## [0.1.38 / agentTemplatesVersion 0.1.17] - 2026-12-04
-
-Section-scoped reading for `/quest-forge` agents (ADR 0010, step 3).
-
-### Changed
-- **AI/Agents Guild** (`0.1.20` → `0.1.21`) — "Standard agent prompt
-  structure": a required-reading list may name sections; the agent reads
-  those plus the "Annexes" index and skips Purpose, "Out of scope" and
-  "Enforcement maturity". A file with no sections named is read whole.
-- **Artificer** — implementation mode reads named sections only; scaffold
-  and adopt modes still read each Guild whole.
-- **Sentinel** — reads Testing/QA's "Rules" and two AI/Agents sections.
-- **Warden** — reads every Guild whole, as the check on the agents above.
-
-### Added
-- ADR 0010, "Lower token use in `/quest-forge`".

@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.30** (2026-12-21) — `quest-progress-schema.md`: `deploys[].commit`,
+  and an empty `featuresIncluded` for a ship of other app changes.
 - **0.1.29** (2026-12-21) — `orchestration.md`: Quartermaster promotes the
   staged deployment; the `/quest-ship` "Next step" example follows. ADR 0014.
 - **0.1.28** (2026-12-21) — `orchestration.md`: the "Next step" line ends

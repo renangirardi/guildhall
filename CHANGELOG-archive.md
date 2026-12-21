@@ -5,6 +5,23 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.38 / agentTemplatesVersion 0.1.17] - 2026-12-04
+
+Section-scoped reading for `/quest-forge` agents (ADR 0010, step 3).
+
+### Changed
+- **AI/Agents Guild** (`0.1.20` → `0.1.21`) — "Standard agent prompt
+  structure": a required-reading list may name sections; the agent reads
+  those plus the "Annexes" index and skips Purpose, "Out of scope" and
+  "Enforcement maturity". A file with no sections named is read whole.
+- **Artificer** — implementation mode reads named sections only; scaffold
+  and adopt modes still read each Guild whole.
+- **Sentinel** — reads Testing/QA's "Rules" and two AI/Agents sections.
+- **Warden** — reads every Guild whole, as the check on the agents above.
+
+### Added
+- ADR 0010, "Lower token use in `/quest-forge`".
+
 ## [0.1.37 / agentTemplatesVersion 0.1.16] - 2026-12-04
 
 Lower token use in `/quest-forge`: every full-suite run read the

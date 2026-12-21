@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.17** (2026-12-21) — "Environment strategy": `/quest-ship` also
+  publishes app changes that are not features (Dependabot, fixes).
 - **0.1.16** (2026-12-21) — Quartermaster promotes the verified staged
   deployment (`vercel promote --yes`, CLI login or scoped `VERCEL_TOKEN`;
   the developer promotes when there is no login); `vercel ls

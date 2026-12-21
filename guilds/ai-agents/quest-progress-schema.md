@@ -66,6 +66,7 @@ phase/feature/deploy involves, individually:
         "quartermaster": { "status": "done", "checkpoint": "approved" },
         "scribe": { "status": "done", "checkpoint": "approved" }
       },
+      "commit": "3f2a9c1",
       "featuresIncluded": ["user-auth"],
       "note": "first ship — password-reset not yet forged at this point"
     }
@@ -135,6 +136,9 @@ phase/feature/deploy involves, individually:
   for the full backlog, this is the only record of which features
   actually shipped together in a given release, and it does not
   retroactively include features forged after that deploy already ran.
+  It is empty when a ship carries only other app changes (dependency
+  updates, fixes). `commit` is the `main` commit production serves after
+  that ship; the next `/quest-ship` compares `main` against it.
 - **Every `steps.<agent>` entry** — `{ "status": "pending" | "in-
   progress" | "done", "checkpoint": "pending" | "approved" }`. Reflects
   that agent's most recent pass only, not a history of every attempt —

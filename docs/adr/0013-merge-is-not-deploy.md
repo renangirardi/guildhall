@@ -56,7 +56,9 @@ disables auto-assignment on its host, by the developer.
 
 ## Consequences
 - Between ships, `main` is ahead of production; `deploys[]` in
-  `.quest-progress.json` records the commit that is live.
+  `.quest-progress.json` records the commit that is live. App changes
+  that are not features (Dependabot, fixes) also wait for a ship, so
+  `/quest-ship` ships them even when no feature is new (guilds 0.1.56).
 - The accessibility audit becomes a gate before promotion instead of a
   check after it.
 - Not yet confirmed on a real Quest: whether a staged deployment's URL
