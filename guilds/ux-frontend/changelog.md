@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ux-frontend.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.9** (2026-12-20) — `interaction-patterns.md`: "Icons" (decorative
+  icons hidden, one wrapper) and "Fixed and sticky bars" (reserved size and
+  scroll padding, WCAG 2.4.11). From storva.
 - **0.1.8** (2026-12-14) — new "Form controls that reflect URL state". From
   quest-ledger.
 - **0.1.7** (2026-12-14) — "Design tokens": a display constant shared by

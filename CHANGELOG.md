@@ -11,6 +11,19 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.51] - 2026-12-20
+
+storva proposals, batch B (UX/Frontend).
+
+### Changed
+- **UX/Frontend Guild** (`0.1.8` → `0.1.9`) — `interaction-patterns.md`
+  gains "Icons": decorative icons are `aria-hidden`, an icon-only
+  control is named on the control, and an icon library enters through
+  one wrapper with named imports. And "Fixed and sticky bars": one size
+  constant, reserved page padding with the safe-area inset, matching
+  `scroll-padding`, a check at 320 px (WCAG 2.4.11). Two storva proposals
+  merged into the second rule.
+
 ## [0.1.50 / agentTemplatesVersion 0.1.23] - 2026-12-20
 
 storva proposals, batch A (Testing/QA and Code Style).
@@ -280,20 +293,3 @@ From storva's `/quest-adopt` upgrade (its PR #4).
 - **`/quest-adopt`** — the baseline has its own commit; new decision
   "tooling" for work that is not a feature.
 - **ADR 0009** — upgrade validated; adoption unproven.
-
-## [0.1.33 / agentTemplatesVersion 0.1.12] - 2026-12-03
-
-### Added
-- **`/quest-adopt`** skill (ADR 0009): adoption of existing code, or upgrade
-  of a Quest after `guildhall update`. Herald, Loremaster, Artificer and
-  Warden gain Adopt mode; Sentinel gains Characterization mode.
-- **AI/Agents Guild** (`0.1.18` → `0.1.19`) — the skill in the orchestration
-  model; `docs/conformance.md`; `features[].characterization`.
-- **Product/Ideation Guild** (`0.1.14` → `0.1.15`) — "Adopt mode".
-- **Testing/QA Guild** (`0.1.6` → `0.1.7`) — "Characterizing untested code".
-
-### Changed
-- **`/quest-embark`** stops on a project that already has code;
-  **`/quest-forge`** and **`/quest-ship`** stop on an unfinished upgrade.
-- **`bin/cli.js`** (still `0.7.0`) — `check` covers
-  `docs/conformance.md` (150 lines).

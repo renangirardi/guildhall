@@ -57,8 +57,8 @@ Guild by name resolves to the file below.
 - **`default-tokens.md`** — scaffolding or changing design tokens.
   Sections: "Default token values".
 - **`interaction-patterns.md`** — modals, reorderable lists, controls
-  that become unavailable, per-row action names, decimal inputs,
-  auto-saved forms.
+  that become unavailable, per-row action names, icons, fixed and
+  sticky bars, decimal inputs, auto-saved forms.
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 - **`changelog.md`** — this Guild's version history.
