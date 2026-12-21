@@ -175,26 +175,26 @@ re-enter the fix cycle at Artificer; or record an explicit accept-as-is).
 approved, or explicitly-accepted-as-is — never merely "Warden's review
 came back"), set this feature's `.quest-progress.json` entry `status` to
 `done`, and update its `docs/feature-backlog.md` entry to `status:
-done`. Write the progress file.
+done`. Write the progress file. Merging into `main` never changes
+production; it builds a staged deployment (ADR 0013).
 
 ## Ending the turn
 See `references/feature-argument-and-turn-end.md`.
 
 ## Respecting gates that live inside the subagents
-Same rule as `/quest-embark`: this skill's own gates are the per-agent
-Checkpoints above (including every pass through the fix-retry cycle). It
-never routes around a subagent's own `agent-recommended, human-confirmed`
-gate — if one fires, let the turn end there and record state in
-`.quest-progress.json`.
+Same rule as `/quest-embark`: its gates are the per-agent Checkpoints
+above, every fix-cycle pass included. It never routes around a
+subagent's own `agent-recommended, human-confirmed` gate — if one fires,
+let the turn end there and record state in `.quest-progress.json`.
 
 ## Before you finish (any step, any turn)
 1. Write `.quest-progress.json` with the current state before ending
    your turn.
 2. State plainly which feature this invocation covered, what step it's
    on, and — if you stopped mid-feature — exactly what's left.
-3. Once a feature's status is `done`, say so plainly and note that the
-   developer can forge another feature or run `/quest-ship` to publish
-   what's ready — including this one.
+3. Once a feature's status is `done`, say so and end with the "Next step"
+   line (AI/Agents Guild): e.g. merge PR #N into `main` (production does
+   not change), then `/quest-forge <next>` or `/quest-ship` to publish.
 4. Apply the generalization test (`docs/spec.md` section 6) to any gap
    this skill didn't anticipate: five-unrelated-Quests test decides
    `guild-proposals/` (rules in its `README.md`) versus an inline note.

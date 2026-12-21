@@ -1,10 +1,11 @@
 ---
 name: quest-ship
 description: >-
-  Repeatable, on demand. Deploys what's been built since the last
-  deploy: a scope Checkpoint first, then Quartermaster (deploy and
-  monitoring) and Scribe (docs), each with its own Checkpoint (AI/Agents
-  Guild, "Orchestration model" and "Per-agent Checkpoints"). Appends
+  Repeatable, on demand. Publishes what's been built since the last
+  deploy: a scope Checkpoint first, then Quartermaster (verifies the
+  staged deployment the developer promotes) and Scribe (docs), each with
+  its own Checkpoint (AI/Agents Guild, "Orchestration model" and
+  "Per-agent Checkpoints"). Appends
   to `.quest-progress.json` `deploys`. Requires `foundation` `done` and
   something new to ship, otherwise says so. Not for the foundation
   (`/quest-embark`) or a single feature (`/quest-forge <feature>`).
@@ -18,21 +19,16 @@ Maintainers only — see `references/naming-note.md`.
 
 ## Purpose and scope
 Orchestrates the third of three Quest-phase skills (AI/Agents Guild,
-"Orchestration model — three Quest-phase skills"): a pre-deploy scope
-Checkpoint, the deploy itself, post-deploy monitoring, and an
-incremental documentation update — repeatable, on demand, publishing
-whatever is ready as of this invocation rather than waiting for the
-full backlog. Sequence:
+"Orchestration model — three Quest-phase skills"): a scope Checkpoint,
+verifying the staged deployment the developer promotes (ADR 0013), and an
+incremental docs update, publishing whatever is ready now. Sequence:
 ```
 Checkpoint (scope — review what's new since last deploy) →
 Quartermaster → Checkpoint → Scribe, incremental update → Checkpoint
 ```
-The first Checkpoint is different in kind from the other two (AI/Agents
-Guild, "Per-agent Checkpoints"): it reviews and decides *scope* before
-either agent has done anything, the same as it always has. The other two
-are the newer kind — approving Quartermaster's and Scribe's completed
-work, each in turn, before the next step proceeds or this run's `deploys`
-entry is considered finished.
+The scope Checkpoint is pre-work (decides scope before either agent
+acts); the other two approve Quartermaster's and Scribe's finished work
+(AI/Agents Guild, "Per-agent Checkpoints").
 
 ## Prerequisites
 Same three-file expectation as the other two skills, for the
@@ -85,7 +81,7 @@ does anything, so mid-flow state has somewhere to live:
   "featuresIncluded": ["<slug>", "..."]
 }
 ```
-(`deployedAt` fills in once Quartermaster actually deploys — see
+(`deployedAt` fills in once the deployment goes live — see
 "Recording the deploy" below.) If they want to exclude a feature or
 request changes, route back through `/quest-forge` for that feature
 (which now runs its own fix-retry cycle with a Checkpoint after every
@@ -107,21 +103,24 @@ that's this Quest's type, say so, set `steps.quartermaster.status` to
 `done` with a note that there was no real deploy target, and still
 present Quartermaster's own Checkpoint below before moving to Scribe —
 see "Recording the deploy" for what the empty-deploy case looks like.
-Otherwise, Quartermaster runs the full suite (a regression blocks the
-deploy), verifies every blocking check, deploys (or, when the host
-deploys on merge, confirms the live commit — Ops/Infra Guild annex
-`pipeline-cases.md`), and
-begins post-deploy monitoring exactly as its own template already
-describes. On completion, set `steps.quartermaster.status` to `done`,
+Otherwise, Quartermaster runs the full suite (a regression blocks),
+verifies every blocking check, finds the staged production deployment of
+the shipped commit and audits it (Ops/Infra annex `vercel-preset.md`,
+"Staged production deployments"; a host that deploys on merge:
+`pipeline-cases.md`), as its template describes. It never promotes.
+On completion, set `steps.quartermaster.status` to `done`,
 write the progress file, and proceed to Quartermaster's own Checkpoint
 below — do not proceed to Scribe in the same reply.
 
-**Checkpoint (Quartermaster).** Present what was deployed and what
-monitoring found (point at the actual deploy/monitoring output, don't
-re-paste it), note `steps.quartermaster.checkpoint` as `pending`, write
-the progress file, and **end your turn**. On the developer's next
-message: if they approve, set that field to `approved` and proceed to
-Scribe in the same reply; if they ask for changes (including a
+**Checkpoint (Quartermaster).** Present what was verified and the staged
+deployment's URL (point at the output, don't re-paste it), note
+`steps.quartermaster.checkpoint` as `pending`, write the progress file,
+and end with the "Next step" line (AI/Agents Guild): how to promote that
+deployment, and that production changes then. **End your turn.** On the
+developer's next message saying it is promoted: confirm production now
+serves that commit (`vercel ls --prod` or the healthcheck), set
+`deployedAt` and the field to `approved`, and proceed to Scribe in the
+same reply. If it isn't live yet, say so and wait. If they ask for changes (including a
 rollback, which stays gated by Quartermaster's own
 `agent-recommended, human-confirmed` rule regardless of this Checkpoint),
 route back to Quartermaster and leave the Checkpoint unresolved.
@@ -145,17 +144,18 @@ developer's next message: if they approve, set that field to `approved`
 and proceed to "Recording the deploy" below in the same reply; if they
 ask for changes, route back to Scribe and leave the Checkpoint
 unresolved — this run's `deploys` entry is not considered finished until
-this Checkpoint clears.
+this Checkpoint clears. End with the "Next step" line (e.g. merge the
+ship's docs PR, production unchanged; then `/quest-forge <next>`).
 
 ## Recording the deploy
 By the time this section applies, the `deploys` entry already exists
 (created at the scope Checkpoint above) with both `steps` entries now
-`{ "status": "done", "checkpoint": "approved" }`. Fill in `deployedAt`
-(now, ISO 8601 — or leave `null` with a `note` explaining why, for the
-`cli`/`script` no-real-deploy-target case) and an optional `note`:
+`{ "status": "done", "checkpoint": "approved" }`. `deployedAt` is the
+time production started serving it (set at Quartermaster's Checkpoint),
+or `null` with a `note` for a `cli`/`script` Quest:
 ```json
 {
-  "deployedAt": "<now, ISO 8601>",
+  "deployedAt": "<when it went live, ISO 8601>",
   "checkpoint": "approved",
   "steps": {
     "quartermaster": { "status": "done", "checkpoint": "approved" },

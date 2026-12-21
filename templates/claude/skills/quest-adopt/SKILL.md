@@ -115,7 +115,9 @@ Checkpoint after each, as in `/quest-forge`'s fix cycle.
 `docs/conformance.md` has a decision: add the "backlog" rows to
 `docs/feature-backlog.md` as `planned`, list the open "tooling" rows,
 set the foundation or the upgrade
-entry to `done` with `completedAt`, and point to `/quest-forge`.
+entry to `done` with `completedAt`, and end with the "Next step" line
+(AI/Agents Guild): the remote settings to change, if any, then
+`/quest-forge`.
 
 ## Respecting gates that live inside the subagents
 Do not add, weaken or route around a subagent's own

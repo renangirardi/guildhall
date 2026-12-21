@@ -1,7 +1,7 @@
 # ADR 0013: Merging to `main` does not deploy; `/quest-ship` promotes
 
 ## Status
-Accepted — 2026-12-21. Steps 1-3 done; steps 4-5 pending.
+Accepted — 2026-12-21. Steps 1-4 done; step 5 pending.
 
 Confirmed by the developer in conversation, 2026-12-21.
 

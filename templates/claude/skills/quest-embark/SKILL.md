@@ -174,9 +174,9 @@ current state in `.quest-progress.json`, and end your own turn too.
    approval, an intake answer, or a subagent's own confirmation gate).
 3. Once `foundation.status` is `done` — meaning all three Checkpoints
    (Herald, Loremaster, Artificer) are `approved`, not merely that all
-   three agents ran — say so plainly and point the developer at
-   `/quest-forge <feature>` to start detailing and building the first
-   feature.
+   three agents ran — say so and end with the "Next step" line
+   (AI/Agents Guild): e.g. merge the foundation PR if there is one, then
+   `/quest-forge <feature>` for the first feature.
 4. If you hit a gap this skill didn't anticipate, apply the
    generalization test from `docs/spec.md` section 6: if it would recur
    for five unrelated Quests, log it in this Quest's
