@@ -1,7 +1,9 @@
 # ADR 0013: Merging to `main` does not deploy; `/quest-ship` promotes
 
 ## Status
-Accepted — 2026-12-21. Steps 1-4 done; step 5 pending.
+Accepted — implemented 2026-12-21 (guildhallVersion 0.1.54,
+agentTemplatesVersion 0.1.25). Each Quest still has to turn staged
+deployments on (Ops/Infra annex `vercel-preset.md`).
 
 Confirmed by the developer in conversation, 2026-12-21.
 

@@ -11,6 +11,25 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.54 / agentTemplatesVersion 0.1.25] - 2026-12-21
+
+Merging to `main` no longer deploys (ADR 0013).
+
+### Changed
+- **Ops/Infra Guild** (`0.1.14` → `0.1.15`) — every merge builds a staged
+  production deployment; production changes only when the developer
+  promotes it at `/quest-ship`. `vercel-preset.md` gains the setting
+  and the promotion steps; the Lighthouse audit runs on the staged URL
+  and blocks promotion; deploy on merge is now the exception.
+- **AI/Agents Guild** (`0.1.27` → `0.1.28`) — the last Checkpoint of every
+  skill, and any that needs the developer to act, ends with a "Next
+  step" line.
+- **Quartermaster, Warden, `/quest-ship`, `/quest-forge`, `/quest-embark`,
+  `/quest-adopt`** (`agentTemplatesVersion` `0.1.24` → `0.1.25`) —
+  Quartermaster verifies the staged deployment and never promotes;
+  `/quest-ship` waits for the promotion before Scribe; every skill ends
+  with the "Next step" line.
+
 ## [0.1.53 / agentTemplatesVersion 0.1.24] - 2026-12-20
 
 storva proposals, batch D (Ops/Infra).
@@ -271,23 +290,3 @@ per-test output.
 - **Artificer, Sentinel, Warden, Quartermaster, `/quest-forge`** — point
   their suite runs at that section; Artificer, Warden and the baseline
   run without coverage.
-
-## [0.1.36 / agentTemplatesVersion 0.1.15] - 2026-12-04
-
-From storva's second `/quest-adopt` upgrade (its PR #5).
-
-### Fixed
-- **`/quest-adopt`** — `docs/conformance.md` is written before the first
-  Checkpoint and keeps every row not done, not only "tooling"; in an
-  upgrade Loremaster gets the Guild diff and the old `docs/architecture.md`
-  as files; `guildhall check` runs again after a step's last commit.
-- **Loremaster** — compares old and new text before its Checkpoint.
-- **Ops/Infra Guild** (`0.1.11` → `0.1.12`) — Lighthouse report kept in a
-  folder that is not hidden, without the bypass secret; what replaces
-  branch protection where it is unavailable.
-
-### Changed
-- **`/quest-adopt`** — "accept" needs an ADR only for design or code;
-  new decision "closed".
-- **Documentation Guild** (`0.1.14` → `0.1.15`) — confirmation line of a
-  moved ADR.
