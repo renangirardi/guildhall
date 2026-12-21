@@ -1,8 +1,9 @@
 # ADR 0014: Quartermaster promotes the staged deployment
 
 ## Status
-Accepted — 2026-12-21. Supersedes ADR 0013's "the developer promotes";
-the rest of ADR 0013 stands. Steps 1-3 done; step 4 pending.
+Accepted — implemented 2026-12-21 (guildhallVersion 0.1.55,
+agentTemplatesVersion 0.1.26). Supersedes ADR 0013's "the developer
+promotes"; the rest of ADR 0013 stands.
 
 Confirmed by the developer in conversation, 2026-12-21.
 

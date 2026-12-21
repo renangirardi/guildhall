@@ -5,6 +5,21 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.37 / agentTemplatesVersion 0.1.16] - 2026-12-04
+
+Lower token use in `/quest-forge`: every full-suite run read the
+per-test output.
+
+### Changed
+- **Testing/QA Guild** (`0.1.7` → `0.1.8`) — new "Running the suite" in
+  the regression annex: a reporter with counts and failures only
+  (`vitest run --reporter=dot --silent`), coverage as totals
+  (`text-summary`) and only in steps that report it, one file re-run to
+  inspect a failure. The baseline no longer uses the JSON reporter.
+- **Artificer, Sentinel, Warden, Quartermaster, `/quest-forge`** — point
+  their suite runs at that section; Artificer, Warden and the baseline
+  run without coverage.
+
 ## [0.1.36 / agentTemplatesVersion 0.1.15] - 2026-12-04
 
 From storva's second `/quest-adopt` upgrade (its PR #5).

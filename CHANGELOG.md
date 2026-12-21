@@ -11,6 +11,23 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.55 / agentTemplatesVersion 0.1.26] - 2026-12-21
+
+Quartermaster promotes the staged deployment (ADR 0014).
+
+### Changed
+- **Ops/Infra Guild** (`0.1.15` → `0.1.16`) — production changes when
+  Quartermaster promotes the verified staged deployment at `/quest-ship`
+  (`vercel promote <url> --yes`), authenticated by the CLI login or a
+  scoped `VERCEL_TOKEN`; with no login the developer promotes.
+  `vercel ls --environment production` replaces the deprecated `--prod`.
+- **AI/Agents Guild** (`0.1.28` → `0.1.29`) — the orchestration model
+  and the `/quest-ship` "Next step" example follow.
+- **Quartermaster, `/quest-ship`** (`agentTemplatesVersion` `0.1.25` →
+  `0.1.26`) — Quartermaster promotes once every check passed and
+  confirms production serves the commit; `/quest-ship` no longer waits
+  for the developer to promote.
+
 ## [0.1.54 / agentTemplatesVersion 0.1.25] - 2026-12-21
 
 Merging to `main` no longer deploys (ADR 0013).
@@ -275,18 +292,3 @@ Section-scoped reading for `/quest-forge` agents (ADR 0010, step 3).
 
 ### Added
 - ADR 0010, "Lower token use in `/quest-forge`".
-
-## [0.1.37 / agentTemplatesVersion 0.1.16] - 2026-12-04
-
-Lower token use in `/quest-forge`: every full-suite run read the
-per-test output.
-
-### Changed
-- **Testing/QA Guild** (`0.1.7` → `0.1.8`) — new "Running the suite" in
-  the regression annex: a reporter with counts and failures only
-  (`vitest run --reporter=dot --silent`), coverage as totals
-  (`text-summary`) and only in steps that report it, one file re-run to
-  inspect a failure. The baseline no longer uses the JSON reporter.
-- **Artificer, Sentinel, Warden, Quartermaster, `/quest-forge`** — point
-  their suite runs at that section; Artificer, Warden and the baseline
-  run without coverage.
