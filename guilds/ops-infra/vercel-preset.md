@@ -2,7 +2,7 @@
 
 > Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
 > scaffolding or deploying to Vercel (`vercel.json`, its
-> verification, the Node major in `engines`).
+> verification, the Node major in `engines`, staged production).
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
@@ -55,3 +55,21 @@ one CI uses and the Vercel project setting names. An open range such as
 Node that CI never ran (storva: a build warning on Node 26.x).
 > Enforcement: agent-reviewed — Warden compares `engines.node` with the
 > CI workflow's `node-version`.
+
+## Staged production deployments
+Merging to `main` must not change production (ADR 0013). On Vercel:
+1. The developer disables **Auto-assign Custom Production Domains**
+   (project Settings > Environments > Production > Branch Tracking). From
+   then on, each merge builds a staged production deployment with
+   production variables and its own URL.
+2. `docs/architecture.md` states it, and `deploys[]` in
+   `.quest-progress.json` records the commit each ship made live.
+3. At `/quest-ship`, Quartermaster finds the staged deployment of the
+   shipped commit (`vercel ls --prod` or the dashboard), verifies it, and
+   tells the developer how to promote it: Deployments > the deployment >
+   Promote, or `vercel promote <url>`. Promotion reuses the build.
+4. First ship after the switch: confirm whether the staged URL is behind
+   Deployment Protection (Lighthouse then needs Protection Bypass for
+   Automation) and whether Vercel sends `deployment_status` for it.
+> Enforcement: agent-reviewed — Quartermaster reports the setting's
+> state; a merge that reached production unpromoted is a process gap.

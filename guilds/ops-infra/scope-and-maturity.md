@@ -15,10 +15,9 @@ having gotten there (see below).
 **Conscious minimum-scope decisions:**
 - **Infrastructure as code** (Terraform or equivalent) — Vercel's own
   dashboard/CLI configuration is the standard for now.
-- **A persistent staging environment** — preview-per-PR fills that role
-  at the current scale, per "Environment strategy" above, which already
-  states this directly as a Rule rather than leaving it only as a
-  deferral here.
+- **A persistent staging branch or environment** — previews and the
+  staged production deployment fill that role ("Environment strategy",
+  ADR 0013; a `develop` branch was rejected there).
 - **Multi-region deploys, CDN/caching strategy, blue-green or canary
   releases** — not a need any Quest has surfaced yet.
 - **Alerting on production incidents** — owned by the Monitoring/

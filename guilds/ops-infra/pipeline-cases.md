@@ -3,7 +3,7 @@
 > Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
 > scaffolding CI, a Dependabot PR, Lighthouse on a Preview, a Quest not
 > linked to Vercel, one that commits directly to `main`, a host that
-> deploys on merge, or Quartermaster's post-deploy audit.
+> deploys on merge, or Quartermaster's audit before promotion.
 > Evidence for every rule: storva (2026-11/12), one Quest so far.
 
 ## Dependabot pull requests
@@ -110,9 +110,10 @@ What replaces those gates:
 > Quartermaster before deploying).
 
 ## A host that deploys on merge
-When the host deploys `main` on every merge (Vercel's Git integration,
-Netlify, Render, Cloudflare Pages), production already serves the merged
-code before `/quest-ship` starts:
+The default is a staged deployment the developer promotes ("Environment
+strategy", ADR 0013). When the host can't stage one, or the Quest hasn't
+turned it on yet, production already serves the merged code before
+`/quest-ship` starts:
 - `docs/architecture.md` says so, and the pre-deploy gate is each PR's
   blocking CI plus the feature's Warden Checkpoint.
 - `/quest-ship` is post-deploy verification. Quartermaster confirms the
@@ -124,11 +125,12 @@ code before `/quest-ship` starts:
 Evidence: storva ships of 2026-12-16 and 2026-12-17 (`588b6e9` already
 live at the scope Checkpoint).
 
-## Accessibility audit after a ship
+## Accessibility audit before promotion
 Step 11 audits Previews, so a ship of several PRs is never audited as
-a whole. After each production deploy (web-app), Quartermaster runs the
-same Lighthouse accessibility audit against the production URL and
-reports it with the deploy. A Quest that deliberately audits Previews
+a whole. At `/quest-ship` (web-app), Quartermaster runs the same
+Lighthouse accessibility audit against the staged deployment's URL; a
+score below threshold blocks promotion. On a host that deploys on merge,
+it runs against the production URL after the fact instead. A Quest that deliberately audits Previews
 only says so in `docs/architecture.md`; Quartermaster then cites each
 shipped PR's passing Preview audit, and a PR without one is `unverified`.
 Evidence: storva, 2026-12-17 (the Accessibility workflow `skipped` on two

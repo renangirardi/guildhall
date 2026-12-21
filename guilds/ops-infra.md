@@ -24,16 +24,16 @@ Guild by name resolves to the file below.
 
 - **`vercel-preset.md`** — scaffolding or deploying to Vercel. Sections:
   "Framework Preset: vercel.json and first-deploy verification", "Node
-  major pinned in `engines`".
+  major pinned in `engines`", "Staged production deployments".
 - **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, skipped jobs,
   the secret scan on PRs, Lighthouse on a Preview, no branch protection,
-  no Vercel link yet, committing directly to `main`, deploy on merge,
-  or the post-ship audit. Sections:
+  no Vercel link yet, committing directly to `main`, a host with no
+  staged deployments, or the audit before promotion. Sections:
   "Dependabot pull requests", "Jobs after a skippable job", "Secret scan
   on pull requests", "Lighthouse on the Preview deployment", "When branch
   protection is unavailable", "A Quest not linked to Vercel yet",
   "Committing directly to `main`", "A host that deploys on merge",
-  "Accessibility audit after a ship".
+  "Accessibility audit before promotion".
 - **`rationale.md`** — questioning why the pipeline is shaped as it is.
   Sections: "Where the branch-naming and commit-format checks run",
   "Why PR hygiene is a separate tier".
@@ -154,22 +154,26 @@ the skills enforce the rest at each Checkpoint.
 > Preview, or both.
 
 ### Environment strategy
-- **Production** — the `main` branch deploys to the Quest's production
-  URL on every merge.
+- **Staged production** — every merge to `main` builds a production
+  deployment, with production variables and its own URL, that is not
+  live yet. Setup: annex `vercel-preset.md` (ADR 0013).
+- **Production** — goes live only when the developer promotes a staged
+  deployment at `/quest-ship`, after Quartermaster verifies it. A host
+  with no staged deployments: annex `pipeline-cases.md`.
 - **Preview** — every pull request gets an automatic preview deployment
   via Vercel's GitHub integration, with its own URL, at no extra
   configuration. This is the artifact used for the pre-deploy Checkpoint
   (`/quest-ship`'s scope Checkpoint) — review the actual preview URL, not just the
   diff.
-- There is no separate persistent staging environment — preview-per-PR
-  already covers that need at this project's scale (see "Out of scope").
+- No persistent staging branch or environment: previews and the staged
+  deployment cover that need (see "Out of scope").
 > Enforcement: automated — Vercel provisions preview deployments
 > automatically per PR; no manual setup required.
 
 ### What blocks a deploy
-- **Blocking — deploy safety** (must pass before merge to `main`, which
-  is what triggers a production deploy; every item here describes
-  whether the code that would actually ship is correct and safe):
+- **Blocking — deploy safety** (must pass before merge to `main`, whose
+  staged deployment `/quest-ship` promotes; each item says whether the
+  code that would ship is correct and safe):
   - Lint errors
   - Prettier check failures
   - Type errors (`tsc`)
@@ -227,7 +231,7 @@ the skills enforce the rest at each Checkpoint.
   `gitleaks` against the now-live (reverted) commit, not just the commit
   that was rolled back *from*.
 - A rollback via promotion is a stopgap: a revert commit must still follow
-  on `main` so the branch reflects what's actually live in production.
+  on `main`, or the next `/quest-ship` promotes the bad code again.
 - Promoting old code does not revert the database schema. Whether that's
   safe is the Data Guild's guarantee, not this Guild's: its expand/
   contract migration rule exists specifically so a code rollback never
