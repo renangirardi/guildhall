@@ -28,8 +28,8 @@ by name (`guilds/ai-agents.md`, "<section>") resolves to the file below.
 - **`orchestration.md`** — running or editing a skill, invoking or
   editing an agent. Sections: "Orchestration model — three Quest-phase
   skills", "Per-agent Checkpoints — a human approval after every step,
-  in every skill", "Standard agent prompt structure", "Agent model
-  choice".
+  in every skill" (with the "Next step" line), "Standard agent prompt
+  structure", "Agent model choice".
 - **`quest-progress-schema.md`** — reading or writing
   `.quest-progress.json`. Section: "`.quest-progress.json` — schema
   for the three-phase model".

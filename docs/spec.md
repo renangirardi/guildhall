@@ -208,8 +208,8 @@ human-confirmed` (seção 10).
 - Skills em `templates/claude/skills/<dir>/SKILL.md`; o comando é o `<dir>`.
 - Checkpoint não é mecanismo especial: a skill apresenta o relatório e
   termina o turno; a retomada vem da próxima mensagem do desenvolvedor.
-  O último Checkpoint de cada skill termina com uma linha "Next step":
-  o que o desenvolvedor faz agora e o que isso muda (ADR 0013).
+  O último Checkpoint de cada skill (e o que pede ação fora da conversa)
+  termina com "Next step": o que você faz agora e o que muda (ADR 0013).
   A rodada de intake do Herald usa o mesmo mecanismo, mas não é
   Checkpoint (pergunta antes, não aprova depois).
 - Progresso fica em `.quest-progress.json` na raiz da Quest (AI/Agents

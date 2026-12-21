@@ -41,7 +41,8 @@ file's own `name:` frontmatter field — the same rule the retired
   backlog to reach `done`; it publishes whatever is ready as of that
   invocation. Each run: a Checkpoint reviews everything built since the
   last deploy and decides the deploy's scope *before* any agent acts,
-  Quartermaster deploys and monitors, and Scribe writes an *incremental*
+  Quartermaster verifies the staged deployment the developer then
+  promotes (ADR 0013) and monitors, and Scribe writes an *incremental*
   documentation update — never a single "final documentation" pass, since
   further `/quest-ship` runs may still follow. Quartermaster and Scribe
   each get their own Checkpoint too, once their work is done (below) —
@@ -55,15 +56,8 @@ file's own `name:` frontmatter field — the same rule the retired
   scaffolds over or rewrites source (ADR 0009). "Three skills" rules below
   apply to it too.
 
-**The human Checkpoint now happens after every agent's own step, in every
-one of the three skills** — not at two fixed points the way the retired
-step-9-and-only-step-9 model worked, and not at the two *kinds* of point
-this Guild described in an earlier revision (end of `/quest-embark`,
-every `/quest-ship` run). That description undercounted: every agent
-invocation across all three skills gets its own Checkpoint now. See "Per-
-agent Checkpoints" immediately below for the rule itself; this paragraph
-only exists so a reader who remembers the old two-point description knows
-it's superseded, not to restate the rule twice.
+The human Checkpoint happens after every agent's own step, in every skill
+(rule below); the older two-point model is superseded.
 
 ## Per-agent Checkpoints — a human approval after every step, in every skill
 Before this rule, an agent finishing its work and handing off to the next
@@ -105,23 +99,27 @@ with no exceptions:
 
 **Two different reasons a turn ends, not to be confused**: this rule
 governs *post*-work Checkpoints — reviewing what an agent just finished,
-before anything proceeds from it. It is a different thing from a *pre*-
-work pause like Herald's Vision Mode intake round (Product/Ideation
-Guild, "Vision Mode intake") or `/quest-ship`'s pre-deploy scope
-Checkpoint (which reviews *what to include* before Quartermaster has done
-anything yet) — those ask for input or a decision before an agent acts.
-Both kinds get called "Checkpoint" and both use the identical end-the-
-turn mechanism, but they sit at different points in an agent's work for
-different reasons; a pre-work Checkpoint is not a substitute for the
-post-work one that agent's own completed output still needs.
-`/quest-embark`'s old combined "Brief + architecture" Checkpoint is
-retired by this rule, not layered under it — it's replaced by two
-separate post-work Checkpoints, one after Herald and one after
-Loremaster, both narrower and both still reviewed before Artificer starts
-either way. `/quest-ship`'s pre-deploy scope Checkpoint is unchanged and
-keeps its place before Quartermaster; this rule only adds the two
-Checkpoints after Quartermaster and after Scribe that didn't exist
-before.
+before anything proceeds from it. A *pre*-work pause, like Herald's Vision
+Mode intake round (Product/Ideation Guild, "Vision Mode intake") or
+`/quest-ship`'s scope Checkpoint (what to include, before Quartermaster
+acts), asks for input or a decision before an agent acts. Both use the
+same end-the-turn mechanism, but a pre-work Checkpoint never replaces the
+post-work one that agent's output still needs. So `/quest-embark` has
+separate Checkpoints after Herald and after Loremaster, both before
+Artificer starts, and `/quest-ship` has its scope Checkpoint plus one
+after Quartermaster and one after Scribe.
+
+**Next step**: the last Checkpoint of every skill, and any Checkpoint
+that needs the developer to act outside the conversation, ends with one
+line, `**Next step**:`, saying what the developer does now and what it
+changes. One or two sentences, with the exact command, PR or URL. E.g.
+`/quest-forge`: "merge PR #42; production does not change. Then
+`/quest-forge <next>`, or `/quest-ship` to publish." `/quest-ship`:
+"promote `<url>` (Deployments > it > Promote, or `vercel promote
+<url>`); production changes now." Why: the developer should never have
+to work out what an approved Checkpoint left for them (ADR 0013).
+> Enforcement: agent-reviewed — a final Checkpoint without the line is a
+> process gap.
 
 **What counts as approval**: a plain go-ahead from the developer, or an
 explicit request for changes that routes back to the agent that needs to

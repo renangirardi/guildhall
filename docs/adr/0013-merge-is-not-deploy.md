@@ -1,7 +1,7 @@
 # ADR 0013: Merging to `main` does not deploy; `/quest-ship` promotes
 
 ## Status
-Accepted — 2026-12-21. Steps 1-2 done; steps 3-5 pending.
+Accepted — 2026-12-21. Steps 1-3 done; steps 4-5 pending.
 
 Confirmed by the developer in conversation, 2026-12-21.
 
@@ -29,7 +29,8 @@ its own URL, and promoting it assigns the domains without rebuilding.
   accessibility audit against its URL), and the developer promotes it.
   No agent holds a host token; Quartermaster says how to promote.
 - **Rollback** stays promotion of an earlier deployment.
-- **Next step.** The last Checkpoint of every skill ends with one short
+- **Next step.** The last Checkpoint of every skill, and any Checkpoint
+  that needs an action outside the conversation, ends with one short
   "Next step" line for the developer: what to do now and what it
   changes (merge PR #N, production unchanged; promote `<url>`, ...).
 - **Hosts without staged deployments** keep the current rule, "A host
