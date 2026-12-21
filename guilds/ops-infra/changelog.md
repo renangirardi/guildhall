@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.14** (2026-12-20) — `pipeline-cases.md`: "A host that deploys on
+  merge" (`/quest-ship` verifies after the fact) and "Accessibility audit
+  after a ship" (Lighthouse on production). From storva.
 - **0.1.13** (2026-12-14) — `vercel-preset.md`: new "Node major pinned in
   `engines`". From storva.
 - **0.1.12** (2026-12-04) — `pipeline-cases.md`: the Lighthouse report

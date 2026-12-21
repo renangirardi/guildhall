@@ -5,6 +5,18 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.35 / agentTemplatesVersion 0.1.14 / cli 0.8.0] - 2026-12-03
+
+### Added
+- **Architecture Guild** (`0.1.18` → `0.1.19`) — codemap "Features" section
+  for flat folders over 20 files; `docs/architecture.md` at most 300 lines.
+- **AI/Agents Guild** (`0.1.19` → `0.1.20`) — the new limit in "Size
+  limits"; Loremaster and Warden follow both rules.
+- **`bin/cli.js`** (`package.json` `0.7.0` → `0.8.0`) — `check` covers
+  `docs/architecture.md`. A Quest over the limit fails CI once it pins
+  this version.
+- **Archives** — `agentTemplatesVersion` `0.1.5` and `0.1.6` moved.
+
 ## [0.1.34 / agentTemplatesVersion 0.1.13] - 2026-12-03
 
 From storva's `/quest-adopt` upgrade (its PR #4).

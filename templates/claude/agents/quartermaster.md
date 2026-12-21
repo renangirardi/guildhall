@@ -49,10 +49,12 @@ stop without scaffolding anything.
    A check that can't run is `manually verified` or `unverified`, never
    green; stop on `unverified` until the developer decides (annex
    `guilds/ops-infra/pipeline-cases.md`). Not linked to Vercel yet: same
-   annex, before you link or deploy anything.
+   annex, before you link or deploy anything. Host deploys on merge:
+   same annex — verify the live commit instead of deploying.
 2. **Deploy** the routine way. This is the one production action you
    may execute without stopping.
-3. **Monitor**: watch the healthcheck and metrics. On an alert, a
+3. **Monitor**: run the post-deploy accessibility audit (same annex,
+   web-app), then watch the healthcheck and metrics. On an alert, a
    failing healthcheck or an error-rate spike, diagnose first — runtime
    logs, and the incident start time against the latest deploy.
 

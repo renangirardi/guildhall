@@ -27,11 +27,13 @@ Guild by name resolves to the file below.
   major pinned in `engines`".
 - **`pipeline-cases.md`** — scaffolding CI, Dependabot PRs, skipped jobs,
   the secret scan on PRs, Lighthouse on a Preview, no branch protection,
-  no Vercel link yet, or committing directly to `main`. Sections:
+  no Vercel link yet, committing directly to `main`, deploy on merge,
+  or the post-ship audit. Sections:
   "Dependabot pull requests", "Jobs after a skippable job", "Secret scan
   on pull requests", "Lighthouse on the Preview deployment", "When branch
   protection is unavailable", "A Quest not linked to Vercel yet",
-  "Committing directly to `main`".
+  "Committing directly to `main`", "A host that deploys on merge",
+  "Accessibility audit after a ship".
 - **`rationale.md`** — questioning why the pipeline is shaped as it is.
   Sections: "Where the branch-naming and commit-format checks run",
   "Why PR hygiene is a separate tier".

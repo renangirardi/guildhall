@@ -11,6 +11,20 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.53 / agentTemplatesVersion 0.1.24] - 2026-12-20
+
+storva proposals, batch D (Ops/Infra).
+
+### Changed
+- **Ops/Infra Guild** (`0.1.13` → `0.1.14`) — `pipeline-cases.md`: when
+  the host deploys on merge, the PR's CI and Warden's Checkpoint are the
+  pre-deploy gate and `/quest-ship` verifies the live commit afterwards;
+  after each production deploy Quartermaster runs the Lighthouse
+  accessibility audit on production, unless the Quest declares
+  Preview-only audits.
+- **Quartermaster, `/quest-ship`** (`agentTemplatesVersion` `0.1.23` →
+  `0.1.24`) — follow both rules.
+
 ## [0.1.52] - 2026-12-20
 
 storva proposals, batch C (Product/Ideation).
@@ -277,15 +291,3 @@ From storva's second `/quest-adopt` upgrade (its PR #5).
   new decision "closed".
 - **Documentation Guild** (`0.1.14` → `0.1.15`) — confirmation line of a
   moved ADR.
-
-## [0.1.35 / agentTemplatesVersion 0.1.14 / cli 0.8.0] - 2026-12-03
-
-### Added
-- **Architecture Guild** (`0.1.18` → `0.1.19`) — codemap "Features" section
-  for flat folders over 20 files; `docs/architecture.md` at most 300 lines.
-- **AI/Agents Guild** (`0.1.19` → `0.1.20`) — the new limit in "Size
-  limits"; Loremaster and Warden follow both rules.
-- **`bin/cli.js`** (`package.json` `0.7.0` → `0.8.0`) — `check` covers
-  `docs/architecture.md`. A Quest over the limit fails CI once it pins
-  this version.
-- **Archives** — `agentTemplatesVersion` `0.1.5` and `0.1.6` moved.

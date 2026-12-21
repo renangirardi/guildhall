@@ -108,7 +108,9 @@ that's this Quest's type, say so, set `steps.quartermaster.status` to
 present Quartermaster's own Checkpoint below before moving to Scribe —
 see "Recording the deploy" for what the empty-deploy case looks like.
 Otherwise, Quartermaster runs the full suite (a regression blocks the
-deploy), verifies every blocking check, deploys, and
+deploy), verifies every blocking check, deploys (or, when the host
+deploys on merge, confirms the live commit — Ops/Infra Guild annex
+`pipeline-cases.md`), and
 begins post-deploy monitoring exactly as its own template already
 describes. On completion, set `steps.quartermaster.status` to `done`,
 write the progress file, and proceed to Quartermaster's own Checkpoint
