@@ -3,7 +3,7 @@ name: quest-ship
 description: >-
   Repeatable, on demand. Publishes what's been built since the last
   deploy: a scope Checkpoint first, then Quartermaster (verifies the
-  staged deployment the developer promotes) and Scribe (docs), each with
+  staged deployment and promotes it) and Scribe (docs), each with
   its own Checkpoint (AI/Agents Guild, "Orchestration model" and
   "Per-agent Checkpoints"). Appends
   to `.quest-progress.json` `deploys`. Requires `foundation` `done` and
@@ -20,7 +20,7 @@ Maintainers only — see `references/naming-note.md`.
 ## Purpose and scope
 Orchestrates the third of three Quest-phase skills (AI/Agents Guild,
 "Orchestration model — three Quest-phase skills"): a scope Checkpoint,
-verifying the staged deployment the developer promotes (ADR 0013), and an
+verifying and promoting the staged deployment (ADR 0013, 0014), and an
 incremental docs update, publishing whatever is ready now. Sequence:
 ```
 Checkpoint (scope — review what's new since last deploy) →
@@ -107,20 +107,22 @@ Otherwise, Quartermaster runs the full suite (a regression blocks),
 verifies every blocking check, finds the staged production deployment of
 the shipped commit and audits it (Ops/Infra annex `vercel-preset.md`,
 "Staged production deployments"; a host that deploys on merge:
-`pipeline-cases.md`), as its template describes. It never promotes.
+`pipeline-cases.md`), and promotes it when every check passed, as its
+template describes.
 On completion, set `steps.quartermaster.status` to `done`,
 write the progress file, and proceed to Quartermaster's own Checkpoint
 below — do not proceed to Scribe in the same reply.
 
-**Checkpoint (Quartermaster).** Present what was verified and the staged
-deployment's URL (point at the output, don't re-paste it), note
-`steps.quartermaster.checkpoint` as `pending`, write the progress file,
-and end with the "Next step" line (AI/Agents Guild): how to promote that
-deployment, and that production changes then. **End your turn.** On the
-developer's next message saying it is promoted: confirm production now
-serves that commit (`vercel ls --prod` or the healthcheck), set
-`deployedAt` and the field to `approved`, and proceed to Scribe in the
-same reply. If it isn't live yet, say so and wait. If they ask for changes (including a
+**Checkpoint (Quartermaster).** Present what was verified and what went
+live (point at the output, don't re-paste it), set `deployedAt` when
+production serves the commit, note `steps.quartermaster.checkpoint` as
+`pending`, write the progress file, and end with the "Next step" line
+(AI/Agents Guild). **End your turn.** If Quartermaster could not promote
+(no login), the line says how the developer promotes; on their message
+that it is done, confirm production serves the commit
+(`vercel ls --environment production` or the healthcheck) and set
+`deployedAt`. On approval, set the field to `approved` and proceed to
+Scribe in the same reply. If they ask for changes (including a
 rollback, which stays gated by Quartermaster's own
 `agent-recommended, human-confirmed` rule regardless of this Checkpoint),
 route back to Quartermaster and leave the Checkpoint unresolved.

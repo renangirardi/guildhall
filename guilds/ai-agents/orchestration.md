@@ -41,8 +41,8 @@ file's own `name:` frontmatter field — the same rule the retired
   backlog to reach `done`; it publishes whatever is ready as of that
   invocation. Each run: a Checkpoint reviews everything built since the
   last deploy and decides the deploy's scope *before* any agent acts,
-  Quartermaster verifies the staged deployment the developer then
-  promotes (ADR 0013) and monitors, and Scribe writes an *incremental*
+  Quartermaster verifies and promotes the staged deployment (ADR 0013,
+  0014) and monitors, and Scribe writes an *incremental*
   documentation update — never a single "final documentation" pass, since
   further `/quest-ship` runs may still follow. Quartermaster and Scribe
   each get their own Checkpoint too, once their work is done (below) —
@@ -115,8 +115,8 @@ line, `**Next step**:`, saying what the developer does now and what it
 changes. One or two sentences, with the exact command, PR or URL. E.g.
 `/quest-forge`: "merge PR #42; production does not change. Then
 `/quest-forge <next>`, or `/quest-ship` to publish." `/quest-ship`:
-"promote `<url>` (Deployments > it > Promote, or `vercel promote
-<url>`); production changes now." Why: the developer should never have
+"approve to let Scribe update the docs; production already serves
+`<commit>`." Why: the developer should never have
 to work out what an approved Checkpoint left for them (ADR 0013).
 > Enforcement: agent-reviewed — a final Checkpoint without the line is a
 > process gap.
