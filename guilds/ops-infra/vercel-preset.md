@@ -65,11 +65,19 @@ Merging to `main` must not change production (ADR 0013). On Vercel:
 2. `docs/architecture.md` states it, and `deploys[]` in
    `.quest-progress.json` records the commit each ship made live.
 3. At `/quest-ship`, Quartermaster finds the staged deployment of the
-   shipped commit (`vercel ls --prod` or the dashboard), verifies it, and
-   tells the developer how to promote it: Deployments > the deployment >
-   Promote, or `vercel promote <url>`. Promotion reuses the build.
-4. First ship after the switch: confirm whether the staged URL is behind
+   shipped commit (`vercel ls --environment production`), verifies it,
+   and promotes it: `vercel promote <url> --yes` (reuses the build). Then
+   `vercel promote status` and the healthcheck confirm production serves
+   that commit (ADR 0014).
+4. **Authentication**: the developer's Vercel CLI login in a local
+   session, or `VERCEL_TOKEN` (scoped to the team, with an expiry)
+   elsewhere; never committed or written to a file. If `vercel whoami`
+   fails, Quartermaster does not promote or ask for a token: its "Next
+   step" tells the developer to promote (Deployments > the deployment >
+   Promote) or to log in and re-run.
+5. First ship after the switch: confirm whether the staged URL is behind
    Deployment Protection (Lighthouse then needs Protection Bypass for
    Automation) and whether Vercel sends `deployment_status` for it.
 > Enforcement: agent-reviewed — Quartermaster reports the setting's
-> state; a merge that reached production unpromoted is a process gap.
+> state; a merge that reached production unpromoted, or a promotion
+> without passing checks, is a process gap.

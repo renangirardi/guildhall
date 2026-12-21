@@ -157,9 +157,9 @@ the skills enforce the rest at each Checkpoint.
 - **Staged production** — every merge to `main` builds a production
   deployment, with production variables and its own URL, that is not
   live yet. Setup: annex `vercel-preset.md` (ADR 0013).
-- **Production** — goes live only when the developer promotes a staged
-  deployment at `/quest-ship`, after Quartermaster verifies it. A host
-  with no staged deployments: annex `pipeline-cases.md`.
+- **Production** — changes only at `/quest-ship`: Quartermaster verifies
+  the staged deployment and promotes it (ADR 0014). A host with no staged
+  deployments: annex `pipeline-cases.md`.
 - **Preview** — every pull request gets an automatic preview deployment
   via Vercel's GitHub integration, with its own URL, at no extra
   configuration. This is the artifact used for the pre-deploy Checkpoint

@@ -2,7 +2,7 @@
 
 ## Status
 Accepted — 2026-12-21. Supersedes ADR 0013's "the developer promotes";
-the rest of ADR 0013 stands. Step 1 done; steps 2-4 pending.
+the rest of ADR 0013 stands. Steps 1-2 done; steps 3-4 pending.
 
 Confirmed by the developer in conversation, 2026-12-21.
 

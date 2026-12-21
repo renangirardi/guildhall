@@ -110,7 +110,7 @@ What replaces those gates:
 > Quartermaster before deploying).
 
 ## A host that deploys on merge
-The default is a staged deployment the developer promotes ("Environment
+The default is a staged deployment Quartermaster promotes ("Environment
 strategy", ADR 0013). When the host can't stage one, or the Quest hasn't
 turned it on yet, production already serves the merged code before
 `/quest-ship` starts:
