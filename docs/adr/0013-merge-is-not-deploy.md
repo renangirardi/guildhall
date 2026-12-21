@@ -3,7 +3,8 @@
 ## Status
 Accepted — implemented 2026-12-21 (guildhallVersion 0.1.54,
 agentTemplatesVersion 0.1.25). Each Quest still has to turn staged
-deployments on (Ops/Infra annex `vercel-preset.md`).
+deployments on (Ops/Infra annex `vercel-preset.md`). Who promotes:
+superseded by ADR 0014 (Quartermaster promotes).
 
 Confirmed by the developer in conversation, 2026-12-21.
 

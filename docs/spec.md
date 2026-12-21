@@ -186,7 +186,7 @@ Todas as 11 estão completas. Arquivos em `guilds/`, registrados em
 1. **Checkpoint de escopo** — você escolhe quais features `done` ainda
    não publicadas entram.
 2. **Quartermaster** verifica o deploy staged do commit (suíte, CI,
-   Lighthouse na URL dele) → Checkpoint; você o promove (ADR 0013).
+   Lighthouse na URL dele) e o promove → Checkpoint (ADR 0013, 0014).
 3. **Scribe** atualiza a documentação só para as features desse deploy
    → Checkpoint.
 
@@ -318,9 +318,8 @@ guild").
 
 ## 9. Histórico de decisões (ADRs)
 
-Decisões e seu contexto vivem em `docs/adr/`, no formato da
-Documentation Guild ("ADR format"). Este spec descreve só o estado
-atual; o histórico de versões detalhado está no `CHANGELOG.md`.
+Decisões e contexto em `docs/adr/` (Documentation Guild, "ADR format");
+este spec é só o estado atual; versões no `CHANGELOG.md`.
 
 | ADR  | Decisão | Data |
 | ---- | ------- | ---- |
@@ -337,6 +336,7 @@ atual; o histórico de versões detalhado está no `CHANGELOG.md`.
 | 0011 | Modelo explícito por agente | 2026-12-14 |
 | 0012 | Um arquivo por proposta e por process gap | 2026-12-14 |
 | 0013 | Merge na `main` não publica; `/quest-ship` promove | 2026-12-21 |
+| 0014 | O Quartermaster promove o deploy staged | 2026-12-21 |
 
 Referências antigas a "master spec, section 9" apontam para cá.
 
