@@ -178,14 +178,15 @@ Todas as 11 estão completas. Arquivos em `guilds/`, registrados em
 3. **Sentinel** gera os testes (Testing/QA) → Checkpoint.
 4. **Warden** revisa (Security + Code Style, incluindo idioma; confere
    mocks × contrato) → Checkpoint. Se reprovar, o ciclo Artificer →
-   Sentinel → Warden se repete, com Checkpoint em cada passo.
+   Sentinel → Warden se repete. Aprovado, o PR entra na `main`, o que
+   não publica: o host gera um deploy de produção *staged* (ADR 0013).
 
 **`/quest-ship`:**
 
 1. **Checkpoint de escopo** — você escolhe quais features `done` ainda
    não publicadas entram.
-2. **Quartermaster** faz deploy e monitoramento (Ops/Infra + Monitoring)
-   → Checkpoint.
+2. **Quartermaster** verifica o deploy staged do commit (suíte, CI,
+   Lighthouse na URL dele) → Checkpoint; você o promove (ADR 0013).
 3. **Scribe** atualiza a documentação só para as features desse deploy
    → Checkpoint.
 
@@ -193,8 +194,7 @@ Todas as 11 estão completas. Arquivos em `guilds/`, registrados em
 Warden, com Checkpoint em cada um; documenta o código, põe as ferramentas
 e a linha de base, e registra desvios em `docs/conformance.md`.
 
-**Chronicle:** não é etapa de nenhuma skill — qualquer agente registra
-uma proposta a qualquer momento (seção 6).
+**Chronicle:** não é etapa de skill; qualquer agente propõe (seção 6).
 
 ### 5.1 Orquestração dos agentes
 
@@ -205,10 +205,11 @@ human-confirmed` (seção 10).
 - Cada agente é um subagente real do Claude Code, um arquivo por papel
   em `templates/claude/agents/`, com `model:` explícito (seção 2, ADR
   0011); uma Quest o troca em `modelOverrides` no `quest-manifest.json`.
-- As skills ficam em `templates/claude/skills/<dir>/SKILL.md`; o comando
-  vem do nome do diretório, não do campo `name:`.
+- Skills em `templates/claude/skills/<dir>/SKILL.md`; o comando é o `<dir>`.
 - Checkpoint não é mecanismo especial: a skill apresenta o relatório e
   termina o turno; a retomada vem da próxima mensagem do desenvolvedor.
+  O último Checkpoint de cada skill termina com uma linha "Next step":
+  o que o desenvolvedor faz agora e o que isso muda (ADR 0013).
   A rodada de intake do Herald usa o mesmo mecanismo, mas não é
   Checkpoint (pergunta antes, não aprova depois).
 - Progresso fica em `.quest-progress.json` na raiz da Quest (AI/Agents
@@ -335,9 +336,9 @@ atual; o histórico de versões detalhado está no `CHANGELOG.md`.
 | 0010 | Menos tokens no `/quest-forge` | 2026-12-04 |
 | 0011 | Modelo explícito por agente | 2026-12-14 |
 | 0012 | Um arquivo por proposta e por process gap | 2026-12-14 |
+| 0013 | Merge na `main` não publica; `/quest-ship` promove | 2026-12-21 |
 
-Referências antigas a "master spec, section 9" (MVP, retrospectiva)
-apontam para esta tabela.
+Referências antigas a "master spec, section 9" apontam para cá.
 
 ---
 
@@ -383,8 +384,7 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Stack padrão para Quests `cli` e `script`** — gap real: Architecture,
   Code Style e outras só definem conteúdo para `web-app`/`api`. Resolver
   quando uma Quest desse tipo for tentada.
-- **Tag de severidade em `process-gaps/`** — adiado até haver entradas
-  reais suficientes para saber se a distinção é necessária.
+- **Tag de severidade em `process-gaps/`** — adiado até haver entradas reais.
 - **Propostas abertas do guildhall** — ver `guild-proposals/README.md`
   (sincronização cruzada com o spec; check exigindo referência de volta;
   gate de rollback do Quartermaster no nível de ferramenta).
