@@ -33,11 +33,20 @@ optional" discipline as the Quest Brief above:
    it is refused. Why: a criterion whose own example can't be stored can
    never pass (storva, `workout-history`). A criterion that widens what
    an earlier feature restricted lists each existing test assertion it
-   changes, by file and line, and says what stays asserted, so Sentinel
+   changes, by file and line (or by subject, Testing/QA Guild's
+   regression annex), and says what stays asserted, so Sentinel
    doesn't guess how far to loosen them (quest-ledger).
    A Brief that adds a URL or query parameter states what an absent,
    empty, unknown or repeated value does: the page never crashes, never
    silently changes totals, and says what it ignored (quest-ledger).
+   A Brief that shows or stores a computed figure (count, average,
+   percentage, total, trend) states for each: the formula; the window
+   (start, end, which timestamp, inclusive ends, local time or fixed
+   milliseconds); what is excluded and whether that is shown; rounding,
+   units and zero; and one worked example — a small dataset with a record
+   on each boundary and one excluded record, and the exact output, which
+   a criterion tests. Why: left unstated, the implementer picks silently
+   and a later test only freezes the pick (storva, `progress-dashboard`).
 6. **Edge cases** — inputs, states, or conditions specific to this
    feature that Sentinel's tests (Testing/QA Guild) and Warden's review
    need to know about explicitly, rather than discovering them
@@ -90,8 +99,14 @@ Artificer pass through three separate deferrals no one re-checked.
   referencing records block it. Default: block while live records
   reference it; historical records keep a snapshot of what they show and
   never block.
+- A Brief that ships default records the app writes itself states:
+  when they are written (fresh store, upgrade, or both), once only;
+  whether a deleted or edited default is ever re-created (default:
+  never); whether defaults are marked or ordinary records (default:
+  ordinary); what an import does with them (default: replaces them,
+  never seeds); and that each passes the record's own schema.
 Evidence: storva, `/quest-forge` `pwa-offline-shell` and
-`exercise-management`, 2026-11.
+`exercise-management`, 2026-11; `muscle-group-management`, 2026-12.
 > Enforcement: agent-reviewed — at Herald's Checkpoint.
 
 ## Herald's authority: what it infers versus what it asks

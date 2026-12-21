@@ -11,6 +11,17 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.52] - 2026-12-20
+
+storva proposals, batch C (Product/Ideation).
+
+### Changed
+- **Product/Ideation Guild** (`0.1.18` → `0.1.19`) — a Feature Brief
+  that shows a computed figure states its formula, window, exclusions
+  and rounding, with a worked example a criterion tests. A Brief that
+  ships default records states when they are written, that a deleted
+  one never returns, and what an import does with them.
+
 ## [0.1.51] - 2026-12-20
 
 storva proposals, batch B (UX/Frontend).
@@ -278,18 +289,3 @@ From storva's second `/quest-adopt` upgrade (its PR #5).
   `docs/architecture.md`. A Quest over the limit fails CI once it pins
   this version.
 - **Archives** — `agentTemplatesVersion` `0.1.5` and `0.1.6` moved.
-
-## [0.1.34 / agentTemplatesVersion 0.1.13] - 2026-12-03
-
-From storva's `/quest-adopt` upgrade (its PR #4).
-
-### Changed
-- **Ops/Infra Guild** (`0.1.10` → `0.1.11`) — jobs after a skippable job;
-  secret scan permission on PRs; Quests not linked to Vercel; Dependabot
-  commits on `main`; coverage ratchet rounds down; CI-only secrets in
-  `.env.example`.
-- **Code Style Guild** — `lint-config.md` sets `tsPreCompilationDeps`, so
-  type-only imports are checked. No own changelog; this is the record.
-- **`/quest-adopt`** — the baseline has its own commit; new decision
-  "tooling" for work that is not a feature.
-- **ADR 0009** — upgrade validated; adoption unproven.

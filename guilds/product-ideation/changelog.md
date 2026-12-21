@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/product-ideation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.19** (2026-12-20) — `feature-brief-mode.md`: computed figures are
+  defined fully with a worked example; default records state when they are
+  written and never return. From storva.
 - **0.1.18** (2026-12-14) — `feature-brief-mode.md`: widening criteria list the
   assertions they change; URL parameters state absent/empty/unknown/
   repeated values. `vision-mode.md`: one backlog entry per capability
