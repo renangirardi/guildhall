@@ -31,7 +31,7 @@ function quest(t) {
   };
 }
 
-for (const type of ["web-app", "api", "cli", "script"]) {
+for (const type of ["web-app", "api", "mobile", "cli", "script"]) {
   test(`init of a ${type} Quest passes check`, (t) => {
     const q = quest(t);
     assert.strictEqual(q.run("init", `--type=${type}`).status, 0);
@@ -50,6 +50,22 @@ test("init installs the default stack profile for the type", (t) => {
   cli.run("init", "--type=cli");
   assert.strictEqual(JSON.parse(cli.read(LOCK)).stack, "custom");
   assert.ok(!cli.has("guilds/stack"));
+});
+
+test("a mobile Quest gets the UI and deploy Guilds, Quartermaster and its own stack", (t) => {
+  const q = quest(t);
+  q.run("init", "--type=mobile");
+  for (const g of ["ux-frontend", "ops-infra", "monitoring", "data"]) assert.ok(q.has(`guilds/${g}.md`));
+  assert.ok(q.has(".claude/agents/quartermaster.md"));
+  assert.strictEqual(JSON.parse(q.read(LOCK)).stack, "custom");
+});
+
+test("update reports a custom stack with no profile yet", (t) => {
+  const q = quest(t);
+  q.run("init", "--type=mobile");
+  assert.match(q.run("update").stdout, /build\.md is missing/);
+  q.write("guilds/stack/build.md", "mine");
+  assert.doesNotMatch(q.run("update").stdout, /build\.md is missing/);
 });
 
 test("init rejects an unknown stack and writes nothing", (t) => {

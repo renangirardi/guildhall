@@ -39,7 +39,8 @@ the mode is chosen, what is written to `.quest-progress.json`, how to
 resume, and how deviations are decided. Then check, and stop at the first
 that fails:
 1. `.guildhall-lock.json` exists. If not: the developer runs
-   `guildhall init . --type=<type>`, then commits.
+   `guildhall init . --type=<type> --stack=<stack>` (`custom` when no
+   profile in guildhall fits the project), then commits.
 2. `.claude/agents/{herald,loremaster,artificer,warden}.md` exist, and
    `docs/codemap.md` does. If not: the developer runs
    `guildhall update .`, then commits.
@@ -86,11 +87,13 @@ rather than stated by the developer.
 **2. Loremaster.** Delegate to `loremaster` in Adopt mode. It writes
 `docs/codemap.md` from the real code, `docs/architecture.md` as it is
 (adoption; in an upgrade only what is stale), and the Architecture and
-Data rows of `docs/conformance.md`. In an upgrade, first write to
+Data rows of `docs/conformance.md`; with stack `custom`, also any missing
+file of `guilds/stack/`. In an upgrade, first write to
 `.git/quest-adopt/` (never committed) the Guild diff of the update commit
 (`git diff <commit>^ <commit> -- guilds/`) and `docs/architecture.md` as
 of HEAD, and give both paths in the delegation: Loremaster has no shell.
-**Checkpoint (Loremaster)**: the codemap's modules and every deviation,
+**Checkpoint (Loremaster)**: the codemap's modules, the stack profile if
+it wrote one, and every deviation,
 one decision each ("Deciding a deviation" in the reference file).
 
 **3. Artificer.** Delegate to `artificer` in Adopt mode, with the decisions
@@ -123,7 +126,7 @@ entry to `done` with `completedAt`, and end with the "Next step" line
 Do not add, weaken or route around a subagent's own
 `agent-recommended, human-confirmed` gate. If one stops, record the state
 and end your turn. Nothing here deploys, pushes, rewrites history, or
-changes remote settings (branch protection, Vercel, secrets): list those
+changes remote settings (branch protection, the host, secrets): list those
 for the developer.
 
 ## Before you finish (any step, any turn)

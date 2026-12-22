@@ -33,8 +33,8 @@ write them retroactively.
 2. `docs/quest-brief.md` (`Type` decides which README sections apply)
    and the features this deploy includes (`.quest-progress.json`,
    the current `deploys` entry's `featuresIncluded`).
-3. `guilds/ux-frontend.md`, "Accessibility documentation" — only for
-   `web-app` Quests.
+3. `guilds/ux-frontend.md`, "Accessibility documentation" — only when
+   that Guild is installed.
 4. `guilds/ai-agents.md` (core) — authority, `draft` fallback.
 
 ## Task
@@ -43,7 +43,7 @@ write them retroactively.
    (pointing to `mocks/` and `docs/integration-contract.md` when they
    exist), scripts, Deployment (not for `cli`/`script`), Architecture
    notes (pointer to `docs/adr/` and `docs/codemap.md`), Accessibility
-   (`web-app` only, pointer to `docs/accessibility.md`). Link, never
+   (only with a UI, pointer to `docs/accessibility.md`). Link, never
    restate, the Quest Brief.
 2. **Consistency checks**: ADRs numbered without gaps or duplicates and
    with a valid status (an `Accepted` ADR carries its confirmation

@@ -40,6 +40,8 @@ only named sections (ADR 0010). The notes say where to look first.
    `guilds/testing-qa/regression.md`.
 6. `guilds/ops-infra.md` — "What blocks a deploy", for CI status.
 7. `guilds/ai-agents.md` (core) — authority, `draft` fallback.
+8. `guilds/stack/build.md`, files it indexes whose trigger applies, and
+   `test.md`, "Running the suite" (the one partial read).
 
 ## Checklist
 Review the diff **and** every module on the impact list, not only new
@@ -59,14 +61,14 @@ code:
 - **Codemap**: `docs/codemap.md` matches the code — every module and
   dependency in the diff appears, nothing removed is still listed, and
   "Features", if required, names files that exist.
-- **Size and boundaries**: `eslint` (`max-lines`,
-  `max-lines-per-function`), `npm run lint:deps` and `guildhall check .`
+- **Size and boundaries**: lint (with the size limits), the
+  module-boundary check and `guildhall check .` (commands: stack profile)
   pass; a loosened lint config is a finding. With a violation baseline:
   any added entry, or a listed file that grew, is blocking
   (`guilds/code-style/violation-baseline.md`).
 - **Security**: no committed or hardcoded secrets; no real secret behind
-  `NEXT_PUBLIC_`; input validated at every trust boundary; no raw SQL,
-  unsanitized `dangerouslySetInnerHTML` or string-built shell command
+  a name the stack exposes to the client; input validated at every trust boundary; no raw SQL,
+  unsanitized raw HTML or string-built shell command
   without its one-sentence justification; each new dependency justified.
 - **Code Style**: lint/format, naming, commit and branch format, no dead
   code, comments explain why rather than what.
@@ -84,7 +86,7 @@ Review the project, not a diff, against the Guilds in
 `.guildhall-lock.json` (in an upgrade, the rules new or changed since
 `from`). Use searches and tool output; sample files where a search can't
 decide, and say what you did not read. Always check secrets (tracked files
-and git history), input validation at every boundary, `npm audit`, the
+and git history), input validation at every boundary, the dependency audit, the
 suite against "Before" in `docs/conformance.md`, the codemap, and that
 the diff changed no source outside "fix now" rows.
 Report rows for `docs/conformance.md` with a proposed decision. Don't

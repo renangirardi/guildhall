@@ -1,10 +1,10 @@
 # UX/Frontend Guild
 
-> Applies to: `web-app` Quests — any Quest with a visual interface a user
+> Applies to: `web-app` and `mobile` Quests — any Quest with a visual interface a user
 > interacts with directly.
 > Not applicable to: `api`, `cli`, and `script` Quests — none of these
 > render a UI, so there is nothing for a token scale or an accessibility
-> rule to apply to. Matches this Guild's `appliesTo: ["web-app"]` entry in
+> rule to apply to. Matches this Guild's `appliesTo` entry in
 > `guilds/manifest.json`.
 > Scope: principles, for any stack. How they are met in the Quest's UI
 > technology is in its stack profile, `guilds/stack/ui.md` (ADR 0015).

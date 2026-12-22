@@ -1,6 +1,6 @@
 # Monitoring/Observability Guild
 
-> Applies to: Quests with a deploy target (web-app, api)
+> Applies to: Quests with a deploy target (web-app, api, mobile)
 > Not applicable to: CLI and script Quests — nothing runs continuously
 > after the process exits, so there's nothing to observe in production.
 > Scope: principles, for any stack. Where logs and metrics live, and

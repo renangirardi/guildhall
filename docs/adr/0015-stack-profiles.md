@@ -2,7 +2,8 @@
 
 ## Status
 
-Accepted 2026-12-22 — implementation in progress (see "Steps").
+Accepted — steps 1 to 6 implemented 2026-12-22 (guildhallVersion 0.1.57,
+agentTemplatesVersion 0.1.28, CLI 0.12.0); step 7 pending.
 
 ## Context
 
@@ -76,5 +77,4 @@ into the profile; (6) agents and skills read `guilds/stack/`; type
 `mobile`; (7) validate on storva, which must keep the same rules, and on
 `pantry-planner-mobile` (Expo, `custom`).
 
-Steps 2 to 6 are released together: a version between them would leave
-Quests with rules missing or agents pointing at files not installed.
+Steps 2 to 6 are one release: a version between them would break Quests.

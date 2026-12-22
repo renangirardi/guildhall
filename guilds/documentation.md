@@ -2,7 +2,7 @@
 
 > Applies to: all Quests
 > Note: the "Post-incident documentation" rule below applies only to
-> Quests with a deploy target (web-app, api), matching the Monitoring
+> Quests with a deploy target (web-app, api, mobile), matching the Monitoring
 > Guild's own scope — a CLI/script Quest has no running incident to write
 > up.
 > Status: active
@@ -76,7 +76,7 @@ line):
    restatement of the WCAG baseline or score history it holds (UX/
    Frontend Guild's "Accessibility documentation" rule) — same
    source-of-truth discipline as the Quest Brief link above, one level
-   down. Present only for `web-app` Quests, matching that Guild's own
+   down. Present only for Quests with a UI, matching that Guild's own
    `appliesTo` scope in `guilds/manifest.json`; omitted entirely for any
    Quest type with no UI.
 > Enforcement: automated (custom) — a scaffold script generates the

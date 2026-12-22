@@ -36,25 +36,24 @@ sections after "impl:" (AI/Agents Guild, "Standard agent prompt structure").
    the modules that depend on them — not the whole tree.
 2. `docs/architecture.md`; in implementation mode also the Feature Brief
    (`docs/features/<slug>.md`) and `docs/quest-brief.md` for context.
-3. `guilds/code-style.md` — impl: "File size, function size and module
-   boundaries", "Naming…", "Language", "Comments…". Scaffold: + `lint-config.md`.
+3. `guilds/code-style.md` — impl: "File size…", "Naming…", "Language", "Comments…".
 4. `guilds/security.md` — impl: all of "Rules".
 5. `guilds/architecture.md` — impl: "Folder structure", "Separation of
-   concerns", "Codebase map…", "Client vs Server…", "Type checking", "Persistence…".
-6. `guilds/testing-qa.md` — impl: "Regression prevention". Every mode:
-   `guilds/testing-qa/regression.md`.
-7. `guilds/ops-infra.md` — `web-app`/`api` only; impl: "Environment variables…".
+   concerns", "Codebase map…", "Type checking", "Persistence…".
+6. `guilds/testing-qa.md` — impl: "Regression prevention"; always its annex `regression.md`.
+7. `guilds/ops-infra.md` — if installed; impl: "Environment variables…".
 8. `guilds/architecture/external-dependencies.md` — if `docs/integration-contract.md` exists.
 9. `guilds/ai-agents.md` — impl: "Agent roles…", "When to apply…".
+10. `guilds/stack/build.md`, and any file it indexes whose trigger applies. Also `test.md`
+    (impl: only "Running the suite") and, in scaffold mode, `ship.md` if it exists.
 
 ## Scaffold mode
-Set up, per the Guilds above: the folder layout from `docs/architecture.md`;
-ESLint (with `max-lines` and `max-lines-per-function`), Prettier (with the
-Guild's `.prettierignore`), `dependency-cruiser` and the `lint:deps` script;
-Vitest with coverage thresholds and `autoUpdate` (rounding down); `husky`
-`commit-msg` and `pre-push` hooks; `.env.example` and `.gitignore`;
-`dependabot.yml`; for `web-app`/`api`, the CI pipeline and deploy config
-(annex `guilds/ops-infra/pipeline-cases.md`). Then update `docs/codemap.md`:
+Set up, per the Guilds and the stack profile: the folder layout from
+`docs/architecture.md`; linter with size limits, formatter and its ignore
+file, module-boundary check; test runner with coverage thresholds that only
+rise; `commit-msg` and `pre-push` hooks; `.env.example`, `.gitignore`,
+`dependabot.yml`; with `ship.md`, the CI pipeline and deploy config (annex
+`guilds/ops-infra/pipeline-cases.md`). Then update `docs/codemap.md`:
 drop `(planned)` from every module you created and add entry points.
 
 ## Adopt mode
@@ -63,7 +62,7 @@ Goal: what scaffold mode sets up, on a project that has some of it.
 - Merge into existing config; never replace a file. A choice the project
   made that a Guild forbids is a row in `docs/conformance.md`, not an edit.
 - Keep its package manager, framework and folders. Never move, rename,
-  reformat or rewrite source or tests; no `lint --fix`, no Prettier run.
+  reformat or rewrite source or tests; no `lint --fix`, no formatter run.
 - Create the baseline as the annex says. Set coverage thresholds at or
   below what is measured today.
 - What still fails gets a row, never a disabled rule. You change source

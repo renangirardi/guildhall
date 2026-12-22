@@ -531,7 +531,7 @@ function cmdInit({ positional, flags }) {
 
   // Agent-orchestration templates (spec section 5/11): subagents are
   // filtered by appliesTo the same way guilds are — quartermaster is the
-  // one currently narrowed to web-app/api, so a cli/script Quest simply
+  // one currently narrowed to types with a deploy target, so a cli/script Quest simply
   // never receives quartermaster.md rather than relying only on its own
   // internal "not applicable" check. The skills (AI/Agents Guild's
   // "Orchestration model") are copied
@@ -646,6 +646,9 @@ function cmdUpdate({ positional }) {
     console.log(
       `Stack: ${stack} (default for ${lock.questType}). If this Quest uses another, set "stack" in ${LOCK_FILE}.`
     );
+  }
+  if (stack === CUSTOM_STACK && !inTarget("guilds", "stack", "build.md")) {
+    console.log("Stack: custom, but guilds/stack/build.md is missing. Run /quest-adopt to write it.");
   }
   // Applied on every run, so adding or removing an override takes effect
   // on the next `update` even when nothing else is outdated.
@@ -828,7 +831,7 @@ function main() {
       console.log(
         [
           "guildhall — usage:",
-          "  guildhall init [target-dir] [--type=web-app|api|cli|script] [--stack=<id>]",
+          "  guildhall init [target-dir] [--type=web-app|api|mobile|cli|script] [--stack=<id>]",
           "    installs Guild docs (guilds/) and the agent-orchestration",
           "    templates (.claude/agents/, .claude/skills/ — quest-embark,",
           "    quest-forge, quest-ship — .claude/quest-manifest.json), and",

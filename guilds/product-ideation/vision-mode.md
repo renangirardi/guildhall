@@ -26,8 +26,8 @@ what was actually wanted, 2026-08-30.
 1. **Problem and audience** — who actually uses this, and what pain it
    solves for them, in the developer's own words where the idea didn't
    already spell it out.
-2. **Type, confirmed** — `web-app | api | cli | script`; for `web-app`
-   or `api`, also single-user or multi-user, since that materially
+2. **Type, confirmed** — `web-app | api | mobile | cli | script`; for
+   the first three, also single-user or multi-user, since that materially
    changes what Loremaster designs next. Folds in the existing
    `type`-as-default-to-confirm rule below rather than asking it twice.
 3. **v1 boundaries** — what has to exist in the very first iteration
@@ -73,8 +73,8 @@ in order. None are optional — a section with genuinely nothing to say
 still exists, stating that explicitly (e.g. "Out of scope: none identified
 beyond the acceptance criteria above"), rather than being dropped:
 1. **Title** — the Quest's name, one line.
-2. **Type** — exactly one of `web-app | api | cli | script` (master spec,
-   section 3.1), using the same four values as `guilds/manifest.json`'s
+2. **Type** — exactly one of `web-app | api | mobile | cli | script` (master
+   spec, section 3.1), using the same values as `guilds/manifest.json`'s
    `appliesTo` lists. This is what the guildhall CLI uses to select which
    conditional Guilds apply to the Quest — a value outside this vocabulary,
    or more than one value, isn't a Brief the CLI can act on.

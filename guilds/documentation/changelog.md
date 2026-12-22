@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/documentation.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.19** (2026-12-22) — Deploy and accessibility rules cover the new
+  type `mobile` (ADR 0015).
 - **0.1.18** (2026-12-14) — "ADR format": the confirmation line wraps at 100
   characters. From quest-ledger.
 - **0.1.17** (2026-12-14) — "ADR format": a later Brief that refines an

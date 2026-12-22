@@ -11,6 +11,36 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.57 / agentTemplatesVersion 0.1.28 / cli 0.12.0] - 2026-12-22
+
+Guilds hold principles; a stack profile holds the stack (ADR 0015).
+
+### Added
+- **Stack profiles** — `stacks/nextjs-vercel/`, installed as
+  `guilds/stack/`: `build.md`, `test.md`, `ship.md`, plus files read on a
+  trigger. With `custom`, Loremaster writes the Quest's own.
+- **Quest type `mobile`** — core Guilds, UX/Frontend, the deploy Guilds
+  and Quartermaster; stack `custom` by default.
+- **`bin/cli.js`** (`package.json` `0.11.2` → `0.12.0`) — `init --stack`;
+  `update` refreshes the profile, never a `custom` one, and gives a lock
+  with no stack the default of its type; `check` covers profiles.
+
+### Changed
+- **Architecture** (`0.1.23`), **Testing/QA** (`0.1.13`), **Ops/Infra**
+  (`0.1.18`), **Monitoring** (`0.1.10`), **UX/Frontend** (`0.1.10`),
+  **Data**, **Code Style** and **Security** Guilds — rules of Next.js,
+  Vercel, Prisma, Vitest and the browser moved to the profile. Annexes
+  `lint-config.md`, `offline-pwa.md` and `vercel-preset.md` moved too.
+- **Security Guild** — nothing shipped to the user's device holds a
+  secret, in a browser bundle or an app binary.
+- **Ops/Infra Guild** — a release that can't be rolled back (an app-store
+  submission) is run by the developer, never by an agent.
+- **AI/Agents** (`0.1.31`), **Product/Ideation** (`0.1.20`) and
+  **Documentation** (`0.1.19`) Guilds — the new type and output location.
+- **Agents and skills** (`agentTemplatesVersion` `0.1.27` → `0.1.28`) —
+  read the profile: Sentinel `test.md`, Quartermaster `ship.md`, the
+  others `build.md`; only "Running the suite" where they just run tests.
+
 ## [0.1.56 / agentTemplatesVersion 0.1.27] - 2026-12-21
 
 Since merging no longer deploys, `/quest-ship` also ships app changes
@@ -249,46 +279,3 @@ Per-Quest model override (ADR 0011, step 5).
   each agent's `model:` to its override or back to the template's; it
   stops before writing anything if an override names an agent the Quest
   lacks or isn't a model name or id.
-
-## [0.1.41 / agentTemplatesVersion 0.1.20] - 2026-12-14
-
-Explicit model per agent (ADR 0011, steps 3 and 4).
-
-### Changed
-- **AI/Agents Guild** (`0.1.22` → `0.1.23`) — "Agent model choice": every
-  agent file declares `model:`; judgment roles take the most capable
-  model, volume roles a cheaper one.
-- **Agents** — `model: opus` for Herald, Loremaster and Warden;
-  `model: sonnet` for Artificer, Sentinel, Quartermaster and Scribe.
-- **`bin/cli.js`** (`package.json` `0.8.0` → `0.9.0`) — `check` fails on
-  an agent file (`.claude/agents/`, a Quest's own agents included) whose
-  frontmatter has no `model:`; the report reads "Markdown check" and
-  counts failing files.
-
-## [0.1.40 / agentTemplatesVersion 0.1.19] - 2026-12-04
-
-Feature size cap (ADR 0010, step 5).
-
-### Changed
-- **Product/Ideation Guild** (`0.1.15` → `0.1.16`) — "Feature size: one
-  Artificer pass" in the Feature Brief Mode annex: Herald proposes
-  slices before writing a Brief with more than six acceptance criteria,
-  more than one new `/lib` module or screen, or a part usable alone.
-- **Herald** — checks size first in Feature Brief Mode.
-- **`/quest-forge`** — a split proposal ends the turn with no
-  `features[]` entry; the slice Herald writes becomes the run's feature.
-
-## [0.1.39 / agentTemplatesVersion 0.1.18] - 2026-12-04
-
-Fix mode for the Warden fix cycle (ADR 0010, step 4).
-
-### Changed
-- **AI/Agents Guild** (`0.1.21` → `0.1.22`) — `.quest-progress.json`
-  gains optional `features[].fixFindings`: the findings the developer
-  asked to fix, kept on disk across `/clear`.
-- **`/quest-forge`** — the Warden Checkpoint writes `fixFindings` on a
-  fix and removes it on approval; Artificer and Sentinel run in fix mode
-  while it exists.
-- **Artificer, Sentinel** — new "Fix mode": read the findings, the files
-  involved and the Guild sections cited instead of the full list; change
-  or test only what the findings name.

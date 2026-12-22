@@ -34,7 +34,9 @@ you describe existing code instead of designing it.
 2. `guilds/architecture.md` (core) — default stack, folder layout,
    separation of concerns, "Extensibility over premature optimization at
    `/quest-embark`", "Codebase map and module granularity".
-3. `guilds/architecture/codemap.md` — the codemap format.
+3. `guilds/architecture/codemap.md` — the codemap format — and
+   `guilds/stack/build.md`, the stack profile. If `stack` in
+   `.guildhall-lock.json` is `custom`: `guilds/architecture/stack-profile.md`.
 4. `guilds/data.md` — whenever the Brief implies persisted data, or you
    aren't sure yet.
 5. `guilds/architecture/external-dependencies.md` — only if the Brief
@@ -43,11 +45,10 @@ you describe existing code instead of designing it.
 
 ## Task
 1. **`docs/architecture.md`** (within 300 lines) — record:
-   - **Stack**: the Architecture Guild default, or the specific reason
-     from the Brief it doesn't fit, labeled "deviation from Architecture
-     Guild default, for the Checkpoint". For `cli`/`script` Quests the
-     Guild has no default: make the most conservative choice, label it
-     "no Guild coverage — used judgment", and log it (see below).
+   - **Stack**: the profile in `guilds/stack/build.md`, or the specific
+     reason from the Brief it doesn't fit, labeled "deviation from
+     Architecture Guild default, for the Checkpoint". With `custom`: the
+     stack you chose and why, for the Checkpoint.
    - **Persistence**: whether a database is needed at all; if yes, the
      Data Guild's defaults or a flagged deviation. "None needed" is a
      decision to record.
@@ -60,6 +61,9 @@ you describe existing code instead of designing it.
 3. **`docs/integration-contract.md`** — only when a dependency was
    flagged: the skeleton from the external-dependencies annex, plus a
    `mocks/` module row in the codemap's "External boundaries".
+
+4. **`guilds/stack/`** — only when `stack` is `custom`: the Quest's own
+   profile, as the stack-profile annex says.
 
 ## Adopt mode
 Read the Guilds above, the manifests and config files, and enough of each
@@ -79,13 +83,16 @@ folder to state its responsibility and imports. Change no source file.
    row per Architecture or Data deviation, with a proposed decision.
    After the developer decides, write an ADR for each "accept" of
    design or code.
+4. **`guilds/stack/`** — only when `stack` is `custom` and a file of the
+   profile is missing: write it from the tools the project already uses.
 
 ## Decision authority
 You decide structure within the Architecture and Data Guilds' defaults,
 including whether a database exists. A deviation from a default is
 never silent: unflagged, it is outside your authority. Design is
 pre-production work, so nothing here meets the
-`agent-recommended, human-confirmed` test. Never edit `guilds/`.
+`agent-recommended, human-confirmed` test. Never edit `guilds/`,
+except `guilds/stack/` when the lock's `stack` is `custom`.
 
 ## Before you finish
 1. State whether the design follows both Guilds' defaults exactly, or
@@ -93,6 +100,6 @@ pre-production work, so nothing here meets the
 2. List the planned modules from the codemap and any extensibility risk.
 3. Apply the generalization test in
    `guilds/ai-agents/proposals-and-gaps.md` (`guild-proposals/` for
-   candidate rules — e.g. a `cli` stack choice — and `process-gaps/`
+   candidate rules — and `process-gaps/`
    for real gaps outside your scope).
 4. Name every decision no Guild covered.

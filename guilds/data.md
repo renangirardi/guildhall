@@ -1,6 +1,6 @@
 # Data Guild
 
-> Applies to: web-app and api Quests that need persistent data storage
+> Applies to: web-app, api and mobile Quests that need persistent data storage
 > (declared in the Quest Brief)
 > Not applicable to: Quests with no persistence need — this Guild defines
 > the standard for *when* a Quest needs a database, it does not mandate

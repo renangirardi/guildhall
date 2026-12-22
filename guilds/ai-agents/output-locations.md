@@ -41,6 +41,9 @@ convention.
   when Herald's intake flagged an external dependency. Defined by:
   Architecture Guild, "External dependencies — mocking and the
   integration contract"
+- **Loremaster** (`/quest-embark`, `/quest-adopt`) — `guilds/stack/`,
+  only when the lock's `stack` is `custom`. Defined by: Architecture
+  Guild, annex `stack-profile.md`
 - **Artificer** (Builder, `/quest-embark` (scaffold) + `/quest-forge
   <feature>` (implementation)) — The Quest's own source tree (scaffold +
   feature code) — not a single file. Defined by: Architecture Guild,

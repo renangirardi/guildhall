@@ -7,7 +7,7 @@
 
 ## Post-incident documentation
 Closes the Monitoring Guild's "Post-incident documentation format" item.
-Applies only to Quests with a deploy target (web-app, api) — matching
+Applies only to Quests with a deploy target (web-app, api, mobile) — matching
 the Monitoring Guild's own scope, since a CLI/script Quest has no running
 process to have an incident in.
 

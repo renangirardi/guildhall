@@ -54,8 +54,8 @@ relevant to its type:
 guildhall init ./my-quest --type=web-app
 ```
 
-Quest types currently recognized: `web-app`, `api`, `cli`, `script`
-(see `guilds/manifest.json` for which guilds apply to each).
+Quest types currently recognized: `web-app`, `api`, `mobile`, `cli`,
+`script` (see `guilds/manifest.json` for which guilds apply to each).
 
 `--stack=<id>` picks the stack profile (ADR 0015), a folder of `stacks/`.
 Default: `nextjs-vercel` for `web-app` and `api`, `custom` for the others.

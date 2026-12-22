@@ -1,6 +1,6 @@
 # Ops/Infra Guild
 
-> Applies to: Quests with a deploy target (web-app, api)
+> Applies to: Quests with a deploy target (web-app, api, mobile)
 > Not applicable to: CLI and script Quests — there is nothing to deploy;
 > those Quests still get lint/test/build checks from the Code Style and
 > Testing/QA Guilds directly, without a deploy pipeline around them.
@@ -188,6 +188,9 @@ the skills enforce the rest at each Checkpoint.
 > unavailable.
 
 ### Rollback
+- A release that can't be rolled back (an app-store submission) is never
+  run by an agent: the Ops agent verifies the build and stops, and the
+  developer submits it.
 - To roll back a bad production deploy, make the last known-good
   deployment live again, without waiting on a new CI run. How: stack
   profile, "Rollback".

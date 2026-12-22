@@ -8,7 +8,7 @@
 - **0.1.23** (2026-12-22) — Principles only (ADR 0015): the Next.js stack,
   its folder names, "Client vs Server Components" and annex
   `offline-pwa.md` moved to the stack profile (`guilds/stack/`). "Folder
-  structure" now defines roles.
+  structure" now defines roles. New annex `stack-profile.md`.
 - **0.1.22** (2026-12-14) — `codemap.md`: every row within 100 characters.
   From quest-ledger.
 - **0.1.21** (2026-12-14) — `external-dependencies.md`: the integration

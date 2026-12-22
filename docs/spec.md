@@ -32,12 +32,12 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.56`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.27`**, CLI (`package.json`) **`0.11.2`**.
+  **`0.1.57`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.28`**, CLI (`package.json`) **`0.12.0`**.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
-  ADR 0015 (perfis de stack), passo 5; ADR 0009 (tag `v0.7.0`), adoção
+  ADR 0015 (perfis de stack), falta o 7; ADR 0009 (tag `v0.7.0`), adoção
   não provada; ADR 0010, passos 2 a 5. Economia de 0010/0011 não medida.
 
 ---
@@ -107,8 +107,8 @@ do projeto → decisão da Quest.
 Regras que valem só para um _tipo_ de Quest (ex: com interface visual)
 ainda são Guild, desde que consistentes para todo Quest daquele tipo.
 Cada Guild condicional declara o escopo no cabeçalho (`Applies to` /
-`Does not apply to`). O `type` da Quest (`web-app | api | cli | script`)
-é fixado no `init` e usado pelo CLI para escolher o que copiar.
+`Does not apply to`). O `type` da Quest (`web-app | api | mobile | cli |
+script`) é fixado no `init` e usado pelo CLI para escolher o que copiar.
 
 ### 3.2 Formato padrão de um documento de Guild
 
@@ -382,8 +382,8 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Design system da UX/Frontend Guild** — adiado de propósito. Começar
   só por tokens; extrair componentes (Button, Input, Card...) depois de
   se repetirem em 2-3 Quests com UI.
-- **Perfis de stack** — decidido no ADR 0015, em implementação. Até lá,
-  Architecture, Code Style e outras só cobrem a stack de `web-app`/`api`.
+- **Perfis de stack** (ADR 0015) — falta validar no `storva` e em uma Quest
+  `mobile` com perfil `custom`.
 - **Tag de severidade em `process-gaps/`** — adiado até haver entradas reais.
 - **Propostas abertas do guildhall** — ver `guild-proposals/README.md`
   (sincronização cruzada com o spec; check exigindo referência de volta;

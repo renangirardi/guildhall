@@ -106,8 +106,8 @@ present Quartermaster's own Checkpoint below before moving to Scribe —
 see "Recording the deploy" for what the empty-deploy case looks like.
 Otherwise, Quartermaster runs the full suite (a regression blocks),
 verifies every blocking check, finds the staged production deployment of
-the shipped commit and audits it (Ops/Infra annex `vercel-preset.md`,
-"Staged production deployments"; a host that deploys on merge:
+the shipped commit and audits it (stack profile, `guilds/stack/ship.md`;
+a host that deploys on merge: Ops/Infra annex
 `pipeline-cases.md`), and promotes it when every check passed, as its
 template describes.
 On completion, set `steps.quartermaster.status` to `done`,
@@ -121,7 +121,7 @@ production serves the commit, note `steps.quartermaster.checkpoint` as
 (AI/Agents Guild). **End your turn.** If Quartermaster could not promote
 (no login), the line says how the developer promotes; on their message
 that it is done, confirm production serves the commit
-(`vercel ls --environment production` or the healthcheck) and set
+(the stack profile's command or the healthcheck) and set
 `deployedAt`. On approval, set the field to `approved` and proceed to
 Scribe in the same reply. If they ask for changes (including a
 rollback, which stays gated by Quartermaster's own

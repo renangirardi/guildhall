@@ -5,6 +5,49 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.41 / agentTemplatesVersion 0.1.20] - 2026-12-14
+
+Explicit model per agent (ADR 0011, steps 3 and 4).
+
+### Changed
+- **AI/Agents Guild** (`0.1.22` → `0.1.23`) — "Agent model choice": every
+  agent file declares `model:`; judgment roles take the most capable
+  model, volume roles a cheaper one.
+- **Agents** — `model: opus` for Herald, Loremaster and Warden;
+  `model: sonnet` for Artificer, Sentinel, Quartermaster and Scribe.
+- **`bin/cli.js`** (`package.json` `0.8.0` → `0.9.0`) — `check` fails on
+  an agent file (`.claude/agents/`, a Quest's own agents included) whose
+  frontmatter has no `model:`; the report reads "Markdown check" and
+  counts failing files.
+
+## [0.1.40 / agentTemplatesVersion 0.1.19] - 2026-12-04
+
+Feature size cap (ADR 0010, step 5).
+
+### Changed
+- **Product/Ideation Guild** (`0.1.15` → `0.1.16`) — "Feature size: one
+  Artificer pass" in the Feature Brief Mode annex: Herald proposes
+  slices before writing a Brief with more than six acceptance criteria,
+  more than one new `/lib` module or screen, or a part usable alone.
+- **Herald** — checks size first in Feature Brief Mode.
+- **`/quest-forge`** — a split proposal ends the turn with no
+  `features[]` entry; the slice Herald writes becomes the run's feature.
+
+## [0.1.39 / agentTemplatesVersion 0.1.18] - 2026-12-04
+
+Fix mode for the Warden fix cycle (ADR 0010, step 4).
+
+### Changed
+- **AI/Agents Guild** (`0.1.21` → `0.1.22`) — `.quest-progress.json`
+  gains optional `features[].fixFindings`: the findings the developer
+  asked to fix, kept on disk across `/clear`.
+- **`/quest-forge`** — the Warden Checkpoint writes `fixFindings` on a
+  fix and removes it on approval; Artificer and Sentinel run in fix mode
+  while it exists.
+- **Artificer, Sentinel** — new "Fix mode": read the findings, the files
+  involved and the Guild sections cited instead of the full list; change
+  or test only what the findings name.
+
 ## [0.1.38 / agentTemplatesVersion 0.1.17] - 2026-12-04
 
 Section-scoped reading for `/quest-forge` agents (ADR 0010, step 3).

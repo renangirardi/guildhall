@@ -129,7 +129,8 @@ Artificer in the same reply.
 `docs/architecture.md` and the planned modules in `docs/codemap.md`
 (point at the files, don't re-paste them), flag any deviation from the
 Architecture/Data Guild defaults Loremaster called out (including any
-extensibility risk it flagged for later revisiting),
+extensibility risk it flagged for later revisiting), and, with stack
+`custom`, the profile it wrote in `guilds/stack/`,
 note `foundation.steps.loremaster.checkpoint` as `pending`, write the
 progress file, and **end your turn**. On the developer's next message: if
 they approve, set that field to `approved` and proceed to Artificer in

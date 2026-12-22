@@ -27,17 +27,14 @@ The Documentation Guild's README rule already assumes the Quest Brief
 exists at `docs/quest-brief.md` and treats it as the Quest's single
 source of truth for the app's *vision*, never duplicated into the README
 itself — this Guild is what makes that assumption concrete. Section 3.1
-of the master spec defines the Brief's `type` field (`web-app | api | cli
-| script`), used by the guildhall CLI to decide which conditional Guilds
+of the master spec defines the Brief's `type` field (`web-app | api | mobile |
+cli | script`), used by the guildhall CLI to decide which conditional Guilds
 get copied into a new Quest — this Guild formalizes that field as a
 required part of the Quest Brief's format below, using the exact same
 vocabulary already in `guilds/manifest.json`'s `appliesTo` lists, not a
-second one that could drift out of sync with it. That the Architecture
-Guild has not yet defined a default stack or folder layout for
-`cli`/`script` Quests (its own "Out of scope," "Real gap") does not block
-this Guild: a Quest Brief only needs to name its `type` honestly, not
-resolve what that type's stack should be — that gap belongs to the
-Architecture Guild to close, not this one.
+second one that could drift out of sync with it. A Quest
+Brief only needs to name its `type` honestly; the stack is a separate
+choice (Architecture Guild, "Default stack").
 
 Consulted by Herald when drafting either brief, and by the developer at
 `/quest-embark`'s Checkpoint as the standard the Quest Brief is read

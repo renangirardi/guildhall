@@ -35,6 +35,7 @@ index (AI/Agents Guild, "Standard agent prompt structure").
 3. `guilds/testing-qa/regression.md` — baseline, failure classes,
    criteria-to-tests mapping, the Checkpoint "Suite" block.
 4. `guilds/testing-qa/test-techniques.md` — when its trigger applies.
+   `guilds/stack/test.md` — always; files it indexes, on their trigger.
 5. `docs/codemap.md` and Artificer's impact list — to find the modules
    whose existing tests matter most for this change.
 6. `guilds/architecture/external-dependencies.md` — only when
@@ -47,8 +48,8 @@ index (AI/Agents Guild, "Standard agent prompt structure").
    criterion. A criterion you can't test without a clarifying question
    is a finding against the Feature Brief: report it, don't guess.
 2. **Layer rules** (Testing/QA Guild): pure unit tests for `/lib`
-   (mock only true external boundaries); behavior-focused Testing
-   Library tests for stateful UI; handler-level integration tests for
+   (mock only true external boundaries); behavior-focused tests
+   for stateful UI; handler-level integration tests for
    API routes; stdout/stderr/exit-code tests for CLIs.
 3. **Beyond the happy path**: every suite has at least one invalid,
    empty/boundary or failure case — the test side of the Security
