@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/testing-qa.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.13** (2026-12-22) — Principles only (ADR 0015): Vitest, Testing
+  Library, their setup and commands moved to the stack profile
+  (`guilds/stack/test.md`), and tool recipes to its `test-recipes.md`.
 - **0.1.12** (2026-12-20) — `regression.md`: every editing agent runs and
   lists every CI-blocking command; test changes authorised by subject,
   checked both ways; an `act` flush is hygiene. From storva.

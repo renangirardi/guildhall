@@ -9,18 +9,12 @@
 Every agent or skill that runs the full suite (baseline, Artificer,
 Sentinel, Warden, Quartermaster) keeps its output short:
 1. A reporter that prints only counts and failures, and no console output
-   from tests: `vitest run --reporter=dot --silent`, or the runner's
-   equivalent. Never a per-test reporter (`json`, `verbose`) to the
-   terminal.
-2. Coverage only in a step that reports it (Sentinel, Quartermaster),
-   as totals: `--coverage --coverage.reporter=text-summary`. Never the
-   per-file table.
+   from tests. The exact command is in `guilds/stack/test.md`, "Running
+   the suite"; read only that section to run it. Never a per-test
+   reporter to the terminal.
+2. Coverage only in a step that reports it (Sentinel, Quartermaster), as
+   totals. Never the per-file table.
 3. To inspect one failure, re-run only that file, not the suite.
-4. `--silent` does not mute jsdom's virtual console ("Not implemented"
-   messages, e.g. canvas `getContext` from axe's color-contrast rule).
-   Stub the missing API in the test setup (e.g.
-   `HTMLCanvasElement.prototype.getContext`), and confirm the axe
-   results are unchanged after the stub.
 
 Why: per-test output grows with every feature and is read three or four
 times per `/quest-forge`, once per agent that runs the suite. Failure ids
@@ -48,9 +42,9 @@ For every test failing when the suite runs before a Checkpoint:
 - **New test failing** — the test didn't exist at baseline (added in
   this run; check with `git diff` against the baseline commit). Normal
   red-green work; it blocks until fixed, or accepted as a known defect.
-- **Regression** — the test existed at baseline and wasn't in
-  `failing`. Always blocks, with no accept-as-is. Artificer fixes the code, not the test
-  (rule 3), unless the Feature Brief changed the expected behavior.
+- **Regression** — the test existed at baseline and wasn't in `failing`.
+  Always blocks, with no accept-as-is. Artificer fixes the code, not the
+  test (rule 3), unless the Feature Brief changed the expected behavior.
 
 ## Characterizing untested code
 In a project whose `foundation.origin` is `adopt`, before a feature
@@ -84,7 +78,8 @@ Every Checkpoint from Artificer on opens with one block:
 - New tests failing: none
 - Already failing: none
 - Known defects (`it.fails`): none
-- CI checks: lint 0, format:check 0, typecheck 0, lint:deps 0, guildhall check . 0
+- CI checks: lint 0, format:check 0, typecheck 0, lint:deps 0, guildhall
+check . 0
 - Existing tests changed: `lib/price.test.ts > rounds half up` —
   Feature Brief "Rounding", line 3: totals now round half-even
 - Impact list reviewed: `lib/pricing/`, `lib/cart/` (depends on pricing)
@@ -108,14 +103,10 @@ matches a change that happened (storva).
 
 **Hygiene-only edits** to existing tests — setup or teardown, moving a
 local helper into a shared `testing/` module, or a flush of pending work
-before an assertion (`await act(async () => {})`, or a wait on a
-concrete settled signal) — need no Brief line, as long as no assertion
-changes. They go in their own `test:` commit, are listed under "Existing
-tests changed" as hygiene, and Warden confirms that no assertion changed.
-With React Testing Library, a test that asserts on an effect's cleanup
-after an unmount or a `waitFor` flushes first: `waitFor` and `findBy*`
-resolve on a DOM change, before React runs passive effects (storva, a
-failure about 1 run in 25).
+before an assertion (e.g. a wait on a concrete settled signal) — need no
+Brief line, as long as no assertion changes. They go in their own
+`test:` commit, are listed under "Existing tests changed" as hygiene,
+and Warden confirms that no assertion changed.
 
 If CI blocks on coverage, Warden runs the coverage command once at the
 end of its review, reports the result in its block and deletes the
@@ -145,7 +136,9 @@ met when the developer confirms the page at Warden's Checkpoint
 
 ## Known defects
 A defect found by QA and not fixed yet may stay in the suite as
-`it.fails`, so it is not forgotten. Since that keeps the suite green:
+`it.fails`, so it is not forgotten. Guilds write `it.fails` for the
+runner's expected-failure marker; the stack profile gives its real name.
+Since that keeps the suite green:
 - It is committed only after the developer explicitly accepts the
   defect at a Checkpoint, recorded in the feature's `note` in
   `.quest-progress.json`. Until then the test is an ordinary failing

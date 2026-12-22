@@ -33,7 +33,7 @@ Any fix must not make agents read more files than they need.
 
   `ship.md` is absent when the Quest has no deploy target. Detail needed
   only on a trigger (lint config, offline) is an extra file of the
-  profile, indexed in `build.md`.
+  profile, indexed in the file its reader opens.
 - **Source `stacks/<id>/`, installed as `guilds/stack/`.** Only the
   chosen profile is copied, always to the same path, so agent templates
   name one path and never have to find out which stack applies.

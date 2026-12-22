@@ -1,10 +1,13 @@
 # Testing/QA Guild
 
 > Applies to: all Quests
+> Scope: principles, for any stack. The test runner, its setup and its
+> commands are in the Quest's stack profile, `guilds/stack/test.md`
+> (ADR 0015); read the two together.
 > Status: active
 
 ## Purpose
-Defines how a Quest is tested: framework, file organization, minimum
+Defines how a Quest is tested: file organization, minimum
 coverage, what counts as a good enough test, and how regressions are
 prevented. Consulted by Sentinel when writing tests and by Warden when
 reviewing, both inside each `/quest-forge` run, and by `/quest-ship`
@@ -17,48 +20,29 @@ Rules needed only in specific situations live in `guilds/testing-qa/`;
 read an annex when its trigger applies.
 
 - **`regression.md`** — running `/quest-forge` or `/quest-ship`, writing
-  tests, or reviewing. Sections: "Running the suite", "Recording the baseline", "Classifying
-  a failure", "Reporting at the Checkpoint", "Acceptance criteria to
-  tests", "Known defects", "Escaped regressions".
+  tests, or reviewing. Sections: "Running the suite", "Recording the
+  baseline", "Classifying a failure", "Reporting at the Checkpoint",
+  "Acceptance criteria to tests", "Known defects", "Escaped
+  regressions".
 - **`test-techniques.md`** — tests involving the clock or local dates,
-  async absence, browser APIs, storage failures, `next/navigation`, axe
-  matchers, ordering, user-facing messages, or slow fixtures.
+  async absence, platform APIs, storage failures, ordering, user-facing
+  messages, or slow fixtures.
 - **`changelog.md`** — this Guild's version history.
 
 ### Default framework
-- Vitest is the standard test runner and assertion library for all Quests.
-- For Quests with a UI layer, add `@testing-library/react` and
-  `@testing-library/user-event` for component tests — no other component
-  testing library is used unless the Quest Brief states a specific reason.
-- For web-app Quests, the generated `vitest.config.mts` must make Vitest
-  resolve the `@/*` path alias already defined in `tsconfig.json`: native
-  `resolve.tsconfigPaths: true` where Vite supports it, the
-  `vite-tsconfig-paths` plugin otherwise — never re-declare those paths by
-  hand inside `vitest.config.mts`; a hand-copied `paths` map silently
-  drifts from `tsconfig.json` the moment either one changes.
-- For web-app Quests, the generated `vitest.setup.ts` must import
-  `cleanup` from `@testing-library/react` and call it in an explicit
-  `afterEach(() => cleanup())` — without it, DOM nodes rendered by one
-  test leak into the next test in the same file.
-- For web-app Quests, `vitest.setup.ts` also makes the axe matcher
-  (`toHaveNoViolations`) work and type-check (UX/Frontend Guild,
-  "Accessibility baseline"). Annex `test-techniques.md` has a recipe.
-- **Why alias and cleanup are rules, not suggestions:** both gaps surfaced as the
-  same failure in the same Quest — the scaffolded Vitest setup for a
-  web-app Quest didn't resolve `@/*` imports, breaking every component
-  test that imports through the alias on its very first run, and never
-  called `cleanup()` between tests, leaking DOM state across tests in the
-  same file. Evidence: calculator-quest, step 7 (Sentinel).
-> Enforcement: automated (custom) — a setup script checks `vitest` (and
-> `@testing-library/react` for web-app Quests) are present in
-> `package.json` after scaffold, and that `vitest.config.mts` sets
-> `tsconfigPaths` or uses `vite-tsconfig-paths`, and `vitest.setup.ts` calls `cleanup()` inside an
-> `afterEach` for web-app Quests.
+- A Quest has one test runner, named by its stack profile together with
+  any UI testing library. Another one is used only when the Quest Brief
+  states a specific reason.
+- The scaffold leaves the runner working for that stack: import aliases
+  resolve from their single source, and no state leaks from one test into
+  the next. The profile holds the exact setup.
+> Enforcement: automated (custom) — a setup script runs the profile's
+> checks after scaffold.
 
 ### File organization
-- Test files are co-located with the source file they test, using the
-  `.test.ts` / `.test.tsx` suffix (e.g. `calculate.ts` →
-  `calculate.test.ts`, in the same directory).
+- Test files are co-located with the source file they test, in the same
+  directory, with the stack's test suffix (e.g. `calculate.ts` →
+  `calculate.test.ts`).
 - No separate top-level `/tests` or `__tests__` mirror tree — co-location
   keeps a test next to the code it exercises and makes an untested file
   visually obvious.
@@ -67,13 +51,13 @@ read an annex when its trigger applies.
   production code. It is not `mocks/` (Architecture Guild, "External
   dependencies"), which stands in for unbuilt services.
 > Enforcement: automated (custom) — a script checks that every non-trivial
-> file under `/lib` has a matching `.test.ts` file in the same directory.
+> file under `/lib` has a matching test file in the same directory.
 > That only tests import from `testing/` is agent-reviewed (Warden).
 
 ### Minimum coverage
 - `/lib` (pure business logic) must maintain at least **80% line
-  coverage**, enforced via Vitest's coverage thresholds
-  (`coverage.thresholds.lines` scoped to `/lib`).
+  coverage**, enforced by the runner's coverage threshold, scoped to
+  `/lib`.
 - No blanket line-coverage number is imposed on the UI layer (see "Test
   types by layer" below) — coverage percentage is a poor proxy for
   rendering-heavy code and pushes toward low-value tests (snapshots,
@@ -86,22 +70,22 @@ read an annex when its trigger applies.
   same cost as testing the branches that actually carry risk.
 - The 80% is a floor: the committed threshold ratchets up as coverage
   rises and never goes back down (Ops/Infra Guild, "Regression gates").
-> Enforcement: automated — `vitest --coverage` as a CI job, failing the
-> build if `/lib` drops below threshold.
+> Enforcement: automated — a coverage run as a CI job, failing the build
+> if `/lib` drops below threshold.
 
 ### Test types by layer
 - **`/lib` (all Quest types)** — pure unit tests. Mock only true external
   boundaries (network calls, filesystem, system clock, randomness passed
   in as a dependency) — never mock the function or module under test
   itself.
-- **UI layer (web-app Quests, `/components` and `/app`)** — behavior-
-  focused tests via Testing Library: render the component, interact with
-  it the way a user would (`user-event`), and assert on visible output.
+- **UI layer (Quests with a UI, `/components` and `/app`)** — behavior-
+  focused tests: render the component, interact with it the way a user
+  would, and assert on visible output.
   Every component with conditional rendering or an interactive element
   needs at least one test; components that are pure presentation
   (static markup, no branches, no handlers) do not require a dedicated
   test file.
-- **API/route layer (`api` Quests, or `web-app` Quests with API routes)**
+- **API/route layer (Quests that expose an API)**
   — integration tests that call the handler directly with representative
   valid and invalid payloads, asserting on status code and response shape.
 - **CLI Quests** — tests that invoke the command and assert on stdout/
@@ -109,13 +93,12 @@ read an annex when its trigger applies.
 
 Whether a test *exists* and whether that test is *good* are checked
 separately:
-- **Existence** — every component under `/components` with state or an
-  event handler must have a matching `.test.tsx` file, same principle as
-  the `/lib` check above. So must a hook under `/hooks` with logic of
-  its own (`.test.ts` or `.test.tsx`; agent-reviewed).
-  > Enforcement: automated (custom) — a script checks that every
-  > `/components` file using `useState`/`useReducer` or an `on*` handler
-  > prop has a matching `.test.tsx` file in the same directory.
+- **Existence** — every component with state or an event handler must
+  have a matching test file, same principle as the `/lib` check above.
+  So must any other UI module with logic of its own.
+  > Enforcement: automated (custom) — a script checks that components
+  > with state or handlers have a test file; the stack profile says how
+  > to recognize them and which part is agent-reviewed.
 - **Quality** — whether a given test actually covers the right scenarios,
   tests behavior rather than implementation, and follows the layer
   guidance above.
@@ -162,7 +145,8 @@ report format and examples: annex `regression.md`.
    or deletes an existing test to make it pass. When a Feature Brief
    genuinely changes expected behavior, the test change is listed at
    the Checkpoint with the Brief line that justifies it. Turning an
-   `it.fails` into `it` once its defect is fixed is not such an edit.
+   `it.fails` (annex, "Known defects") into `it` once its defect is
+   fixed is not such an edit.
 4. **Bug fixes start with a failing test** — one that reproduces the bug
    and fails before the fix, and stays in the suite after it.
 5. **Impact analysis before implementing** — Artificer lists the modules
@@ -188,11 +172,11 @@ report format and examples: annex `regression.md`.
 
 **Real gap, not a conscious decision:**
 - **Integration/e2e tests** — full user-flow testing across the whole
-  Quest (e.g. Playwright/Cypress). "Test types by layer" above defines a
-  strategy per layer (`/lib`, UI, API/route, CLI) but never addresses a
-  flow spanning several of them together, and nothing here explains why
-  — it simply hasn't been decided yet. Until then, offline Quests use the
-  manual "offline check" (stack profile, `offline-pwa.md`).
+  Quest. "Test types by layer" above defines a strategy per layer
+  (`/lib`, UI, API/route, CLI) but never addresses a flow spanning
+  several of them together, and nothing here explains why — it simply
+  hasn't been decided yet. Until then, offline Quests use the manual
+  "offline check" (stack profile, `offline-pwa.md`).
 - **Flaky test policy** — what to do with a test that fails
   non-deterministically (quarantine, retry, delete). No stated reason
   this was left out, unlike e.g. the Ops/Infra Guild's scale-contingent
