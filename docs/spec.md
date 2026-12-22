@@ -37,7 +37,7 @@ missões, por isso o nome comporta as duas funções.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
-  ADR 0015 (perfis de stack), passo 1; ADR 0009 (tag `v0.7.0`), adoção
+  ADR 0015 (perfis de stack), passo 2; ADR 0009 (tag `v0.7.0`), adoção
   não provada; ADR 0010, passos 2 a 5. Economia de 0010/0011 não medida.
 
 ---
@@ -273,13 +273,13 @@ e um índice `README.md`, o único lido por padrão (200 linhas; entrada,
 Guilds distribuídas como **pacote/CLI instalável** (`bin/cli.js`, sem
 dependências externas) — motivo e alternativas em ADR 0001.
 
-- **`init <dir> --type=<t>`** — copia Guilds core + condicionais
-  (núcleo e anexos) do tipo, agentes aplicáveis (`.claude/agents/`), as skills
-  (`.claude/skills/`), o manifesto de agentes
+- **`init <dir> --type=<t> [--stack=<s>]`** — copia Guilds core + condicionais
+  do tipo (núcleo e anexos), o perfil de stack (`guilds/stack/`, ADR 0015),
+  agentes aplicáveis (`.claude/agents/`), skills (`.claude/skills/`), manifesto
   (`.claude/quest-manifest.json`) e escreve uma vez os arquivos vivos:
   `guild-proposals/` e `process-gaps/` (com índice), `docs/feature-backlog.md`,
   `docs/features/README.md`, `docs/codemap.md`. Recusa se sobrescreveria.
-- **`update <dir>`** — re-copia Guilds e templates do `questType`, remove
+- **`update <dir>`** — re-copia Guilds, perfil (salvo `custom`) e templates; remove
   agentes/skills aposentados, cria arquivos vivos que faltam (nunca altera
   os existentes; migra registros de arquivo único, ADR 0012), aplica
   `modelOverrides` e imprime o relatório do `check`.

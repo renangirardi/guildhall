@@ -6,6 +6,7 @@ const path = require("path");
 
 const GUILDHALL_ROOT = path.resolve(__dirname, "..");
 const GUILDS_DIR = path.join(GUILDHALL_ROOT, "guilds");
+const STACKS_DIR = path.join(GUILDHALL_ROOT, "stacks");
 const MANIFEST_PATH = path.join(GUILDS_DIR, "manifest.json");
 const TEMPLATES_DIR = path.join(GUILDHALL_ROOT, "templates");
 const AGENTS_DIR = path.join(TEMPLATES_DIR, "claude", "agents");
@@ -51,6 +52,33 @@ function selectGuilds(manifest, questType) {
 
 function selectAgents(agentManifest, questType) {
   return agentManifest.agents.filter((a) => a.appliesTo.includes(questType));
+}
+
+// Stack profiles (ADR 0015): the rules of one stack, installed as
+// guilds/stack/ whatever the stack is, so agent templates name one path.
+// With "custom" the Quest owns that folder and guildhall never writes to it.
+const CUSTOM_STACK = "custom";
+
+// Returns the requested stack, or the default for the Quest type when none
+// was requested; undefined when the requested one doesn't exist.
+function resolveStack(manifest, questType, requested) {
+  if (requested === undefined) {
+    const byDefault = manifest.stacks.find((s) => s.defaultFor.includes(questType));
+    return byDefault ? byDefault.id : CUSTOM_STACK;
+  }
+  return knownStacks(manifest).find((id) => id === requested);
+}
+
+function knownStacks(manifest) {
+  return [...manifest.stacks.map((s) => s.id), CUSTOM_STACK];
+}
+
+// Replaced wholesale, like a Guild's annex directory.
+function installStack(stack, targetDir) {
+  if (stack === CUSTOM_STACK) return;
+  const dest = path.join(targetDir, "guilds", "stack");
+  fs.rmSync(dest, { recursive: true, force: true });
+  copyDirRecursive(path.join(STACKS_DIR, stack), dest);
 }
 
 function copyDirRecursive(srcDir, destDir) {
@@ -185,9 +213,10 @@ function applyModelOverrides(targetDir, agents, overrides) {
 
 // Everything `init` would overwrite. A guilds/<id>/ directory counts even
 // for a Guild with no annexes, because installGuild replaces it wholesale.
-function findInitCollisions(targetDir, guilds, agents) {
+function findInitCollisions(targetDir, guilds, agents, stack) {
   const candidates = [
     ...guilds.flatMap((g) => [`guilds/${g.file}`, `guilds/${g.id}`]),
+    ...(stack === CUSTOM_STACK ? [] : ["guilds/stack"]),
     ...agents.map((a) => `.claude/agents/${a.file}`),
     ...listSkillDirs().map((s) => `.claude/skills/${s}`),
     ".claude/quest-manifest.json",
@@ -468,6 +497,14 @@ function cmdInit({ positional, flags }) {
     process.exit(1);
   }
 
+  const stack = resolveStack(manifest, questType, flags.stack);
+  if (stack === undefined) {
+    console.error(
+      `Unknown stack "${flags.stack}". Use --stack=<id>, one of: ${knownStacks(manifest).join(", ")}`
+    );
+    process.exit(1);
+  }
+
   if (fs.existsSync(lockPathOf(targetDir))) {
     console.error(`${targetDir} already has a ${LOCK_FILE}. Run "update" instead.`);
     process.exit(1);
@@ -477,7 +514,8 @@ function cmdInit({ positional, flags }) {
   const collisions = findInitCollisions(
     targetDir,
     selected,
-    selectAgents(loadAgentManifest(), questType)
+    selectAgents(loadAgentManifest(), questType),
+    stack
   );
   if (collisions.length > 0) {
     console.error("init would overwrite these paths; move or rename them first:");
@@ -489,6 +527,7 @@ function cmdInit({ positional, flags }) {
   fs.mkdirSync(outGuildsDir, { recursive: true });
 
   for (const guild of selected) installGuild(guild, outGuildsDir);
+  installStack(stack, targetDir);
 
   // Agent-orchestration templates (spec section 5/11): subagents are
   // filtered by appliesTo the same way guilds are — quartermaster is the
@@ -514,6 +553,7 @@ function cmdInit({ positional, flags }) {
     agentTemplatesVersion: agentManifest.version,
     cliVersion: CLI_VERSION,
     questType,
+    stack,
     installedGuilds: selected.map((g) => g.id),
     installedAgents: selectedAgents.map((a) => a.id),
     installedSkills,
@@ -522,6 +562,11 @@ function cmdInit({ positional, flags }) {
 
   console.log(`Initialized ${selected.length} guild(s) for quest type "${questType}" in ${outGuildsDir}`);
   selected.forEach((g) => console.log(`  - ${g.id} (${g.type})`));
+  console.log(
+    stack === CUSTOM_STACK
+      ? "Stack: custom (this Quest writes and owns guilds/stack/)"
+      : `Stack: ${stack} (guilds/stack/)`
+  );
   console.log(`Installed ${selectedAgents.length} agent(s) in ${path.join(targetDir, ".claude", "agents")}`);
   selectedAgents.forEach((a) => console.log(`  - ${a.id}`));
   console.log(`Installed ${installedSkills.length} skill(s) in ${path.join(targetDir, ".claude", "skills")}`);
@@ -546,6 +591,13 @@ function cmdUpdate({ positional }) {
   const agents = selectAgents(agentManifest, lock.questType);
   if (guilds.length === 0) {
     console.error(`Unknown questType "${lock.questType}" in ${LOCK_FILE}. Fix it and run again.`);
+    process.exit(1);
+  }
+  const stack = resolveStack(manifest, lock.questType, lock.stack);
+  if (stack === undefined) {
+    console.error(
+      `Unknown stack "${lock.stack}" in ${LOCK_FILE}. Use one of: ${knownStacks(manifest).join(", ")}`
+    );
     process.exit(1);
   }
   const { overrides, errors } = readModelOverrides(targetDir, agents);
@@ -587,6 +639,14 @@ function cmdUpdate({ positional }) {
       `Already up to date (guilds v${manifest.version}, agent templates v${agentManifest.version}).`
     );
   }
+  // Copied on every run, so changing "stack" in the lock takes effect on the
+  // next `update` even when nothing else is outdated.
+  installStack(stack, targetDir);
+  if (lock.stack === undefined) {
+    console.log(
+      `Stack: ${stack} (default for ${lock.questType}). If this Quest uses another, set "stack" in ${LOCK_FILE}.`
+    );
+  }
   // Applied on every run, so adding or removing an override takes effect
   // on the next `update` even when nothing else is outdated.
   applyModelOverrides(targetDir, agents, overrides).forEach(({ id, model }) =>
@@ -598,6 +658,7 @@ function cmdUpdate({ positional }) {
 
   writeLock(targetDir, {
     ...lock,
+    stack,
     guildhallVersion: manifest.version,
     agentTemplatesVersion: agentManifest.version,
     cliVersion: CLI_VERSION,
@@ -666,6 +727,7 @@ const MARKDOWN_RULES = [
   { pattern: /^docs\/spec\.md$/, maxLines: 400 },
   { pattern: /^guilds\/[^/]+\.md$/, maxLines: 250 },
   { pattern: /^guilds\/[^/]+\/[^/]+\.md$/, maxLines: 200 }, // Guild annex
+  { pattern: /^stacks\/[^/]+\/[^/]+\.md$/, maxLines: 200 }, // installed as guilds/stack/
   {
     pattern: /^(templates\/claude|\.claude)\/agents\/[^/]+\.md$/,
     maxLines: 120,
@@ -766,13 +828,15 @@ function main() {
       console.log(
         [
           "guildhall — usage:",
-          "  guildhall init [target-dir] [--type=web-app|api|cli|script]",
+          "  guildhall init [target-dir] [--type=web-app|api|cli|script] [--stack=<id>]",
           "    installs Guild docs (guilds/) and the agent-orchestration",
           "    templates (.claude/agents/, .claude/skills/ — quest-embark,",
           "    quest-forge, quest-ship — .claude/quest-manifest.json), and",
           "    scaffolds guild-proposals/, process-gaps/,",
           "    docs/feature-backlog.md, docs/codemap.md and docs/features/;",
-          "    refuses to overwrite existing files",
+          "    refuses to overwrite existing files; --stack picks the profile",
+          "    installed as guilds/stack/ (default: by type; \"custom\": the",
+          "    Quest writes its own, and update never touches it)",
           "  guildhall update [target-dir]",
           "    refreshes Guilds, agents and skills, removes retired ones,",
           "    creates missing living files, migrates single-file logs to",

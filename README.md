@@ -57,15 +57,22 @@ guildhall init ./my-quest --type=web-app
 Quest types currently recognized: `web-app`, `api`, `cli`, `script`
 (see `guilds/manifest.json` for which guilds apply to each).
 
+`--stack=<id>` picks the stack profile (ADR 0015), a folder of `stacks/`.
+Default: `nextjs-vercel` for `web-app` and `api`, `custom` for the others.
+With `custom` the Quest writes its own `guilds/stack/`, and `update` never
+touches it. To change it later, edit `stack` in `.guildhall-lock.json` and
+run `update`; any value but `custom` replaces `guilds/stack/`.
+
 This installs, into `./my-quest`:
 
-- `guilds/` — the Guild docs that apply to this quest type.
+- `guilds/` — the Guild docs that apply to this quest type, plus the
+  stack profile in `guilds/stack/`.
 - `.claude/agents/` and `.claude/skills/` (`quest-embark`, `quest-forge`,
   `quest-ship`, `quest-adopt`) — the agent-orchestration templates described above,
   plus `.claude/quest-manifest.json` (the full agent manifest, for
   skills to read `appliesTo` at runtime).
-- `.guildhall-lock.json` — records the installed guild/agent versions
-  and quest type, so `update` knows what to refresh.
+- `.guildhall-lock.json` — records the installed guild/agent versions,
+  quest type and stack, so `update` knows what to refresh.
 - `guild-proposals/` and `process-gaps/` — each a folder with a
   `README.md` index, for agents to log candidate Guild rules and
   out-of-scope findings as the Quest progresses, one file per entry

@@ -40,6 +40,85 @@ for (const type of ["web-app", "api", "cli", "script"]) {
   });
 }
 
+test("init installs the default stack profile for the type", (t) => {
+  const web = quest(t);
+  web.run("init", "--type=web-app");
+  assert.strictEqual(JSON.parse(web.read(LOCK)).stack, "nextjs-vercel");
+  for (const file of ["build", "test", "ship"]) assert.ok(web.has(`guilds/stack/${file}.md`));
+
+  const cli = quest(t);
+  cli.run("init", "--type=cli");
+  assert.strictEqual(JSON.parse(cli.read(LOCK)).stack, "custom");
+  assert.ok(!cli.has("guilds/stack"));
+});
+
+test("init rejects an unknown stack and writes nothing", (t) => {
+  const q = quest(t);
+  for (const flag of ["--stack=cobol", "--stack=../guilds", "--stack"]) {
+    const result = q.run("init", flag);
+    assert.strictEqual(result.status, 1);
+    assert.match(result.stderr, /Unknown stack/);
+    assert.deepStrictEqual(fs.readdirSync(q.dir), []);
+  }
+});
+
+test("init refuses to replace an existing guilds/stack, except with custom", (t) => {
+  const q = quest(t);
+  q.write("guilds/stack/build.md", "mine");
+  const result = q.run("init");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stderr, /guilds\/stack/);
+  assert.strictEqual(q.run("init", "--stack=custom").status, 0);
+  assert.strictEqual(q.read("guilds/stack/build.md"), "mine");
+});
+
+test("update never touches a custom stack profile", (t) => {
+  const q = quest(t);
+  q.run("init", "--stack=custom");
+  q.write("guilds/stack/build.md", "mine");
+  q.editLock((lock) => (lock.guildhallVersion = "0.0.0"));
+  assert.strictEqual(q.run("update").status, 0);
+  assert.strictEqual(q.read("guilds/stack/build.md"), "mine");
+  assert.ok(!q.has("guilds/stack/ship.md"));
+  assert.strictEqual(JSON.parse(q.read(LOCK)).stack, "custom");
+});
+
+test("update gives a lock with no stack the default for its type", (t) => {
+  const q = quest(t);
+  q.run("init");
+  fs.rmSync(path.join(q.dir, "guilds/stack"), { recursive: true });
+  q.editLock((lock) => delete lock.stack);
+  const result = q.run("update");
+  assert.strictEqual(result.status, 0);
+  assert.match(result.stdout, /Stack: nextjs-vercel \(default for web-app\)/);
+  assert.ok(q.has("guilds/stack/build.md"));
+  assert.strictEqual(JSON.parse(q.read(LOCK)).stack, "nextjs-vercel");
+  assert.doesNotMatch(q.run("update").stdout, /Stack:/);
+});
+
+test("update rejects an unknown stack before changing anything", (t) => {
+  const q = quest(t);
+  q.run("init");
+  q.editLock((lock) => (lock.stack = "../../src"));
+  const before = q.read(LOCK);
+  const result = q.run("update");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stderr, /Unknown stack/);
+  assert.strictEqual(q.read(LOCK), before);
+  assert.ok(q.has("guilds/stack/build.md"));
+});
+
+test("check limits a stack profile file to 200 lines", (t) => {
+  const q = quest(t);
+  q.run("init", "--stack=custom");
+  q.write("guilds/stack/build.md", "x\n".repeat(201));
+  q.write("stacks/some-stack/build.md", "x\n".repeat(201));
+  const result = q.run("check");
+  assert.strictEqual(result.status, 1);
+  assert.match(result.stdout, /FAIL guilds\/stack\/build\.md/);
+  assert.match(result.stdout, /FAIL stacks\/some-stack\/build\.md/);
+});
+
 test("init refuses a Quest that already has a lock", (t) => {
   const q = quest(t);
   q.run("init");

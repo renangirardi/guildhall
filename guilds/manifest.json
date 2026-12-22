@@ -67,5 +67,11 @@
       "type": "conditional",
       "appliesTo": ["web-app", "api", "cli", "script"]
     }
+  ],
+  "stacks": [
+    {
+      "id": "nextjs-vercel",
+      "defaultFor": ["web-app", "api"]
+    }
   ]
 }
