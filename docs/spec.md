@@ -37,8 +37,8 @@ missões, por isso o nome comporta as duas funções.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
-  ADR 0009 (tag `v0.7.0`), adoção ainda não provada; ADR 0010, passos 2
-  a 5 feitos. Economia de tokens/custo de 0010 e 0011 ainda não medida.
+  ADR 0015 (perfis de stack), passo 1; ADR 0009 (tag `v0.7.0`), adoção
+  não provada; ADR 0010, passos 2 a 5. Economia de 0010/0011 não medida.
 
 ---
 
@@ -337,6 +337,7 @@ este spec é só o estado atual; versões no `CHANGELOG.md`.
 | 0012 | Um arquivo por proposta e por process gap | 2026-12-14 |
 | 0013 | Merge na `main` não publica; `/quest-ship` promove | 2026-12-21 |
 | 0014 | O Quartermaster promove o deploy staged | 2026-12-21 |
+| 0015 | Guilds com princípios; um perfil de stack por Quest | 2026-12-22 |
 
 Referências antigas a "master spec, section 9" apontam para cá.
 
@@ -381,9 +382,8 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Design system da UX/Frontend Guild** — adiado de propósito. Começar
   só por tokens; extrair componentes (Button, Input, Card...) depois de
   se repetirem em 2-3 Quests com UI.
-- **Stack padrão para Quests `cli` e `script`** — gap real: Architecture,
-  Code Style e outras só definem conteúdo para `web-app`/`api`. Resolver
-  quando uma Quest desse tipo for tentada.
+- **Perfis de stack** — decidido no ADR 0015, em implementação. Até lá,
+  Architecture, Code Style e outras só cobrem a stack de `web-app`/`api`.
 - **Tag de severidade em `process-gaps/`** — adiado até haver entradas reais.
 - **Propostas abertas do guildhall** — ver `guild-proposals/README.md`
   (sincronização cruzada com o spec; check exigindo referência de volta;
