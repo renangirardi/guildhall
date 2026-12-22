@@ -13,7 +13,7 @@ current scale or an already-chosen substitute, not silence born of never
 having gotten there (see below).
 
 **Conscious minimum-scope decisions:**
-- **Infrastructure as code** (Terraform or equivalent) — Vercel's own
+- **Infrastructure as code** (Terraform or equivalent) — the host's own
   dashboard/CLI configuration is the standard for now.
 - **A persistent staging branch or environment** — previews and the
   staged production deployment fill that role ("Environment strategy",

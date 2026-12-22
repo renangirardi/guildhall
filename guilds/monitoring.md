@@ -3,6 +3,9 @@
 > Applies to: Quests with a deploy target (web-app, api)
 > Not applicable to: CLI and script Quests — nothing runs continuously
 > after the process exits, so there's nothing to observe in production.
+> Scope: principles, for any stack. Where logs and metrics live, and
+> their setup, are in the Quest's stack profile, `guilds/stack/ship.md`
+> (ADR 0015); read the two together.
 > Status: active
 
 ## Purpose
@@ -18,10 +21,10 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
 ### Logging
 - Logs are structured (JSON), not free-form text — `{ timestamp, level,
   message, context }` at minimum — so they stay parseable if ever piped
-  into a tool later, even though today they're just read from Vercel's
-  Runtime Logs. No dedicated logging library is required at this stage;
-  `console.log`/`console.error` emitting a JSON string is enough, since
-  Vercel captures stdout/stderr automatically.
+  into a tool later, even though today they're just read from the
+  host's own log viewer. No dedicated logging library is required at this
+  stage: writing a JSON string to stdout/stderr is enough where the host
+  captures them.
 - Three levels only: `info` (normal operation), `warn` (a recoverable
   anomaly — e.g. a retried external call), `error` (something failed and
   needs attention).
@@ -37,46 +40,33 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
 ### Metrics
 - Minimum expected: error rate and response time, per the Quest's
   functions/routes.
-- At this stage, use what Vercel already provides for free rather than
-  adding an external tool: Vercel's Runtime Logs and per-function
-  invocation/error/duration metrics (dashboard, no setup) plus Vercel Web
-  Analytics and Speed Insights for response time and traffic.
-- **Scaffold-time integration, not a dashboard toggle.** The scaffold
-  (the `/quest-embark` scaffold and `/quest-forge`) installs `@vercel/analytics` and
-  `@vercel/speed-insights` as dependencies and adds `<Analytics />`
-  (from `@vercel/analytics/next`) and `<SpeedInsights />` (from
-  `@vercel/speed-insights/next`) to the root layout. This is code the
-  Builder agent (Artificer) writes as part of the scaffold, the same way
-  it writes the health route below — not a manual step the developer
-  performs later. This Guild previously described the item as "one
-  toggle at scaffold time," but the actual scaffold never installed the
-  packages or wrote the components, so the toggle alone had no data to
-  show. Evidence: calculator-quest, step 11 (Quartermaster).
-- **Exception**: both packages are skipped when the Quest Brief forbids
+- At this stage, use what the host already provides for free rather than
+  adding an external tool. The stack profile names it.
+- **Scaffold-time integration, not a dashboard toggle.** Any package or
+  code those metrics need is written by Artificer at the scaffold, like
+  the health route below, and is not left as a manual step.
+- **Exception**: analytics packages are skipped when the Quest Brief forbids
   runtime telemetry or requires no network traffic while offline. State
   the reason in `docs/architecture.md`; it is not a deviation and needs
   no ADR. `/api/health` plus the uptime monitor stay the minimum.
   Evidence: storva, `/quest-embark`, 2026-11.
-- If Vercel itself ever requires a one-time manual enablement in the
-  project dashboard before this data appears, that follows the same
+- If the host requires a one-time manual enablement in its dashboard
+  before this data appears, that follows the same
   pattern this Guild's own "Alerts" rule already uses for the uptime
   monitor signup below: a manual, one-time action outside what an agent
   can perform, stated plainly to the developer as part of finishing the
   scaffold rather than left silently undone.
 - An external APM tool (Sentry, Datadog, etc.) is not a default — only
   add one if the Quest Brief states a specific reliability requirement
-  that the Vercel-native metrics don't cover.
-> Enforcement: automated (custom) — a scaffold-time script checks
-> `@vercel/analytics` and `@vercel/speed-insights` are present in
-> `package.json` and that the root layout imports and renders both
-> components (or that `docs/architecture.md` states the exception), the
-> same check style as the healthcheck route below;
+  that the host's metrics don't cover.
+> Enforcement: automated (custom) — a scaffold-time script runs the stack
+> profile's checks (or finds the exception in `docs/architecture.md`);
 > agent-reviewed for whether a given Quest needs more than that, and for
-> whether any Vercel-side manual enablement was actually necessary and
+> whether any host-side manual enablement was actually necessary and
 > reported.
 
 ### Healthcheck
-- Every Quest with a deploy target exposes a `/api/health` route
+- Every Quest that serves HTTP exposes a `/api/health` route
   returning `200` with a minimal JSON body (`{ status: "ok" }`, optionally
   a commit SHA) — cheap to build, and it gives an unambiguous "is it up"
   signal instead of guessing from the homepage, which can render `200`
@@ -97,9 +87,8 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
 ### Alerts
 - Realistic for a personal project with exactly one person to notify: no
   on-call rotation, no paging, no team channel.
-- **Deploy failures** — Vercel emails the connected account automatically
-  on a failed deploy; this needs no extra configuration beyond having the
-  GitHub integration connected (already required by the Ops/Infra Guild).
+- **Deploy failures** — the host's own notification on a failed deploy
+  (stack profile).
 - **Runtime issues** (the app is up but unhealthy or erroring) — a free
   external uptime monitor (e.g. UptimeRobot or equivalent) polls
   `/api/health` on an interval (default: every 5 minutes) and emails the
@@ -123,7 +112,7 @@ Consulted by the Ops agent post-deploy (`/quest-ship`).
 ### Incident response
 - When the Ops agent detects an incident (an alert firing, a healthcheck
   failure, or a visible error-rate spike in logs), it diagnoses before
-  proposing anything: check Runtime Logs and correlate the incident's
+  proposing anything: check the runtime logs and correlate the incident's
   start time against the most recent deploy to establish whether a
   deploy caused it.
 - On a hosting plan with short log retention (e.g. one hour), the first
@@ -170,8 +159,8 @@ at now with nothing to validate against.
 - **On-call rotation or paging** (PagerDuty or equivalent) — there is no
   team to page.
 - **SLA/SLO definitions** — no external customers to promise uptime to.
-- **Dashboards beyond what Vercel provides by default** — same
-  personal-project-scale reasoning as the three items above; Vercel's own
+- **Dashboards beyond what the host provides by default** — same
+  personal-project-scale reasoning as the three items above; the host's
   dashboards are the standard until a Quest's needs outgrow them.
 
 These four are candidates for a future revision of this Guild once real
@@ -195,6 +184,9 @@ tooling to automate it is missing.
 See the master spec, section 6.
 
 ## Changelog
+- **0.1.10** (2026-12-22) — Principles only (ADR 0015): Vercel's logs,
+  metrics, analytics packages and deploy emails moved to the stack
+  profile (`guilds/stack/ship.md`).
 - **0.1.9** (2026-12-14) — "Incident response": save logs first on
   short-retention plans; an empty log query is green only if a known
   request appears in it. From storva.

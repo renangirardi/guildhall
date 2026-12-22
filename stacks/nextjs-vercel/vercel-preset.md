@@ -1,10 +1,8 @@
-# Ops/Infra Guild — Framework Preset
+# Stack profile: Next.js on Vercel — Vercel setup
 
-> Annex of `guilds/ops-infra.md` (see its "Annexes" index). Read when:
-> scaffolding or deploying to Vercel (`vercel.json`, its
+> Read when: scaffolding or deploying to Vercel (`vercel.json`, its
 > verification, the Node major in `engines`, staged production).
-> A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
-> another annex; its "Annexes" index says where.
+> Sections cited by name are in the Ops/Infra Guild or `ship.md`.
 
 ## Framework Preset: vercel.json and first-deploy verification
 Vercel auto-detects a project's Framework Preset from whatever code sits
@@ -14,7 +12,7 @@ a Vercel project linked ahead of the Quest's first real commit, against
 an empty or pre-scaffold `main` — it auto-detects "no framework" and
 pins the preset to `Other`. That state does not self-correct once real
 code lands, and nothing in "CI/CD pipeline" or "What blocks a deploy"
-below is positioned to catch it: lint, type-check, tests, and
+is positioned to catch it: lint, type-check, tests, and
 `next build` all still pass, since none of them talk to Vercel's
 platform configuration. The project builds green through every CI job
 and still fails at Vercel's own deploy step, with "No Output Directory
@@ -36,7 +34,7 @@ code-quality one. Evidence: calculator-quest, step 10 (Quartermaster).
   (Quartermaster) closes that gap: the first time `/quest-ship` deploys
   against a Quest that already has real application code in
   `main` — not merely that the Vercel project exists and is linked,
-  which "Deploy platform"'s enforcement above already checks —
+  which `ship.md`'s "Host" enforcement already checks —
   Quartermaster runs `vercel project inspect <name>` (read-only; it does
   not modify the project) and confirms the reported Framework Preset is
   `Next.js`. A mismatch is reported to the developer before the deploy

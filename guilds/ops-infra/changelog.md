@@ -5,6 +5,10 @@
 > A section cited as "above" or "below" may live in `guilds/ops-infra.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.18** (2026-12-22) — Principles only (ADR 0015): Vercel, the CI
+  commands, annex `vercel-preset.md` and the Lighthouse and Vercel cases
+  of `pipeline-cases.md` moved to the stack profile
+  (`guilds/stack/ship.md`). Step numbers are unchanged.
 - **0.1.17** (2026-12-21) — "Environment strategy": `/quest-ship` also
   publishes app changes that are not features (Dependabot, fixes).
 - **0.1.16** (2026-12-21) — Quartermaster promotes the verified staged

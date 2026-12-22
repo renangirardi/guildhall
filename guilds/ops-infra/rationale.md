@@ -12,9 +12,9 @@ hook or CI check" for commits — and leaves resolving that to whichever
 Guild owns the pipeline, the same way it leaves *where* lint and format
 run to this Guild rather than claiming a pipeline position itself.
 Resolution: both, the same split lint and format already use. A local
-`commit-msg` hook (`commitlint` via `husky`, installed at scaffold time)
+`commit-msg` hook (`commitlint`, installed at scaffold time)
 gives fast feedback on the developer's own machine, mirroring how
-ESLint/Prettier already run locally through editor integration before
+lint and format already run locally through editor integration before
 CI ever sees them. But the actual gate is the CI job (steps 1-2): a local
 hook can be skipped (`--no-verify`) or simply never installed on a
 fresh clone or CI runner, so nothing this Guild calls "blocking" can

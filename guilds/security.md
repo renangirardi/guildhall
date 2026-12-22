@@ -66,8 +66,8 @@ client-side JavaScript bundle.
 - If a secret leaks anyway — caught by `gitleaks`, or discovered after the
   fact — the fix is to rotate the credential at its source. Removing the
   value from git history does not un-expose it; whoever saw it still has
-  it. The Ops/Infra Guild's "rotate in Vercel and redeploy" flow is this
-  general rule applied to the specific case of a Vercel-hosted secret.
+  it. The Ops/Infra Guild's "rotate on the host and redeploy" flow is this
+  general rule applied to the specific case of a deployed secret.
 - This applies uniformly regardless of what the secret is *for* — a
   third-party API key, a database connection string (Data Guild), or a
   monitoring-tool credential (Monitoring Guild) all follow this same rule.

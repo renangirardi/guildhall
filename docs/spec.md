@@ -37,7 +37,7 @@ missões, por isso o nome comporta as duas funções.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
-  ADR 0015 (perfis de stack), passo 4; ADR 0009 (tag `v0.7.0`), adoção
+  ADR 0015 (perfis de stack), passo 5; ADR 0009 (tag `v0.7.0`), adoção
   não provada; ADR 0010, passos 2 a 5. Economia de 0010/0011 não medida.
 
 ---
