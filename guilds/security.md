@@ -17,7 +17,7 @@ restating it:
   checking" uses with the Ops/Infra pipeline: this Guild owns the rule and
   its threshold, Ops/Infra owns *where* the check runs and what it blocks.
 - The Ops/Infra Guild's environment-variable strategy — `.env.example` as
-  the committed contract, real values entered only in the Vercel
+  the committed contract, real values entered only on the host's
   dashboard, rotate-and-redeploy on a leak — is the production-specific
   instance of this Guild's secrets rule, not a separate rule of its own.
 - The Monitoring Guild's "never log a secret" rule is an explicit
@@ -53,11 +53,10 @@ client-side JavaScript bundle.
   placeholder — `gitleaks` catches many committed-file patterns, but the
   rule is "never expose the value," not "don't get caught by this
   particular tool."
-- In the default Next.js stack, an environment variable prefixed
-  `NEXT_PUBLIC_` is bundled into client-side JavaScript and readable by
-  anyone who opens the page — never put a real secret behind that prefix.
-  If a value must be public (a public API base URL, a feature flag), the
-  prefix is correct; if it grants access to anything, it isn't.
+- Anything shipped to the user's device — a browser bundle, an app
+  binary — is readable by anyone who has it. Never put a real secret in
+  it, or behind a variable name the stack exposes to the client (which
+  names those are: `guilds/stack/build.md`, "Security defaults").
 - The committed contract for what environment variables a Quest needs is
   `.env.example` (names only, no real values) — owned in full by the
   Ops/Infra Guild's environment-variable strategy. This Guild's stake in
@@ -75,7 +74,7 @@ client-side JavaScript bundle.
   because it isn't the Quest's own stack.
 > Enforcement: automated — `gitleaks` (or equivalent) as a CI job,
 > catching committed secrets and hardcoded patterns in tracked files. The
-> `NEXT_PUBLIC_` naming check is a narrower automated (custom) candidate
+> client-exposed naming check is a narrower automated (custom) candidate
 > (see "Enforcement maturity") rather than a hard block today, since a
 > name-based heuristic can false-positive on a legitimately public value
 > named similarly to a secret.
@@ -92,34 +91,30 @@ form submission, a CLI argument, not only literal keyboard input.
   submission, CLI argument parsing. One library across a Quest, not
   several competing ones, the same reasoning the Testing/QA Guild uses
   for picking a single component-testing library.
-- **SQL/NoSQL injection**: Prisma (the Data Guild's default ORM)
-  parameterizes queries by default, which is most of this rule's
-  enforcement in practice. Building a query by concatenating user input
-  into a raw string (`$queryRawUnsafe` or equivalent) is avoided by
-  default; if a Quest genuinely needs it, it carries the same
+- **SQL/NoSQL injection**: use a client that parameterizes queries by
+  default, which is most of this rule's enforcement in practice.
+  Building a query by concatenating user input into a raw string is
+  avoided by default; if a Quest genuinely needs it, it carries the same
   one-sentence-justification bar this Guild's "Dependencies" rule uses
   for a new package — an exception this deliberate should be at least as
   visible as adding a library.
-- **XSS**: React/Next.js auto-escapes rendered output by default, which is
-  why this Guild doesn't need a general HTML-escaping rule. The one place
-  that default is opted out of is `dangerouslySetInnerHTML` (or an
-  equivalent raw-HTML injection) — avoided by default, and any exception
-  must sanitize the content first (e.g. DOMPurify) and carry the same
-  one-sentence justification as a raw SQL query above.
+- **XSS**: where the UI renders HTML, use a framework that escapes
+  output by default. Opting out of it (raw-HTML injection) is avoided by
+  default, and any exception must sanitize the content first and carry
+  the same one-sentence justification as a raw SQL query above.
 - **Command injection**: a Quest that shells out to a system command must
   not build the command string by concatenating user input into it — use
   an argument-array API (e.g. Node's `execFile` with an `args` array)
   instead of a string-interpolated `exec` call, so the shell never
   re-parses attacker-controlled text.
 - **Why these three and not a longer OWASP-style checklist**: these are
-  the injection classes the default stack (Next.js, Prisma, Node) can
-  actually produce given how a Quest is built per the Architecture and
-  Data Guilds. A checklist item for a vulnerability class the stack
-  structurally can't reach (e.g. classic server-side template injection
-  in a stack with no server-side templating) would be dead weight, not
-  rigor.
+  the injection classes a Quest can actually produce given how a Quest
+  is built per the Architecture and Data Guilds. A checklist item for a
+  vulnerability class the stack structurally can't reach (e.g. classic
+  server-side template injection in a stack with no server-side
+  templating) would be dead weight, not rigor.
 - Decimal inputs and auto-saved forms: UX/Frontend Guild, annex
-  `interaction-patterns.md` (web-app).
+  `interaction-patterns.md` (Quests with a UI).
 > Enforcement: agent-reviewed, spot-checked by unit tests in `/lib` (the
 > Testing/QA Guild's error/edge-case requirement is exactly this check).
 > The SQL/XSS defaults above are a good automated (custom) candidate — see
@@ -179,15 +174,15 @@ implementation.
 **Conscious minimum-scope decisions**, by contrast — deliberately not yet
 covered:
 - **CORS** — the Architecture Guild's default (no separate backend
-  service unless justified; Next.js API Routes only) means frontend and
-  API share an origin by default. CORS only becomes a real question once
+  service unless justified) means frontend and API share an origin by
+  default. CORS only becomes a real question once
   a Quest exposes an API a separate origin needs to call (a mobile
   client, a third-party integration), and no Quest has needed that yet.
 - **Rate limiting** — relevant once a Quest exposes a public-facing API
   absorbing arbitrary traffic; no Quest has been at that scale or had
   that exposure so far.
-- **Security headers / CSP** — Next.js's own defaults are reasonably safe
-  out of the box at this project's current scale; a dedicated headers
+- **Security headers / CSP** — framework defaults are reasonably safe out
+  of the box at this project's current scale; a dedicated headers
   policy is deferred until a Quest's threat model actually calls for one.
 - **Authorization models** (RBAC, multi-tenant data isolation) — moot
   until authentication itself has a standard (see the real gap above);
@@ -204,15 +199,14 @@ The `npm audit` severity threshold is already `automated` and not a
 maturity candidate — it's a mechanical pass/fail on a number. Of the
 `agent-reviewed` rules, the SQL/XSS injection defaults in "Input
 validation" are the most likely near-term candidate: detecting *usage
-sites* of `$queryRawUnsafe`/raw SQL string-building or
-`dangerouslySetInnerHTML` is a narrow, mechanical grep-style check a
+sites* of raw SQL string-building or raw-HTML injection is a narrow, mechanical grep-style check a
 script can flag for mandatory review — the same shape as the "component
 has a test file" check that already matured in the Testing/QA Guild —
 well before the deeper judgment of "was this input actually validated
-correctly" ever automates. The `NEXT_PUBLIC_` secret-name heuristic in
+correctly" ever automates. The client-exposed secret-name heuristic in
 "Secrets" is a similar candidate, though a weaker one: it's mechanical to
-script, but a name-based heuristic (does `NEXT_PUBLIC_STRIPE_KEY` sound
-like a secret?) will always need a human to resolve edge cases, so it's
+script, but a name-based heuristic (does a variable's
+name sound like a secret?) will always need a human to resolve edge cases, so it's
 likely to stay a flag-for-review check rather than a hard CI block even
 once implemented. The one-sentence "necessity" judgment for a new
 dependency, by contrast, is a poor maturity candidate — whether a

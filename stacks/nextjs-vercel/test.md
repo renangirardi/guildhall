@@ -10,6 +10,7 @@
 - **`test-recipes.md`** — tests involving the clock or time zones,
   IndexedDB, `next/navigation`, axe matchers, effect cleanup or slow
   fixtures.
+- **`ui.md`** — tests of UI: accessibility checks, modals, keyed controls.
 
 ## Running the suite
 - Suite: `vitest run --reporter=dot --silent`. Never the `json` or
@@ -38,7 +39,7 @@
   and call it in an explicit `afterEach(() => cleanup())` — without it,
   DOM nodes rendered by one test leak into the next in the same file.
 - `vitest.setup.ts` also makes the axe matcher (`toHaveNoViolations`)
-  work and type-check (UX/Frontend Guild, "Accessibility baseline");
+  work and type-check (`ui.md`, "Accessibility checks");
   recipe in `test-recipes.md`.
 - **Why alias and cleanup are rules**: both gaps broke the same Quest's
   first test runs. Evidence: calculator-quest, step 7 (Sentinel).

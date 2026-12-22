@@ -2,8 +2,9 @@
 
 > Annex of `guilds/data.md` (see its "Annexes" index). Read when: the
 > Quest Brief rules out a backend, or says user data stays on the device.
-> Applies to: web-app Quests only.
-> Evidence for every rule: storva (2026-11/12, Dexie 4.4), one Quest so far.
+> The engine and its API are in the stack profile, indexed in
+> `guilds/stack/build.md`.
+> Evidence for every rule: storva (2026-11/12), one Quest so far.
 
 ## What replaces the server-side rules
 For data kept on the device, this annex replaces these core rules:
@@ -21,13 +22,12 @@ Using this annex because the Brief rules out a backend is not a
 deviation and needs no ADR. Choosing another on-device engine is one.
 
 ## Storage engine and schema history
-- IndexedDB through a versioned wrapper; Dexie is the default.
-  `localStorage` is not a store for user records (no transactions, no
-  schema versions).
+- A store with transactions and schema versions, named by the stack
+  profile. A plain key-value store is not a store for user records.
 - The declared version history is the migration history: append-only
   and forward-only. A shipped version block is never edited.
 - Every version after the first has an upgrade test: seed data at `n`,
-  open at `n + 1`, check the result (e.g. against `fake-indexeddb`).
+  open at `n + 1`, check the result.
 - Prefer additive changes: after a rollback, older code may meet a newer
   database (Ops/Infra Guild, "Rollback").
 > Enforcement: automated for the upgrade tests (they run in the blocking
@@ -37,22 +37,16 @@ deviation and needs no ADR. Choosing another on-device engine is one.
 ## A database newer than the code
 Older code never writes to, downgrades or deletes a newer database. It
 blocks with a message asking the user to update.
-- Do not rely on `VersionError`: Dexie 4 catches it, reopens at the
-  installed version, and may patch in missing stores or indexes.
-- Compare versions explicitly: `indexedDB.databases()` before opening,
-  and the opened connection's version (`backendDB().version`) after.
-  Dexie's `version(n)` is native version `n * 10`.
-- Every path that does not end in an open database, including the check
-  before opening, closes with `close({ disableAutoOpen: true })`.
-  Otherwise the next query reopens the database and may write.
-- Known limit: without `indexedDB.databases()` only the second check
-  runs, and it cannot prevent the schema patch. A Quest that targets
-  such a browser says so in its architecture.
-- Besides `versionchange`, handle `close` (the browser closed the
-  connection, e.g. site data cleared): move to a visible blocked or
-  failed state and log it, instead of leaving screens loading forever.
-> Enforcement: automated — tests cover the newer-database and `close`
-> cases, in the blocking suite. Warden checks that they exist.
+- Compare versions explicitly, before opening where the engine allows it
+  and after. Do not rely on the engine's own error.
+- Every path that does not end in an open database closes it for good, so
+  no later query reopens it and writes.
+- When the platform closes the connection (e.g. app data cleared), move to
+  a visible blocked or failed state and log it, instead of leaving
+  screens loading forever.
+> Enforcement: automated — tests cover the newer-database and
+> closed-connection cases, in the blocking suite. Warden checks that they
+> exist.
 
 ## Records that fail their schema on read
 Records are validated on write and on import; one may still fail on
@@ -70,15 +64,14 @@ cases and are handled separately. For the second:
 - Store names follow the core table rule: plural `snake_case`.
 - Record fields are camelCase: with no ORM mapping layer, the stored
   object is the TypeScript object (Code Style Guild naming).
-- `createdAt` / `updatedAt` are set centrally in the data layer (e.g.
-  Dexie `creating`/`updating` hooks), never by call sites, with an
-  injected clock. An import keeps the timestamps it carries. Key-value
-  device state needs none.
+- `createdAt` / `updatedAt` are set centrally in the data layer, never
+  by call sites, with an injected clock. An import keeps the timestamps
+  it carries. Key-value device state needs none.
 > Enforcement: agent-reviewed.
 
 ## Durability and backup
-- Call `navigator.storage.persist()` at startup; if it is refused, the
-  user sees a warning.
+- Where the platform may evict app data, ask for durable storage at
+  startup; if it is refused, the user sees a warning.
 - The backup is a user-initiated JSON export and import. The file
   carries its own `schemaVersion`, independent of the database version.
 - An import is validated first and runs in one transaction: it applies

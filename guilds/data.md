@@ -8,6 +8,8 @@
 > none). Also not applicable to CLI/script Quests.
 > Scope: the rules in this file are for server-side databases. Data kept
 > only on the user's device follows annex `client-side-persistence.md`.
+> Principles only: the engine, ORM and commands are in the Quest's stack
+> profile (ADR 0015), indexed in `guilds/stack/build.md`.
 > Status: active
 
 ## Purpose
@@ -32,13 +34,10 @@ annex when its trigger applies.
 - **`changelog.md`** — this Guild's version history.
 
 ### Default database
-- Vercel Postgres (built on Neon) is the standard choice when a Quest
-  needs a relational database — it integrates with the default Next.js +
-  Vercel stack (Architecture Guild, Ops/Infra Guild) with no extra
-  friction: the connection string is auto-populated as an environment
-  variable when linked to the Vercel project, and it supports an
-  isolated database branch per PR, mirroring the Ops/Infra Guild's
-  preview-per-PR environment strategy.
+- Relational Postgres is the standard choice when a Quest needs a
+  server-side database, on the managed provider its stack profile names.
+  Prefer one that gives each PR an isolated database, mirroring the
+  Ops/Infra Guild's preview-per-PR environment strategy.
 - A different database (NoSQL, a different Postgres host, etc.) is only
   justified when the Quest Brief states a specific technical reason
   relational Postgres doesn't fit — it is not a default choice.
@@ -46,15 +45,13 @@ annex when its trigger applies.
 > stated alternative is actually justified.
 
 ### ORM and migrations
-- Prisma is the standard ORM and migration tool: schema lives in
-  `schema.prisma`, and the generated TypeScript client keeps `/lib` code
-  (Architecture Guild) type-safe against the actual schema.
-- A schema change is made by editing `schema.prisma` and generating a
-  migration locally (`prisma migrate dev`); the generated migration
-  folder (`/prisma/migrations`) is committed to git in the same PR —
-  migrations are code, versioned like everything else.
-- Migrations are **forward-only**. Prisma does not auto-generate a down-
-  migration, and this Guild does not ask for one: reverting a schema
+- One tool owns the schema and its migrations, named by the stack
+  profile. A generated or typed client keeps `/lib` code (Architecture
+  Guild) type-safe against the actual schema.
+- A schema change generates a migration, committed to git in the same PR
+  — migrations are code, versioned like everything else.
+- Migrations are **forward-only**. This Guild asks for no down-migration,
+  even where the tool offers one: reverting a schema
   mistake means writing a new migration that undoes it, not running an
   undo script against production. This is a deliberate simplicity
   choice — down-migrations quietly drift from reality; a new forward
@@ -67,8 +64,8 @@ annex when its trigger applies.
   migration; only remove the old ones in a later migration, once nothing
   still depends on them). A rollback must never leave the running app
   pointed at a schema it doesn't understand.
-> Enforcement: automated (custom) — CI checks that `/prisma/migrations`
-> is committed whenever `schema.prisma` changed in the same PR.
+> Enforcement: automated (custom) — CI checks that a migration is
+> committed whenever the schema changed in the same PR.
 > Expand/contract compatibility is agent-reviewed.
 
 ### Modeling conventions
@@ -79,20 +76,19 @@ annex when its trigger applies.
   branch database from another environment's data.
 - Every table has `created_at` and `updated_at` timestamps, set and
   maintained by the database itself (`DEFAULT now()`, an update trigger
-  or Prisma's `@updatedAt`) — not by application code, so they stay
+  or the ORM's equivalent) — not by application code, so they stay
   accurate even for a write that bypasses the app.
 - What happens when a referenced record is deleted is decided in the
   owning Feature Brief (Product/Ideation Guild, "Data and surfaces shared
   between features").
 > Enforcement: automated (custom) — a schema lint script checks every
-> Prisma model for an `id`, `created_at`, `updated_at` field and
-> `snake_case` mapping (`@@map`/`@map`).
+> model for an `id`, `created_at`, `updated_at` field and `snake_case`
+> names.
 
 ### Backup and retention
 - Realistic for a personal project, not an enterprise one: rely on the
-  managed provider's built-in backups (Vercel Postgres/Neon includes
-  automatic point-in-time recovery, including on the free tier) instead
-  of building custom backup tooling.
+  managed provider's built-in backups, with point-in-time recovery,
+  instead of building custom backup tooling.
 - No retention policy beyond the provider's default is required. A Quest
   with a specific compliance or retention need states it in its own
   Quest Brief — that's a Quest-specific decision, not a Guild default.
@@ -111,7 +107,7 @@ differs for an old file, so every import rewrote it (quest-ledger).
 
 ### Migrations in CI/CD
 Closes the Ops/Infra Guild's "Database migrations" item.
-- `prisma migrate deploy` runs as its own CI/CD job, positioned after
+- Applying migrations is its own CI/CD job, positioned after
   Build (Ops/Infra Guild pipeline, step 10) and before the deploy is
   live, applying pending migrations to the target database as part of
   the merge-to-`main` pipeline.
@@ -138,20 +134,19 @@ Closes the Monitoring Guild's "Dependency-aware healthchecks" item.
   monitor already polls, so no separate alert path is needed. An app
   that's up but can't reach its database is not healthy.
 > Enforcement: automated (custom) — the scaffold script that generates
-> `/api/health` (Monitoring Guild) adds the DB check whenever a Prisma
-> schema is present. Its test coverage (both the reachable and
+> `/api/health` (Monitoring Guild) adds the DB check whenever the
+> Quest has a database. Its test coverage (both the reachable and
 > unreachable case, using a test double for the DB client) is required
 > the same way as any other route under the Testing/QA Guild.
 
 ### Connection string as a secret
 - The database connection string (`DATABASE_URL`) follows the exact same
   rule as any other secret: never hardcoded, never committed, present
-  only as an environment variable scoped per environment (Production /
-  Preview / Development) in Vercel, per the Security Guild's secrets
+  only as an environment variable scoped per environment (production,
+  preview, development) on the host, per the Security Guild's secrets
   rule and the Ops/Infra Guild's environment-variable rule.
-- When Vercel Postgres/Neon is linked to the project, the connection
-  string is auto-populated by the integration — that is the expected
-  path, not a manual copy-paste into the dashboard.
+- Where the host fills it in through an integration, that is the expected
+  path, not a manual copy-paste.
 > Enforcement: automated — `gitleaks` (Security Guild) already catches a
 > hardcoded connection string as a leaked secret; no new tooling needed.
 

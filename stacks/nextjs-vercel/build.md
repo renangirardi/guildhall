@@ -1,6 +1,6 @@
 # Stack profile: Next.js on Vercel — Build
 
-> Holds: framework, folders, lint, naming and persistence.
+> Holds: framework, folders, lint, naming and security defaults.
 > Read by: Loremaster, Artificer and Warden.
 > Principles live in the Guilds; this file holds only what is specific
 > to this stack (ADR 0015).
@@ -10,6 +10,9 @@
   Sections: "ESLint", "dependency-cruiser", "Pure folders: globals too".
 - **`offline-pwa.md`** — the Quest Brief requires the app to work
   offline or be installable.
+- **`ui.md`** — building, testing or reviewing UI.
+- **`database.md`** — the Quest has a server-side database.
+- **`device-storage.md`** — user data stays on the device.
 
 ## Framework
 - Next.js (App Router) + TypeScript, validated in the MVP (master spec,
@@ -76,6 +79,15 @@ Adds to the Code Style Guild, "Naming conventions".
 > component per file" is agent-reviewed (Code Style Guild, "Enforcement
 > maturity").
 
-## Persistence
-Not here yet: the Data Guild still holds the database and ORM rules until
-ADR 0015, step 5.
+## Security defaults
+How the Security Guild's rules apply to this stack.
+- A variable prefixed `NEXT_PUBLIC_` is bundled into client-side
+  JavaScript and readable by anyone who opens the page: never put a real
+  secret behind it. It is right for a public value (a public API base
+  URL, a feature flag); if the value grants access to anything, it isn't.
+- **SQL**: Prisma parameterizes queries by default. The raw-string escape
+  hatch is `$queryRawUnsafe`.
+- **XSS**: React escapes rendered output by default. The opt-out is
+  `dangerouslySetInnerHTML`; sanitize first (e.g. DOMPurify).
+> Enforcement: agent-reviewed; the `NEXT_PUBLIC_` name check is an
+> automated (custom) candidate (Security Guild, "Enforcement maturity").

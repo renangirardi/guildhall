@@ -13,6 +13,8 @@
   audit before promotion. Sections: "Lighthouse on the Preview
   deployment", "A Quest not linked to Vercel yet", "Accessibility audit
   before promotion".
+- **`database.md`** — the Quest has a server-side database: the migration
+  job, its preview branch, the healthcheck.
 
 ## CI commands
 Steps and order: Ops/Infra Guild, "CI/CD pipeline".

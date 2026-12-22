@@ -27,12 +27,12 @@ Any fix must not make agents read more files than they need.
 
   | File | Holds | Read by |
   | --- | --- | --- |
-  | `build.md` | framework, folders, lint, naming, persistence | Loremaster, Artificer, Warden |
+  | `build.md` | framework, folders, lint, naming | Loremaster, Artificer, Warden |
   | `test.md` | test tools and how each layer is tested | Sentinel; Artificer at scaffold |
   | `ship.md` | CI, host, monitoring, rollback | Quartermaster; Artificer at scaffold |
 
   `ship.md` is absent when the Quest has no deploy target. Detail needed
-  only on a trigger (lint config, offline) is an extra file of the
+  only on a trigger (lint, UI, database) is an extra file of the
   profile, indexed in the file its reader opens.
 - **Source `stacks/<id>/`, installed as `guilds/stack/`.** Only the
   chosen profile is copied, always to the same path, so agent templates

@@ -59,18 +59,15 @@ requires copying them by hand.
 - **`typography`**:
   - `fontFamily`: the system default font stack, not a bundled custom
     font — the source app never loads one (no `expo-font`/`useFonts`
-    usage). This is a platform translation, not an invented value: the
-    source app's actual decision ("use the platform's native font, ship
-    nothing extra") carries over as-is; only the syntax changes for a web
-    target, since a Next.js Quest has no equivalent to React Native's
-    `System` font identifier. The concrete default is the standard
-    system-ui stack: `-apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Helvetica, Arial, sans-serif`.
+    usage). What
+    carries over to any stack is the decision ("use the platform's native
+    font, ship nothing extra"); its concrete value is in the stack
+    profile.
   - Type scale (`fontSize`/`lineHeight`, px): `{ xs: [12, 16],
     sm: [14, 20], md: [16, 24], lg: [18, 28], xl: [20, 28],
     "2xl": [24, 32] }` — a 1:1 match with the source app's own
     `text-xs`…`text-2xl` usage (NativeWind resolves to the same default
-    Tailwind type scale a Next.js Quest's Tailwind config would). One
+    Tailwind type scale). One
     larger size (`text-3xl`, a single page-title heading) was observed
     but only once, in one component — not promoted into the base scale,
     the same "not a value used once" bar this Guild already applies
