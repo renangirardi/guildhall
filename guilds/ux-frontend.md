@@ -128,7 +128,7 @@ a shared or constant key (quest-ledger).
 
 ### Accessibility baseline (WCAG AA)
 Automated checks, run via `eslint-plugin-jsx-a11y` (layered on top of the
-Code Style Guild's `eslint-config-next`, which already bundles a basic
+stack profile's `eslint-config-next`, which already bundles a basic
 version of it — this Guild promotes the specific rules below from warn to
 error via an ESLint override added at scaffold time) and `axe-core`
 (asserted inside the same component test files the Testing/QA Guild's UI-

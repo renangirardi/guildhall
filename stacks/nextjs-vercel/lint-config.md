@@ -1,9 +1,8 @@
-# Code Style Guild — Lint config for size and boundaries
+# Stack profile: Next.js on Vercel — Lint config
 
-> Annex of `guilds/code-style.md` (see its "Annexes" index). Read when:
-> scaffolding a Quest, or changing its ESLint or dependency-cruiser config.
-> A section cited as "above" or "below" may live in `guilds/code-style.md` or
-> another annex; its "Annexes" index says where.
+> Read when: scaffolding a Quest, or changing its ESLint or
+> dependency-cruiser config. Rules it enforces: Code Style Guild, "File
+> size, function size and module boundaries"; `build.md`.
 
 ## ESLint
 Add these entries to the flat config (`eslint.config.mjs`) the scaffold

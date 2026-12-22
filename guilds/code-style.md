@@ -1,13 +1,9 @@
 # Code Style Guild
 
 > Applies to: all Quests
-> Scope: "Tooling" (the specific ESLint preset) and the "Components" line
-> under "Naming conventions" assume the default Next.js/TypeScript
-> web-app stack (Architecture Guild). Every other rule here — naming for
-> functions/variables/constants, Commits, Branch naming, Language,
-> Comments and dead code — applies regardless of stack. Tooling and
-> component naming for a cli/script Quest are not yet defined (see "Out
-> of scope").
+> Scope: principles, for any stack. The linter, formatter, their config
+> and the framework's own naming are in the Quest's stack profile,
+> `guilds/stack/build.md` (ADR 0015); read the two together.
 > Status: active
 
 ## Purpose
@@ -22,7 +18,7 @@ what makes that Guild's own layering guarantees enforceable at compile
 time; this Guild owns everything that's a convention rather than a
 guarantee. Several other Guilds already assume specific rules here hold,
 rather than restating them:
-- The Ops/Infra Guild's CI pipeline runs the ESLint and Prettier checks
+- The Ops/Infra Guild's CI pipeline runs the lint and format checks
   this Guild defines as its own "Lint" and "Format check" steps, and its
   "what blocks a deploy" list blocks on both directly — the same
   ownership split the Architecture Guild's "Type checking" and the
@@ -56,53 +52,39 @@ Rules needed only in specific situations live in `guilds/code-style/`; read
 an annex when its trigger applies. A reference to a section of this
 Guild by name resolves to the file below.
 
-- **`lint-config.md`** — scaffolding a Quest or changing its lint config.
-  Sections: "ESLint", "dependency-cruiser", "Pure folders: globals too".
 - **`violation-baseline.md`** — `/quest-adopt`, or a Quest with a recorded
   baseline of existing violations.
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 
 ### Tooling
-- ESLint (`eslint-config-next`, the Next.js default) + `eslint-config-prettier`
-  to disable formatting rules that would otherwise conflict with Prettier.
-- Prettier for formatting, with an explicit config committed to the repo
-  rather than relying on undocumented defaults:
-  `{ "semi": true, "singleQuote": false, "trailingComma": "all", "printWidth": 80 }`
-- The scaffold ships a `.prettierignore` listing `guilds/`, `.claude/`,
-  `.guildhall-lock.json`, `.quest-progress.json`, `*.md` and generated
-  files: formatting would rewrite Guild files and approved documents.
-  It never lists a source folder or file.
-- **Why an explicit Prettier config, not defaults**: Prettier's own
-  defaults have changed across major versions before; pinning the values
-  in this Guild means every Quest scaffolded at any point in time
-  formats identically, instead of drifting based on which Prettier
-  version happened to be current at scaffold time.
-- **Why `eslint-config-prettier` specifically**: this isn't a
-  hypothetical concern — the MVP (master spec, section 9) hit this
-  exact problem. The agent building it needed `eslint-config-prettier`
-  to resolve an ESLint/Prettier rule conflict that neither tool flags on
-  its own, and that need wasn't written into any Guild at the time. It's
-  a baked-in lesson now, not something a future Quest should have to
-  rediscover.
-- **Why `eslint-config-next` as the base, not a hand-rolled rule set**:
-  it ships a maintained baseline (React hooks rules, basic accessibility
-  checks) for the default stack at no setup cost — the same "don't build
-  what the ecosystem already solved" reasoning the Architecture Guild
-  uses for defaulting to Next.js API Routes over a separate backend
-  service.
-> Enforcement: automated — `eslint` + `prettier --check` in CI (Ops/Infra
-> Guild's pipeline, steps 4-5); both are in that Guild's blocking list.
+- Every Quest has a linter and a formatter; the stack profile names them.
+- The formatter has an explicit config committed to the repo rather than
+  relying on undocumented defaults. **Why**: defaults have changed across
+  major versions before; pinned values format every Quest identically
+  whatever version was current at its scaffold.
+- The linter never enforces formatting: turn off the rules that would
+  conflict with the formatter. The MVP (master spec, section 9) hit
+  exactly this conflict, and neither tool flags it on its own.
+- Prefer the maintained lint preset of the stack over a hand-rolled rule
+  set: don't build what the ecosystem already solved.
+- The scaffold ships the formatter's ignore file (`.prettierignore` for
+  Prettier) listing `guilds/`, `.claude/`, `.guildhall-lock.json`,
+  `.quest-progress.json`, `*.md` and generated files: formatting would
+  rewrite Guild files and approved documents. It never lists a source
+  folder or file.
+> Enforcement: automated — lint and format check in CI (Ops/Infra Guild's
+> pipeline, steps 4-5); both are in that Guild's blocking list.
 
 ### File size, function size and module boundaries
 - A source file has at most **300 lines** and a function at most **50
   lines**, blank lines and comments not counted. Test files are exempt
   from the function limit (a `describe` block is a function), not from
-  the file limit. Generated files (e.g. the Prisma client) are ignored.
-- Module boundaries are checked with `dependency-cruiser`: no circular
-  imports, `/lib` never imports from `/components`, `/app` or `/hooks`,
-  and `/hooks` never from `/components` or `/app` (Architecture Guild).
-- Exact ESLint and dependency-cruiser config: annex `lint-config.md`.
+  the file limit. Generated files (e.g. a data client) are ignored.
+- Module boundaries are checked by a tool in CI: no circular imports, and
+  pure logic never imports from the UI (Architecture Guild, "Separation
+  of concerns").
+- The stack profile names the tools and holds their exact config.
   Artificer adds both at the scaffold; they are never loosened to make
   a change pass — a file over the limit is split by responsibility
   (Architecture Guild, "Codebase map and module granularity"). Only
@@ -112,26 +94,18 @@ Guild by name resolves to the file below.
   50-line function can be reviewed at once. They match the markdown
   limits' intent (AI/Agents Guild, "Size limits for agent-read
   markdown"): keep every unit an agent reads small enough to read whole.
-- For a Quest not on the default stack, the same limits apply through
-  that stack's linter; the exact config is undefined until such a Quest
-  exists (see "Out of scope").
-> Enforcement: automated — ESLint `max-lines` / `max-lines-per-function`
-> run inside the existing blocking `eslint` CI step; `depcruise` as its
-> own blocking CI step (Ops/Infra Guild). Evidence: guildhall,
+> Enforcement: automated — size limits inside the blocking lint step,
+> module boundaries as their own blocking CI step (Ops/Infra Guild; tools
+> in the stack profile). Evidence: guildhall,
 > 2026-12-01 — no rule capped code size; developer decision (ADR 0008).
 
 ### Naming conventions
-- **Components**: PascalCase (`Calculator.tsx`), one component per file.
-  - **Why PascalCase**: matches the wider React community convention, so
-    a component is visually distinguishable from a regular function or
-    hook at a glance without needing Guild-specific knowledge to read.
-  - **Why one component per file**: the file name and the component name
-    become the same fact stated twice, which is what makes the
-    Architecture Guild's `/components` folder scannable by name alone —
-    a file's name reliably tells you what's in it, without opening it.
+These apply unless the language of the stack has its own convention, which
+the profile then states. Framework naming (components, routes) is also
+there.
 - **Functions and variables**: camelCase.
 - **Constants**: SCREAMING_SNAKE_CASE, reserved for true module-level
-  constants that never change at runtime — not for `let` bindings, React
+  constants that never change at runtime — not for `let` bindings, UI
   state, or a config object that's merely uppercase-by-habit.
   - **Why**: a name in this casing is a signal on sight — "this value is
     fixed" — which is only true, and only useful, if the convention isn't
@@ -148,12 +122,9 @@ Guild by name resolves to the file below.
 - **Test code** follows the same rules. A change that retargets a test
   helper, key or constant renames it, so no name still describes the old
   target (storva, 2026-12-17).
-- Files under `/app` follow the Next.js App Router's own fixed naming
-  (`page.tsx`, `layout.tsx`, `route.ts`) — the framework decides those
-  names, not this Guild.
-> Enforcement: automated — ESLint naming rules where available
-> (components, casing); "one component per file" and the constants
-> convention are agent-reviewed today (see "Enforcement maturity").
+> Enforcement: automated — lint naming rules where available (casing); the
+> constants convention is agent-reviewed today (see "Enforcement
+> maturity").
 
 ### Commits
 Conventional Commits format: `type: description` (e.g. `feat: add session

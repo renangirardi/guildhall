@@ -46,7 +46,7 @@ interception**:
 - **Why fixtures over a network-interception library** (e.g. MSW): this
   Guild already defaults to the least machinery that solves the problem
   — no separate backend service unless justified ("Default stack"
-  above), Next.js API Routes over a standalone service by default. A
+  above), the stack's own server-side option over a standalone service by default. A
   personal-scale Quest's dependency needs are almost always representable
   as static request/response pairs; a library that intercepts real
   network calls solves a harder problem (streaming responses, stateful

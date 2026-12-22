@@ -1,12 +1,9 @@
 # Architecture Guild
 
 > Applies to: all Quests
-> Scope: "Default stack," "Folder structure," and "Client vs Server
-> Components" below apply to web-app/api Quests using the default
-> Next.js stack. "Type checking" is the one universal rule here — it
-> applies to any Quest that uses TypeScript, regardless of type. "Default
-> stack" and "Folder structure" for cli/script Quests are not yet
-> defined (see "Out of scope").
+> Scope: principles, for any stack. The Quest's own stack (framework,
+> folder names, lint config) is its profile, `guilds/stack/build.md`
+> (ADR 0015); read the two together.
 > Status: active
 
 ## Purpose
@@ -15,7 +12,7 @@ does: default stack, folder layout, layering rules, and the type-safety
 guarantee that layering depends on. This Guild is foundational to several
 others that already assume it — the Testing/QA Guild's 80% coverage
 threshold is scoped to `/lib` specifically because this Guild defines `/lib`
-as pure logic; the Data Guild's generated Prisma client keeps `/lib` code
+as pure logic; the Data Guild's generated client keeps `/lib` code
 type-safe against the schema specifically because this Guild requires
 TypeScript. This Guild also closes the Ops/Infra Guild's "Type check"
 pipeline step (previously an open gap in that Guild) — see "Type checking"
@@ -39,8 +36,6 @@ Guild by name resolves to the file below.
 - **`external-dependencies.md`** — the Quest depends on a not-yet-built
   external application or service. Sections: "External dependencies —
   mocking and the integration contract".
-- **`offline-pwa.md`** — the Quest Brief requires the app to work
-  offline or be installable (web-app).
 - **`scope-and-maturity.md`** — proposing a change to this Guild.
   Sections: "Out of scope", "Enforcement maturity".
 - **`changelog.md`** — this Guild's version history.
@@ -102,51 +97,43 @@ decided on information that doesn't exist yet.
 > candidate if the same shape would recur across Quests.
 
 ### Default stack
-- Next.js (App Router) + TypeScript is the standard for web-app Quests —
-  validated in the MVP (master spec, section 9) and the only stack
-  combination this Guild currently defines.
+- A Quest has one stack, described by its profile in `guilds/stack/`.
+  The CLI installs the default profile for the Quest's `type`; with no
+  default (`custom`), the Quest writes its own.
 - No separate backend service unless the Quest Brief explicitly requires
-  one — Next.js API Routes are the default for server-side logic, avoiding
-  the operational overhead of a second deployable service for problems a
-  single Next.js app already solves.
-- A different stack (a different framework, a standalone backend service)
-  is only justified when the Quest Brief states a specific technical reason
-  the default doesn't fit — the same "stated reason, not silent default"
-  pattern the Data Guild uses for its own database choice. Choosing a
-  different stack is a deviation from this Guild's default, which the
-  AI/Agents Guild's Architect authority rule requires flagging explicitly
-  at `/quest-embark`'s Checkpoint rather than deciding unilaterally — see
-  that Guild for the Architect's decision authority itself; it isn't
-  redefined here.
+  one: use what the stack already offers for server-side logic, and avoid
+  the operational overhead of a second deployable service.
+- A stack other than the type's default is only justified when the Quest
+  Brief states a specific technical reason the default doesn't fit — the
+  same "stated reason, not silent default" pattern the Data Guild uses
+  for its own database choice. That choice, or the choice of a `custom`
+  stack, is flagged explicitly at `/quest-embark`'s Checkpoint rather
+  than decided unilaterally (AI/Agents Guild, Architect's decision
+  authority).
 > Enforcement: agent-reviewed — whether a stated deviation is actually
 > justified is a judgment call.
 
-### Folder structure (web-app)
-- `/app` — routes and pages (App Router).
-- `/components` — reusable UI components.
-- `/lib` — pure business logic (functions, calculations) — no UI, no React
-  imports. This is the layer the Testing/QA Guild's 80% coverage threshold
-  is scoped to, and the layer the Data Guild's generated Prisma client
-  keeps type-safe. Sub-folders that wrap a browser API or a data store
-  (e.g. `/lib/platform`, `/lib/db`) are allowed, still with no React.
-- `/hooks` — only when the Quest has custom hooks: thin React hooks that
-  bridge `/lib` to the UI, holding no business rules.
-- Test files are not a separate entry in this list: per the Testing/QA
-  Guild's file organization rule, they're co-located next to the source
-  file they test (`.test.ts` / `.test.tsx` in the same directory), not
-  mirrored into a parallel `/tests` tree. This Guild's folder structure
-  does not redefine that rule — it simply doesn't contradict it.
-- `/testing` — only when suites share helpers or fakes (Testing/QA
-  Guild, "File organization").
-- This layout currently covers web-app Quests only; other Quest types
-  (CLI, script) don't yet have a defined default folder layout (see "Out
-  of scope").
-> Enforcement: automated (custom) — a setup script checks these
-> directories exist after scaffold (`/hooks` and `/testing` are optional).
+### Folder structure
+Every Quest separates these roles; the stack profile names the folder of
+each one.
+- **Pure logic** — business rules (functions, calculations), with no UI
+  and no UI-framework imports. The Testing/QA Guild's 80% coverage
+  threshold is scoped to it, and the Data Guild's generated client keeps
+  it type-safe. Sub-folders that wrap a platform API or a data store are
+  allowed, under the same import rule.
+- **UI or entry points** — screens, routes, components or commands.
+- **Shared test helpers** — `/testing`, only when suites share helpers or
+  fakes (Testing/QA Guild, "File organization"). Tests themselves sit
+  next to the source file they test, per that same rule.
+
+Guilds write `/lib` for the pure-logic folder, and `/components` and
+`/app` for the UI. Where the profile names other folders, read those.
+> Enforcement: automated (custom) — a setup script checks that the
+> profile's required folders exist after scaffold.
 
 ### Separation of concerns
-Business logic must live in `/lib`, never directly inside a UI component
-(`/components` or `/app`).
+Business logic must live in the pure-logic folder (`/lib`), never directly
+inside the UI. The UI imports the logic; the logic never imports the UI.
 - **Why**: keeps logic testable independent of rendering — validated
   directly in the MVP (master spec, section 9), where separating pure
   logic from UI eased both implementation and test generation. It's also
@@ -154,10 +141,10 @@ Business logic must live in `/lib`, never directly inside a UI component
   meaningful in the first place: coverage on pure functions is a real
   signal, coverage on rendering-heavy UI code is a much weaker one, which
   is why that Guild does not impose the same blanket threshold there.
-> Enforcement: automated — `/lib` importing from `/components`, `/app` or
-> `/hooks` fails the `lib-stays-pure` dependency-cruiser rule in CI (Code Style
-> Guild, "File size, function size and module boundaries"). Logic
-> written directly inside a component is still agent-reviewed (Warden).
+> Enforcement: automated — the stack profile's module-boundary check fails
+> CI when pure logic imports from the UI (Code Style Guild, "File size,
+> function size and module boundaries"). Logic written directly inside a
+> component is still agent-reviewed (Warden).
 
 ### Codebase map and module granularity
 Every Quest, of any `type`, keeps `docs/codemap.md`: a short index of
@@ -188,31 +175,19 @@ reading the whole tree. Format: annex `codemap.md`.
 > structure or file size; developer decision to give it to the existing
 > agents instead of a new one (ADR 0008).
 
-### Client vs Server Components
-Mark a component `"use client"` only where interactivity (state, event
-handlers, browser-only APIs) is required. Everything else defaults to a
-Server Component.
-- **Why**: Server Components are the App Router default for a reason —
-  less JavaScript shipped to the browser, and data fetching that can
-  happen server-side without an extra client-server round trip. Defaulting
-  a component to `"use client"` "just in case" quietly opts a whole
-  subtree out of that benefit.
-- A size budget for a new client-side library counts one copy per route
-  chunk that imports it, measured after `next build`, not once per app.
-> Enforcement: agent-reviewed.
-
 ### Type checking
 Closes the Ops/Infra Guild's "Type check" pipeline step, which defines
 *where* `tsc --noEmit` runs in CI but explicitly left the rule itself
 unclaimed.
 - TypeScript runs in `strict` mode (`"strict": true` in `tsconfig.json`)
-  for every Quest using the default stack — this is not optional or
-  left to per-Quest configuration.
+  for every Quest that uses TypeScript — this is not optional or left to
+  per-Quest configuration. With another language, the stack profile names
+  its type checker, in the strictest mode the project can hold.
 - **Why this Guild, not Code Style**: the Code Style Guild owns linting
   and formatting — surface-level conventions that don't change program
   behavior. Type strictness is different: it's what makes this Guild's
   own layering guarantees (pure `/lib`, a typed boundary between `/lib`
-  and the UI, the Data Guild's typed Prisma client) actually enforceable
+  and the UI, the Data Guild's typed client) actually enforceable
   at compile time instead of just a convention agents are trusted to
   follow. Ownership follows the guarantee it backs.
 - The check itself (`tsc --noEmit`) executes as its own CI job — that

@@ -21,7 +21,7 @@ loosened to make a change pass".
 
 ## Creating it
 Once, at `/quest-adopt`, in a commit of its own, after the Guild's config
-(annex `lint-config.md`) is in place:
+(`guilds/stack/lint-config.md`) is in place:
 - `npx eslint . --suppress-rule max-lines --suppress-rule
   max-lines-per-function` writes `eslint-suppressions.json`. ESLint reads
   it by itself (9.24 or later).

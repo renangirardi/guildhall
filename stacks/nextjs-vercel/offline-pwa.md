@@ -1,8 +1,7 @@
-# Architecture Guild — Offline / PWA
+# Stack profile: Next.js on Vercel — Offline / PWA
 
-> Annex of `guilds/architecture.md` (see its "Annexes" index). Read when:
-> the Quest Brief requires the app to work offline or be installable.
-> Applies to: web-app Quests on the default stack.
+> Read when: the Quest Brief requires the app to work offline or be
+> installable.
 > Evidence for every rule: storva (2026-11/12), one Quest so far.
 
 Data that lives on the device follows the Data Guild's annex

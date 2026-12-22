@@ -7,29 +7,15 @@
 
 ## Out of scope
 
-**Real gap, not a conscious decision:** the manifest lists this Guild as
-applying to every Quest, but "Tooling" and the "Components" naming rule
-only cover a web-app Quest on the default Next.js stack:
-- **ESLint config and component naming for cli/script Quests** — no
-  equivalent tooling setup or naming standard has been defined for a
-  cli/script Quest. This traces back to the same root gap the
-  Architecture Guild already flagged in its own "Out of scope": that
-  Guild hasn't defined a default stack for a cli/script Quest yet, so
-  this Guild has nothing concrete to configure tooling against. Worth a
-  `guild-proposals/` entry once the Architecture Guild's cli/script
-  default stack gap closes and a real cli/script Quest is attempted —
-  not guessed at now with no Quest to validate against.
-
-**Conscious minimum-scope decisions**, by contrast — deliberately not yet
-covered:
+**Conscious minimum-scope decisions** — deliberately not yet covered:
 - **Import conventions** (ordering, absolute vs. relative paths, a
   mandated `@/*` path alias) — not standardized. No Quest has surfaced
   real friction from inconsistent import style; the MVP calculator
   (master spec, section 9) was small enough that it never came up, and
-  `eslint-config-next` doesn't enforce an import order out of the box.
+  the default lint preset doesn't enforce an import order.
   Revisit once a Quest large enough to make inconsistent imports an
   actual reviewing cost is built.
-- **A linting rule set stricter than `eslint-config-next` + Prettier**
+- **A linting rule set stricter than the stack profile's**
   (e.g. banning `any`, enforcing exhaustive `useEffect` dependencies
   beyond the defaults) — the Architecture Guild's `strict: true`
   TypeScript requirement already covers the highest-value part of this;

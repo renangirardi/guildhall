@@ -60,7 +60,7 @@ When hidden text adds context to a control's name (WCAG 2.5.3):
   text), never from the icon.
 - An icon library is imported in one wrapper component only, with
   named imports, so a barrel or dynamic import can't pull the whole set
-  into the bundle (size budget: Architecture Guild, "Client vs Server
+  into the bundle (size budget: stack profile, "Client vs Server
   Components").
 Evidence: storva, `ui-icons-navigation`, 2026-12-14.
 > Enforcement: agent-reviewed — Warden; tests query controls by
