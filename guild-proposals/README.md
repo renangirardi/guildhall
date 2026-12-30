@@ -36,7 +36,5 @@ Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
 - [Cross-guild sync should also cover a Guild citing
   `docs/spec.md`](2026-08-25-cross-guild-sync-should-also-cover-a-guild-citing.md) — AI/Agents Guild
-- [Cross-guild sync check should require a positive
-  back-reference](2026-08-24-cross-guild-sync-check-should-require-a-positive.md) — AI/Agents Guild
 - [Enforce Quartermaster's rollback gate at the tool level, not by
   instruction](2026-08-24-enforce-quartermaster-s-rollback-gate-at-the-tool.md) — AI/Agents Guild

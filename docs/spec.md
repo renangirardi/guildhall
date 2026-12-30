@@ -128,8 +128,8 @@ limits for agent-read markdown"; seção 10).
 
 **Sincronização cruzada:** quando uma Guild fecha uma pendência aberta
 por outra ("belongs to Guild X"), a de origem é atualizada no mesmo
-commit (AI/Agents Guild; o check confirma que o arquivo foi tocado, não
-que a referência foi substituída — proposta aberta, seção 11).
+commit e passa a apontar para a regra nova (AI/Agents Guild, "Cross-guild
+synchronization").
 
 ---
 

@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.34** (2026-12-30) — `guild-maintenance.md`, "Cross-guild
+  synchronization": closing a gap leaves a pointer to the closing rule.
+  `agent-reviewed`; the automated check it described never existed.
 - **0.1.33** (2026-12-30) — new annex `orchestrator-conduct.md`: decisions
   asked as options, one Checkpoint format, commits, pushes and pull
   requests only on the developer's yes. ADR 0017.

@@ -31,8 +31,5 @@ blind spot is identical. This is exactly the kind of repeatable,
 mechanical pattern the rule itself exists to catch in Guild content; it
 should catch it in its own tooling too.
 
-**Status**: Open — not yet promoted. Tightening the script requires
-deciding what counts as a "real pointer" in a way that doesn't just trade
-one loophole for another (e.g. a Guild name mentioned incidentally,
-without an actual rule reference, would technically match a naive
-name-search). Revisit before writing the stricter check.
+**Status**: accepted 2026-12-30 as an `agent-reviewed` rule, without a
+script — `guilds/ai-agents/guild-maintenance.md` (guildhallVersion 0.1.60).
