@@ -28,5 +28,5 @@ their Quests.
 **Generalization test**: Every Quest is run by an orchestrating session
 that stops for decisions, whatever its type or stack.
 
-**Status**: open — the options rule was requested by the developer as a
-rule; which other behaviors to fix in the same change is being decided.
+**Status**: accepted 2026-12-30 — ADR 0017, which also covers the
+Checkpoint format and commits (developer's choice).

@@ -53,6 +53,12 @@ every invocation: it defines how a Checkpoint pauses (it ends your
 turn), the `.quest-progress.json` fields this skill writes, and how to
 resume.
 
+## Talking to the developer
+Read `guilds/ai-agents/orchestrator-conduct.md` in full before acting, on
+every invocation: decisions are asked as options (question tool, else a
+numbered list), every Checkpoint has the same format, and commits, pushes
+and pull requests need the developer's yes.
+
 ## Prerequisites
 This skill assumes these already exist inside the Quest's own
 repository, copied there from this guildhall checkout:

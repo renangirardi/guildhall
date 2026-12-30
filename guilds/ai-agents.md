@@ -30,6 +30,9 @@ by name (`guilds/ai-agents.md`, "<section>") resolves to the file below.
   skills", "Per-agent Checkpoints — a human approval after every step,
   in every skill" (with the "Next step" line), "Standard agent prompt
   structure", "Agent model choice".
+- **`orchestrator-conduct.md`** — running any skill, before acting.
+  Sections: "Asking for a decision", "Checkpoint format", "Commits,
+  pushes and pull requests".
 - **`quest-progress-schema.md`** — reading or writing
   `.quest-progress.json`. Section: "`.quest-progress.json` — schema
   for the three-phase model".

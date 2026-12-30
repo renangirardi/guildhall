@@ -5,6 +5,9 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.33** (2026-12-30) — new annex `orchestrator-conduct.md`: decisions
+  asked as options, one Checkpoint format, commits, pushes and pull
+  requests only on the developer's yes. ADR 0017.
 - **0.1.32** (2026-12-30) — `orchestration.md`: the project is called
   Guildhall; no rule changed (ADR 0016).
 - **0.1.31** (2026-12-22) — `output-locations.md`: Loremaster writes

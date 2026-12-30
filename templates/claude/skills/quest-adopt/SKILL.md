@@ -33,6 +33,12 @@ Each agent's work is in its template, in **Adopt mode** — name that mode
 and which of the two cases it is in every delegation. This skill only
 hands off, records, and stops at each Checkpoint.
 
+## Talking to the developer
+Read `guilds/ai-agents/orchestrator-conduct.md` in full before acting, on
+every invocation: decisions are asked as options (question tool, else a
+numbered list), every Checkpoint has the same format, and commits, pushes
+and pull requests need the developer's yes.
+
 ## Before anything else
 Read `references/state-and-decisions.md` in full, on every invocation: how
 the mode is chosen, what is written to `.quest-progress.json`, how to
@@ -61,8 +67,7 @@ for changes, route back and leave it unresolved. Never infer approval
 from silence. On approval, a `Proposed` ADR of that step becomes
 `Accepted` (Documentation Guild, "ADR format").
 
-After each approval, list the changed files and propose a commit for that
-step. Commit only if the developer says so. Artificer's step has two: the
+Commits follow the conduct annex. Artificer's step has two: the
 tooling, then the violation baseline alone (the first fails lint by
 itself, so they are pushed together). After a step's last commit, run
 `guildhall check` again with a clean tree: it reads the working tree,
@@ -125,8 +130,8 @@ entry to `done` with `completedAt`, and end with the "Next step" line
 ## Respecting gates that live inside the subagents
 Do not add, weaken or route around a subagent's own
 `agent-recommended, human-confirmed` gate. If one stops, record the state
-and end your turn. Nothing here deploys, pushes, rewrites history, or
-changes remote settings (branch protection, the host, secrets): list those
+and end your turn. Nothing here deploys, rewrites history, or changes
+remote settings (branch protection, the host, secrets): list those
 for the developer.
 
 ## Before you finish (any step, any turn)

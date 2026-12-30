@@ -26,15 +26,17 @@ incremental docs update, publishing whatever is ready now. Sequence:
 Checkpoint (scope — review what's new since last deploy) →
 Quartermaster → Checkpoint → Scribe, incremental update → Checkpoint
 ```
-The scope Checkpoint is pre-work (decides scope before either agent
-acts); the other two approve Quartermaster's and Scribe's finished work
-(AI/Agents Guild, "Per-agent Checkpoints").
+The scope Checkpoint decides scope before either agent acts; the other
+two approve finished work (AI/Agents Guild, "Per-agent Checkpoints").
+
+## Talking to the developer
+Read `guilds/ai-agents/orchestrator-conduct.md` in full before acting, on
+every invocation: decisions are asked as options (question tool, else a
+numbered list), every Checkpoint has the same format, and commits, pushes
+and pull requests need the developer's yes.
 
 ## Prerequisites
-Same three-file expectation as the other two skills, for the
-`quartermaster` and `scribe` subagent templates at
-`.claude/agents/*.md`, plus this file at
-`.claude/skills/quest-ship/SKILL.md`.
+The `quartermaster` and `scribe` templates exist at `.claude/agents/*.md`.
 
 ## Before anything else: is there a foundation, and is there anything new?
 1. Read `.quest-progress.json`. If it's missing, or `foundation.status`

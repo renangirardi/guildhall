@@ -11,6 +11,21 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.59 / agentTemplatesVersion 0.1.30] - 2026-12-30
+
+The session that runs a skill behaves the same in every Quest (ADR 0017).
+
+### Added
+- **AI/Agents Guild** (`0.1.33`) — annex `orchestrator-conduct.md`:
+  decisions are asked as options (question tool, else a numbered list);
+  every Checkpoint has the same parts in the same order; commits, pushes
+  and pull requests only when the developer chooses them.
+
+### Changed
+- **`/quest-embark`, `/quest-forge`, `/quest-ship`, `/quest-adopt`**
+  (`agentTemplatesVersion` `0.1.29` → `0.1.30`) — read that annex on
+  every invocation. `/quest-adopt` may push, on the developer's yes.
+
 ## [0.1.58 / agentTemplatesVersion 0.1.29] - 2026-12-30
 
 The project has one name, Guildhall; "AetherForge" is retired (ADR 0016).

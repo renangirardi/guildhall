@@ -121,7 +121,8 @@ to work out what an approved Checkpoint left for them (ADR 0013).
 > Enforcement: agent-reviewed — a final Checkpoint without the line is a
 > process gap.
 
-**What counts as approval**: a plain go-ahead from the developer, or an
+**What counts as approval** (how to ask: `orchestrator-conduct.md`): a
+plain go-ahead from the developer, or an
 explicit request for changes that routes back to the agent that needs to
 redo something (which may be the one that just finished, or an earlier
 one, if the issue traces upstream). Never inferred from silence or from

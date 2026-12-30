@@ -34,9 +34,6 @@ Entry format:
 
 Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
-- [The orchestrator behaves the same in every
-  Quest](2026-12-30-orchestrator-asks-for-decisions-as-options.md)
-  — AI/Agents Guild — developer request, 2026-12-30
 - [Linking the Vercel project is a manual developer
   step](2026-12-30-vercel-project-link-is-a-manual-developer-step.md)
   — Ops/Infra Guild — calculator-quest, 2026-08-25
