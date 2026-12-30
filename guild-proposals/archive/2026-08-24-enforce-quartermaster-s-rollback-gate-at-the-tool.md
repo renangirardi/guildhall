@@ -52,7 +52,6 @@ specific to Quartermaster or to Vercel's CLI. The same shape would recur
 for, e.g., a database-migration agent whose `Bash` access to run
 migrations also technically permits a destructive `prisma migrate reset`.
 
-**Status**: Open — not yet promoted. Revisit once a real Quest exercises
-Quartermaster's rollback path, or once `PreToolUse` hook authoring
-conventions exist elsewhere in this project to build on, rather than
-designing the hook script speculatively now.
+**Status**: accepted 2026-12-30 with a permission rule instead of a hook —
+`stacks/nextjs-vercel/ship.md`, "Rollback" (guildhallVersion 0.1.60). An
+`ask` rule prompts without blocking, so applying to every agent is fine.

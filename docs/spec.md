@@ -31,8 +31,8 @@ por isso o nome comporta as duas funções: Guilds e orquestração de agentes.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.58`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.29`**, CLI (`package.json`) **`0.12.0`**.
+  **`0.1.60`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.31`**, CLI (`package.json`) **`0.12.0`**.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
@@ -128,8 +128,8 @@ limits for agent-read markdown"; seção 10).
 
 **Sincronização cruzada:** quando uma Guild fecha uma pendência aberta
 por outra ("belongs to Guild X"), a de origem é atualizada no mesmo
-commit (AI/Agents Guild; o check confirma que o arquivo foi tocado, não
-que a referência foi substituída — proposta aberta, seção 11).
+commit e passa a apontar para a regra nova; vale também quando é este spec
+que decide (AI/Agents Guild, "Cross-guild synchronization").
 
 ---
 
@@ -206,7 +206,8 @@ human-confirmed` (seção 10).
   0011); uma Quest o troca em `modelOverrides` no `quest-manifest.json`.
 - Skills em `templates/claude/skills/<dir>/SKILL.md`; o comando é o `<dir>`.
 - Checkpoint não é mecanismo especial: a skill apresenta o relatório e
-  termina o turno; a retomada vem da próxima mensagem do desenvolvedor.
+  termina o turno; a retomada vem da resposta do desenvolvedor. Decisões
+  com opções, formato único, e commit, push e PR só com o sim (ADR 0017).
   O último Checkpoint de cada skill (e o que pede ação fora da conversa)
   termina com "Next step": o que você faz agora e o que muda (ADR 0013).
   A rodada de intake do Herald usa o mesmo mecanismo, mas não é
@@ -338,6 +339,7 @@ este spec é só o estado atual; versões no `CHANGELOG.md`.
 | 0014 | O Quartermaster promove o deploy staged | 2026-12-21 |
 | 0015 | Guilds com princípios; um perfil de stack por Quest | 2026-12-22 |
 | 0016 | Um só nome: Guildhall, no lugar de AetherForge | 2026-12-30 |
+| 0017 | Conduta uniforme do orquestrador | 2026-12-30 |
 
 Referências antigas a "master spec, section 9" apontam para cá.
 
@@ -385,9 +387,7 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Perfis de stack** (ADR 0015) — falta validar no `storva` e em uma Quest
   `mobile` com perfil `custom`.
 - **Tag de severidade em `process-gaps/`** — adiado até haver entradas reais.
-- **Propostas abertas do guildhall** — ver `guild-proposals/README.md`
-  (sincronização cruzada com o spec; check exigindo referência de volta;
-  gate de rollback do Quartermaster no nível de ferramenta).
+- **Propostas abertas do guildhall** — ver `guild-proposals/README.md`.
 
 ---
 

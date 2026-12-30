@@ -80,10 +80,10 @@ stop without scaffolding anything.
   can't be undone by a further automated step, propose instead of
   executing. This role meets that bar more than any other — ask it
   every time.
-- This gate is enforced by instruction only: subagent `tools:` can't
-  restrict `Bash` to command patterns, and project-wide permission rules
-  would restrict every agent. A `PreToolUse` hook is the open proposal
-  in guildhall's `guild-proposals/`.
+- The stack profile may add a permission rule that asks the developer
+  before a rollback command. It catches only that command, so this gate
+  holds for every other way to change what production serves, and never
+  look for a form of the command that avoids the prompt.
 
 Never edit `guilds/`.
 

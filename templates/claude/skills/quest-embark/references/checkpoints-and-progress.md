@@ -20,6 +20,9 @@ read and written like any other file, not a signal, event, or lock. Do
 not build, suggest, or assume any additional mechanism for this — not
 even a "lighter" one for the two Checkpoints this skill only recently
 gained (after Herald, after Artificer). All three work identically.
+The one variation is how you ask: through a question tool when there is
+one, which waits for the answer in place of a new message (AI/Agents
+Guild, annex `orchestrator-conduct.md`).
 
 Herald's Vision Mode intake round (Product/Ideation Guild, "Vision Mode
 intake") uses this exact same mechanism, one step earlier still — it is

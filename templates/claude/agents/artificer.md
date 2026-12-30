@@ -52,7 +52,7 @@ Set up, per the Guilds and the stack profile: the folder layout from
 `docs/architecture.md`; linter with size limits, formatter and its ignore
 file, module-boundary check; test runner with coverage thresholds that only
 rise; `commit-msg` and `pre-push` hooks; `.env.example`, `.gitignore`,
-`dependabot.yml`; with `ship.md`, the CI pipeline and deploy config (annex
+`dependabot.yml`; with `ship.md`, the CI pipeline, deploy config and permission rules (annex
 `guilds/ops-infra/pipeline-cases.md`). Then update `docs/codemap.md`:
 drop `(planned)` from every module you created and add entry points.
 

@@ -30,6 +30,9 @@ by name (`guilds/ai-agents.md`, "<section>") resolves to the file below.
   skills", "Per-agent Checkpoints — a human approval after every step,
   in every skill" (with the "Next step" line), "Standard agent prompt
   structure", "Agent model choice".
+- **`orchestrator-conduct.md`** — running any skill, before acting.
+  Sections: "Asking for a decision", "Checkpoint format", "Commits,
+  pushes and pull requests".
 - **`quest-progress-schema.md`** — reading or writing
   `.quest-progress.json`. Section: "`.quest-progress.json` — schema
   for the three-phase model".
@@ -169,14 +172,11 @@ real Quests surface a concrete need, not something to re-propose from
 scratch via `guild-proposals/`.
 
 ## Enforcement maturity
-"Cross-guild synchronization" was the obvious first candidate here — it
-was formalized only after the same pattern repeated three times in one
-sitting (Data Guild closing gaps in Ops/Infra and Monitoring), which was
-itself the signal that it's mechanical enough to script — so it was
-implemented directly as `automated (custom)` (annex
-`guild-maintenance.md`) rather than left as a
-future candidate. Of the rules still `agent-reviewed`, "Agent roles and
-decision authority" is the next most likely partial candidate: whether a
+"Cross-guild synchronization" (annex `guild-maintenance.md`) is
+`agent-reviewed`: a script could confirm that a file changed, but not
+that the change is a real pointer to the closing rule.
+Of the rules still `agent-reviewed`, "Agent roles and decision
+authority" is the next most likely partial candidate: whether a
 specific action falls inside or outside an agent's bounded authority is
 a judgment call, but *whether an agent's output cites the Guild it was
 supposed to consult at all* is a mechanical presence check that could be

@@ -85,23 +85,19 @@ project's own generalization test to the pattern itself: does this apply
 the same way regardless of which two Guilds are involved? Yes — any
 time one Guild closes a gap named by another, the same staleness risk
 exists, which is what makes it a rule here instead of a one-off habit.
-> Enforcement: automated (custom) — a CI check on the guildhall repo
-> itself scans every Guild file for forward-reference patterns in its
-> "Out of scope" section ("belongs to Guild X", "owned by Guild X") and
-> fails if the referenced file wasn't touched in the same diff. Same
-> reasoning the Data Guild applied to its point-in-time-recovery check:
-> the pattern is mechanical enough to script, so it's implemented
-> directly rather than left as a future candidate.
->
-> Known limitation: the check only proves the origin file was *touched*
-> in the same diff, not that the removed line was actually replaced by a
-> real pointer back to the closing Guild's rule — a line could be deleted
-> outright, or edited for an unrelated reason, and still pass. The
-> Monitoring Guild's "Post-incident documentation format" closure (by the
-> Documentation Guild) hit exactly this blind spot: the "Out of scope"
-> line was correctly removed, but the back-reference in "Incident
-> response" was initially missed, and the automated check had no way to
-> catch that. Logged as a `guild-proposals/` candidate for guildhall
-> itself: tightening the script to also require a positive reference to
-> the closing Guild's name somewhere in the origin file's diff, not just
-> touching the file.
+
+The origin Guild's edit must leave a pointer to the rule that closed the
+gap: the closing Guild's name plus the section, or a link. Deleting the
+"Out of scope" line, or touching the file for another reason, is not
+enough: an agent that reads only the origin Guild would never learn that
+the rule exists. Evidence: the Monitoring Guild's "Post-incident
+documentation format" line was removed when the Documentation Guild
+closed it, with no pointer in its place; human review caught it.
+
+The same holds when the master spec closes the gap: whoever records a
+decision in `docs/spec.md` searches the Guilds for text that still calls
+it open, and updates it in the same commit. Evidence: guildhall,
+2026-08-25 — this Guild still listed agent orchestration as undecided a
+day after spec section 5.1 had settled it.
+> Enforcement: agent-reviewed — whoever edits the Guild checks each closed
+> gap for its pointer before committing. No script checks this today.

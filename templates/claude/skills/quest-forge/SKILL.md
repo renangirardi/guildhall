@@ -28,19 +28,17 @@ Sentinel → Checkpoint → Warden → Checkpoint → present result
 ```
 Every Checkpoint above is a full stop (AI/Agents Guild, "Per-agent
 Checkpoints"). If Warden flags something, the fix-retry cycle (Artificer
-→ Sentinel → Warden again) gets a Checkpoint after each step too. The
-developer sees each agent's result as it happens and decides,
-at every Checkpoint, whether to approve moving on or to send the flow
-back a step — and, once the feature's own last Checkpoint clears,
-whether to forge another feature or run `/quest-ship` to publish what's
-ready.
+→ Sentinel → Warden again) gets a Checkpoint after each step too.
+
+## Talking to the developer
+Read `guilds/ai-agents/orchestrator-conduct.md` in full before acting, on
+every invocation: decisions are asked as options (question tool, else a
+numbered list), every Checkpoint has the same format, and commits, pushes
+and pull requests need the developer's yes.
 
 ## Prerequisites
-Same three-file expectation as `/quest-embark`, for the `herald`,
-`artificer`, `sentinel`, and `warden` subagent templates at
-`.claude/agents/*.md`, plus this file at
-`.claude/skills/quest-forge/SKILL.md`. If any is missing, say so plainly
-rather than guessing.
+The `herald`, `artificer`, `sentinel` and `warden` templates exist at
+`.claude/agents/*.md`. If any is missing, say so rather than guessing.
 
 ## Before anything else: is the foundation actually done?
 Read `.quest-progress.json`. If it's missing, or `foundation.status`
