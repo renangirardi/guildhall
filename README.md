@@ -1,8 +1,7 @@
-# guildhall
+# Guildhall
 
-Core repository of the AetherForge system: guild standards and
-agent-orchestration templates, distributed as an installable,
-zero-dependency CLI.
+Guild standards and agent-orchestration templates for building software
+with AI agents, distributed as an installable, zero-dependency CLI.
 
 ## Install (local, no npm registry needed)
 

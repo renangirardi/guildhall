@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/ai-agents.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.32** (2026-12-30) — `orchestration.md`: the project is called
+  Guildhall; no rule changed (ADR 0016).
 - **0.1.31** (2026-12-22) — `output-locations.md`: Loremaster writes
   `guilds/stack/` when the stack is `custom` (ADR 0015).
 - **0.1.30** (2026-12-21) — `quest-progress-schema.md`: `deploys[].commit`,

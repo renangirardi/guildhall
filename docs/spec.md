@@ -1,22 +1,21 @@
-# AetherForge — Documento de especificação
+# Guildhall — Documento de especificação
 
 > Estado atual do projeto. Histórico de decisões: `docs/adr/` (seção 9).
-> Última atualização: 2026-12-14
+> Última atualização: 2026-12-30
 
 ---
 
 ## 1. Visão geral
 
-**AetherForge** é um sistema pessoal para desenvolver projetos de software
+**Guildhall** é um sistema pessoal para desenvolver projetos de software
 usando agentes de IA de forma padronizada e reutilizável, em vez de
 resolver cada projeto do zero. Metáfora de RPG: guildas definem padrões,
 heróis (agentes) executam missões (aplicações) seguindo esses padrões.
 
-**Nomenclatura:** "AetherForge" é o projeto/metodologia como um todo.
-`guildhall` é o repositório central dentro dele — o motor de padrões
-(Guilds) e de orquestração de agentes. Mesma relação de "Docker" e
-Docker Engine. Num RPG, o guildhall também despacha aventureiros para
-missões, por isso o nome comporta as duas funções.
+**Nomenclatura:** "Guildhall" é o único nome: o projeto, a metodologia e
+o repositório; `guildhall` é o comando do CLI (ADR 0016). Num RPG, o
+guildhall guarda os padrões e também despacha aventureiros para missões,
+por isso o nome comporta as duas funções: Guilds e orquestração de agentes.
 
 **Objetivo duplo:**
 
@@ -32,8 +31,8 @@ missões, por isso o nome comporta as duas funções.
 - Orquestração em três skills de fase: `/quest-embark`,
   `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
-  **`0.1.57`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.28`**, CLI (`package.json`) **`0.12.0`**.
+  **`0.1.58`**, `agentTemplatesVersion` (`templates/manifest.json`)
+  **`0.1.29`**, CLI (`package.json`) **`0.12.0`**.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**
@@ -44,7 +43,8 @@ missões, por isso o nome comporta as duas funções.
 
 ## 2. Terminologia (glossário)
 
-- **AetherForge** — nome do projeto/metodologia como um todo.
+- **Guildhall** — o projeto e a metodologia como um todo, e o repositório
+  que os contém, empacotado como CLI.
 - **Guild** — conjunto de padrões reutilizáveis (arquitetura, segurança,
   estilo...) que toda Quest segue. Não contém código de aplicação.
 - **Quest** — uma aplicação construída a partir das Guilds.
@@ -63,7 +63,6 @@ missões, por isso o nome comporta as duas funções.
   concluiu não serem seu escopo agir ou virar regra agora (seção 6).
 - **Codemap** — `docs/codemap.md`, índice curto dos módulos de uma Quest:
   o que cada um faz e do que depende (Architecture Guild, em definição).
-- **Guildhall** — o repositório central, empacotado como CLI.
 - **Checkpoint** — aprovação humana explícita. Acontece depois de todo
   agente nomeado, em toda skill, inclusive a cada passagem pelo ciclo
   de correção do Warden e no último agente de cada skill (a fase só vira
@@ -338,6 +337,7 @@ este spec é só o estado atual; versões no `CHANGELOG.md`.
 | 0013 | Merge na `main` não publica; `/quest-ship` promove | 2026-12-21 |
 | 0014 | O Quartermaster promove o deploy staged | 2026-12-21 |
 | 0015 | Guilds com princípios; um perfil de stack por Quest | 2026-12-22 |
+| 0016 | Um só nome: Guildhall, no lugar de AetherForge | 2026-12-30 |
 
 Referências antigas a "master spec, section 9" apontam para cá.
 

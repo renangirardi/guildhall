@@ -47,7 +47,7 @@ when its rule below applies):
   that folder doesn't tell an agent what to open. One item per built
   feature, by its backlog slug, with the main files in such folders: the
   ones to open first, not all of them. Files several features use go under
-  `(shared)`, once. Features that predate AetherForge use their backlog
+  `(shared)`, once. Features that predate Guildhall use their backlog
   entry's slug. Over the map's limit, list fewer files per feature. No
   file is moved for this rule; splitting the folder by feature ends it.
 - **Entry points** — where execution starts: routes for a web-app,

@@ -5,6 +5,8 @@
 > A section cited as "above" or "below" may live in `guilds/architecture.md` or
 > another annex; its "Annexes" index says where.
 
+- **0.1.24** (2026-12-30) — `codemap.md`: the project is called Guildhall;
+  no rule changed (ADR 0016).
 - **0.1.23** (2026-12-22) — Principles only (ADR 0015): the Next.js stack,
   its folder names, "Client vs Server Components" and annex
   `offline-pwa.md` moved to the stack profile (`guilds/stack/`). "Folder

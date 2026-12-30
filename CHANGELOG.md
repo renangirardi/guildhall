@@ -11,6 +11,17 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.58 / agentTemplatesVersion 0.1.29] - 2026-12-30
+
+The project has one name, Guildhall; "AetherForge" is retired (ADR 0016).
+No rule, command or path changed.
+
+### Changed
+- **AI/Agents** (`0.1.32`) and **Architecture** (`0.1.24`) Guilds — the
+  new name in `orchestration.md` and `codemap.md`.
+- **`/quest-adopt`** (`agentTemplatesVersion` `0.1.28` → `0.1.29`) — the
+  new name in its description.
+
 ## [0.1.57 / agentTemplatesVersion 0.1.28 / cli 0.12.0] - 2026-12-22
 
 Guilds hold principles; a stack profile holds the stack (ADR 0015).
@@ -265,17 +276,3 @@ One file per proposal and process gap (ADR 0012, steps 2 to 4).
   an index, moving `<log>-archive.md` to `archive/legacy.md`, and only
   then removes the old files. `review-proposals` reads the folders (not
   `archive/`) and flags the old format. `check`: index 200 lines, entry 80.
-
-## [0.1.42 / agentTemplatesVersion 0.1.20] - 2026-12-14
-
-Per-Quest model override (ADR 0011, step 5).
-
-### Changed
-- **AI/Agents Guild** (`0.1.23` → `0.1.24`) — "Agent model choice": a
-  Quest overrides an agent's model in `.claude/quest-manifest.json`
-  (`modelOverrides`), never by editing the agent file.
-- **`bin/cli.js`** (`package.json` `0.9.0` → `0.10.0`) — `update` keeps
-  `modelOverrides` when it re-copies the manifest and, on every run, sets
-  each agent's `model:` to its override or back to the template's; it
-  stops before writing anything if an override names an agent the Quest
-  lacks or isn't a model name or id.
