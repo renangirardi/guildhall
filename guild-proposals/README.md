@@ -34,5 +34,4 @@ Entry format:
 
 Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
-- [Enforce Quartermaster's rollback gate at the tool level, not by
-  instruction](2026-08-24-enforce-quartermaster-s-rollback-gate-at-the-tool.md) — AI/Agents Guild
+None.

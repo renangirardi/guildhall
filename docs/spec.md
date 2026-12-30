@@ -32,7 +32,7 @@ por isso o nome comporta as duas funções: Guilds e orquestração de agentes.
   `/quest-forge <feature>`, `/quest-ship`; `/quest-adopt` (seção 5).
 - Versões vigentes: `guildhallVersion` (`guilds/manifest.json`)
   **`0.1.60`**, `agentTemplatesVersion` (`templates/manifest.json`)
-  **`0.1.30`**, CLI (`package.json`) **`0.12.0`**.
+  **`0.1.31`**, CLI (`package.json`) **`0.12.0`**.
 - Quests reais: `calculator-quest` (até o deploy, fluxo antigo, ADR
   0003); `storva`, em andamento no modelo de três fases.
 - **Último ciclo concluído:** ADR 0012 (tag `v0.11.0`). **Em andamento:**

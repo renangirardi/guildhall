@@ -103,3 +103,21 @@ Vercel keeps every deployment immutable at its own URL: promote the last
 known-good one with "Promote to Production" in the dashboard or
 `vercel rollback`. It takes effect immediately, without a new CI run.
 Who confirms, and what to re-check: Ops/Infra Guild, "Rollback".
+
+The Quest's committed `.claude/settings.json` makes Claude Code ask the
+developer before the command runs, whichever agent runs it. Artificer
+adds these rules when scaffolding or adopting, merged into an existing
+file:
+```json
+{
+  "permissions": {
+    "ask": ["Bash(vercel rollback *)", "Bash(npx vercel rollback *)",
+      "Bash(npx --yes vercel rollback *)"]
+  }
+}
+```
+- An `ask` rule wins over any `allow` rule. It matches the command as
+  usually written, so it backs up the instruction and doesn't replace it:
+  promoting an older deployment with `vercel promote` isn't caught.
+> Enforcement: automated — Claude Code's permission rules, for the
+> commands above; agent-recommended, human-confirmed for the rest.

@@ -11,7 +11,7 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
-## [0.1.60] - 2026-12-30
+## [0.1.60 / agentTemplatesVersion 0.1.31] - 2026-12-30
 
 Accepted proposals from the review of guildhall's own log.
 
@@ -21,6 +21,10 @@ Accepted proposals from the review of guildhall's own log.
   developer; the check only confirms the link. From calculator-quest.
 - **Stack profile `nextjs-vercel`** — `ship.md`, "Hooks in a GUI client":
   a one-time `~/.config/husky/init.sh` per machine. From calculator-quest.
+- **Stack profile `nextjs-vercel`** — `ship.md`, "Rollback": the Quest's
+  `.claude/settings.json` asks the developer before `vercel rollback`.
+- **Artificer, Quartermaster** (`agentTemplatesVersion` `0.1.30` →
+  `0.1.31`) — the first adds that rule; the second's gate describes it.
 - **AI/Agents Guild** (`0.1.34`) — "Cross-guild synchronization": closing
   a gap leaves a pointer to the closing rule. Now `agent-reviewed`: the
   automated check the text described never existed. A decision made in
