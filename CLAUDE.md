@@ -1,6 +1,6 @@
 # guildhall — instructions for agents working on this repository
 
-This repository *is* the AetherForge standards: Guilds (`guilds/`), agent
+This repository *is* the Guildhall standards: Guilds (`guilds/`), agent
 and skill templates (`templates/`), and the CLI (`bin/cli.js`). The
 master spec is `docs/spec.md` (current state only; decision history is
 in `docs/adr/`).
@@ -19,7 +19,7 @@ in `docs/adr/`).
 - **CLI change** (`bin/cli.js`, `package.json`) — README, "Releasing a
   new CLI version". A CLI version is not done until its `vX.Y.Z` tag
   exists on the last commit of that version.
-- **Decision about how AetherForge works** — new ADR in `docs/adr/`,
+- **Decision about how Guildhall works** — new ADR in `docs/adr/`,
   then update the affected section of `docs/spec.md` (spec section 12).
 
 ## Limits on what you do

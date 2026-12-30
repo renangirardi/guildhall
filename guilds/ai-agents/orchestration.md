@@ -50,7 +50,7 @@ file's own `name:` frontmatter field — the same rule the retired
   them has run.
 
 - **`/quest-adopt`** — not a fourth phase: another way into the first. It
-  brings code that predates AetherForge (adoption) or a `done` Quest after
+  brings code that predates Guildhall (adoption) or a `done` Quest after
   `guildhall update` (upgrade) to the current Guilds: Herald (adoption
   only), Loremaster, Artificer, Warden, each with its Checkpoint. It never
   scaffolds over or rewrites source (ADR 0009). "Three skills" rules below

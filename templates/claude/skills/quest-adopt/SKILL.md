@@ -1,8 +1,8 @@
 ---
 name: quest-adopt
 description: >-
-  Brings an existing project to the current AetherForge state. Adoption:
-  code that was started without AetherForge, or under a retired flow.
+  Brings an existing project to the current Guildhall state. Adoption:
+  code that was started without Guildhall, or under a retired flow.
   Upgrade: a Quest whose foundation is `done`, after `guildhall update`.
   Documents what exists, adds tooling and a violation baseline, reviews
   conformance, with a human Checkpoint after every agent. Never

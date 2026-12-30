@@ -5,6 +5,20 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.42 / agentTemplatesVersion 0.1.20] - 2026-12-14
+
+Per-Quest model override (ADR 0011, step 5).
+
+### Changed
+- **AI/Agents Guild** (`0.1.23` → `0.1.24`) — "Agent model choice": a
+  Quest overrides an agent's model in `.claude/quest-manifest.json`
+  (`modelOverrides`), never by editing the agent file.
+- **`bin/cli.js`** (`package.json` `0.9.0` → `0.10.0`) — `update` keeps
+  `modelOverrides` when it re-copies the manifest and, on every run, sets
+  each agent's `model:` to its override or back to the template's; it
+  stops before writing anything if an override names an agent the Quest
+  lacks or isn't a model name or id.
+
 ## [0.1.41 / agentTemplatesVersion 0.1.20] - 2026-12-14
 
 Explicit model per agent (ADR 0011, steps 3 and 4).
