@@ -34,6 +34,12 @@ Entry format:
 
 Format: `- [Title](file.md) — <Guild> — <Quest, date>`
 
+- [Linking the Vercel project is a manual developer
+  step](2026-12-30-vercel-project-link-is-a-manual-developer-step.md)
+  — Ops/Infra Guild — calculator-quest, 2026-08-25
+- [Git hooks should find Node when run from a GUI
+  client](2026-12-30-git-hooks-should-find-node-in-gui-clients.md)
+  — Code Style Guild — calculator-quest, 2026-08-25
 - [Cross-guild sync should also cover a Guild citing
   `docs/spec.md`](2026-08-25-cross-guild-sync-should-also-cover-a-guild-citing.md) — AI/Agents Guild
 - [Cross-guild sync check should require a positive

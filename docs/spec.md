@@ -385,9 +385,7 @@ candidatas a virar `automated` — via proposta no Chronicle (seção 6).
 - **Perfis de stack** (ADR 0015) — falta validar no `storva` e em uma Quest
   `mobile` com perfil `custom`.
 - **Tag de severidade em `process-gaps/`** — adiado até haver entradas reais.
-- **Propostas abertas do guildhall** — ver `guild-proposals/README.md`
-  (sincronização cruzada com o spec; check exigindo referência de volta;
-  gate de rollback do Quartermaster no nível de ferramenta).
+- **Propostas abertas do guildhall** — ver `guild-proposals/README.md`.
 
 ---
 
