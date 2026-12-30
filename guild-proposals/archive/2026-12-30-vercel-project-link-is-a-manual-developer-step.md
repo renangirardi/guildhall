@@ -25,4 +25,5 @@ repository is going to be deleted.
 **Generalization test**: Every Quest on this profile goes through it once,
 before its first deploy.
 
-**Status**: open
+**Status**: accepted 2026-12-30 — `stacks/nextjs-vercel/ship.md`, "Host"
+(guildhallVersion 0.1.60).

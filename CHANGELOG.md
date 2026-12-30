@@ -11,6 +11,15 @@ own `package.json` `version` is noted in that entry — it is a third,
 independent number from the two above, since `package.json` versions the
 npm package/CLI tool, not any Guild or agent-template content.
 
+## [0.1.60] - 2026-12-30
+
+Accepted proposals from the review of guildhall's own log.
+
+### Changed
+- **Stack profile `nextjs-vercel`** — `ship.md`, "Host": creating the
+  Vercel project and authorizing GitHub is a one-time manual step of the
+  developer; the check only confirms the link. From calculator-quest.
+
 ## [0.1.59 / agentTemplatesVersion 0.1.30] - 2026-12-30
 
 The session that runs a skill behaves the same in every Quest (ADR 0017).
@@ -254,40 +263,3 @@ storva proposals review, batch B (seven proposals accepted, one reduced).
   unit-test rows; audit scores name the routes they cover.
 - **Architecture Guild** (`0.1.19` → `0.1.20`) — a client library's size
   budget is per route chunk, after `next build`.
-
-## [0.1.44] - 2026-12-14
-
-storva proposals review, batch A (six proposals accepted).
-
-### Changed
-- **Product/Ideation Guild** (`0.1.16` → `0.1.17`) — examples in
-  acceptance criteria must be data the schema accepts; deferring work
-  into a `planned` backlog entry re-checks its size.
-- **Monitoring Guild** (`0.1.8` → `0.1.9`) — "Incident response": save
-  logs first on short-retention plans; an empty log query is green only
-  if a known request appears in it.
-- **Documentation Guild** (`0.1.15` → `0.1.16`) — "README format": a
-  "What it does" list under the title, kept by Scribe.
-- **Ops/Infra Guild** (`0.1.12` → `0.1.13`) — pin the Node major in
-  `engines` on Vercel.
-
-## [0.1.43 / agentTemplatesVersion 0.1.21 / cli 0.11.0] - 2026-12-14
-
-One file per proposal and process gap (ADR 0012, steps 2 to 4).
-
-### Changed
-- **AI/Agents Guild** (`0.1.24` → `0.1.25`) — new "How the two logs are
-  stored": `guild-proposals/` and `process-gaps/` are folders with a
-  `README.md` index, one `YYYY-MM-DD-slug.md` per entry and `archive/`.
-  Size limits: index 200 lines, one entry 80.
-- **All Guilds** — references to `guild-proposals.md` and
-  `process-gaps.md` now name the folders; no rule changed.
-- **Agents and skills** (`agentTemplatesVersion` `0.1.20` → `0.1.21`) —
-  Herald, Loremaster, Quartermaster and the three phase skills name the
-  folders; the skills point to the folder's `README.md` for its rules.
-- **`bin/cli.js`** (`package.json` `0.10.0` → `0.11.0`) — `init` and
-  `update` create `guild-proposals/README.md` and `process-gaps/README.md`;
-  `update` migrates a single-file log into one file per `## ` entry plus
-  an index, moving `<log>-archive.md` to `archive/legacy.md`, and only
-  then removes the old files. `review-proposals` reads the folders (not
-  `archive/`) and flags the old format. `check`: index 200 lines, entry 80.

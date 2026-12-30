@@ -40,15 +40,21 @@ Steps and order: Ops/Infra Guild, "CI/CD pipeline".
 ## Host
 - Vercel, connected directly to the Quest's GitHub repo (validated in
   the MVP).
+- **Linking is the developer's step**: creating the Vercel project and
+  authorizing its GitHub integration is a one-time manual action, before
+  the first deploy. An agent asks for it, with the steps, and never
+  reports it as done by itself. Linking deploys `main` at once, so first
+  follow `ship-cases.md`, "A Quest not linked to Vercel yet".
+  Evidence: calculator-quest, step 10 (Quartermaster).
 - Configured at scaffold: the framework preset, pinned by a committed
   `vercel.json` (`vercel-preset.md`), and the production environment
   variables. Build command and output directory stay at Next.js defaults
   unless the Quest Brief explicitly requires an override.
 - Previews come from Vercel's GitHub integration, with no extra
   configuration.
-> Enforcement: automated (custom) — a scaffold-time script checks the
-> Vercel project exists and is linked to the repo; the environment
-> variable content itself is agent-reviewed.
+> Enforcement: automated (custom) — only for checking that the Vercel
+> project exists and is linked to the repo, once the developer has linked
+> it; the environment variable content itself is agent-reviewed.
 
 ## Environment variables
 Entered in the Vercel project dashboard or with `vercel env add`, scoped

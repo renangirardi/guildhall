@@ -5,6 +5,43 @@ within its size limit (`guilds/ai-agents.md` annex `guild-maintenance.md`,
 "Size limits for agent-read markdown"). Agents do not read this file by
 default. Newest first.
 
+## [0.1.44] - 2026-12-14
+
+storva proposals review, batch A (six proposals accepted).
+
+### Changed
+- **Product/Ideation Guild** (`0.1.16` → `0.1.17`) — examples in
+  acceptance criteria must be data the schema accepts; deferring work
+  into a `planned` backlog entry re-checks its size.
+- **Monitoring Guild** (`0.1.8` → `0.1.9`) — "Incident response": save
+  logs first on short-retention plans; an empty log query is green only
+  if a known request appears in it.
+- **Documentation Guild** (`0.1.15` → `0.1.16`) — "README format": a
+  "What it does" list under the title, kept by Scribe.
+- **Ops/Infra Guild** (`0.1.12` → `0.1.13`) — pin the Node major in
+  `engines` on Vercel.
+
+## [0.1.43 / agentTemplatesVersion 0.1.21 / cli 0.11.0] - 2026-12-14
+
+One file per proposal and process gap (ADR 0012, steps 2 to 4).
+
+### Changed
+- **AI/Agents Guild** (`0.1.24` → `0.1.25`) — new "How the two logs are
+  stored": `guild-proposals/` and `process-gaps/` are folders with a
+  `README.md` index, one `YYYY-MM-DD-slug.md` per entry and `archive/`.
+  Size limits: index 200 lines, one entry 80.
+- **All Guilds** — references to `guild-proposals.md` and
+  `process-gaps.md` now name the folders; no rule changed.
+- **Agents and skills** (`agentTemplatesVersion` `0.1.20` → `0.1.21`) —
+  Herald, Loremaster, Quartermaster and the three phase skills name the
+  folders; the skills point to the folder's `README.md` for its rules.
+- **`bin/cli.js`** (`package.json` `0.10.0` → `0.11.0`) — `init` and
+  `update` create `guild-proposals/README.md` and `process-gaps/README.md`;
+  `update` migrates a single-file log into one file per `## ` entry plus
+  an index, moving `<log>-archive.md` to `archive/legacy.md`, and only
+  then removes the old files. `review-proposals` reads the folders (not
+  `archive/`) and flags the old format. `check`: index 200 lines, entry 80.
+
 ## [0.1.42 / agentTemplatesVersion 0.1.20] - 2026-12-14
 
 Per-Quest model override (ADR 0011, step 5).
