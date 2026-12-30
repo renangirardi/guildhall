@@ -26,4 +26,6 @@ one-time setup step, not a hard-coded PATH export.
 **Generalization test**: Any Quest with local hooks whose developer
 commits from a GUI client can hit it, whatever the app does.
 
-**Status**: open
+**Status**: accepted 2026-12-30 as a one-time step per machine —
+`stacks/nextjs-vercel/ship.md`, "Hooks in a GUI client" (guildhallVersion
+0.1.60).

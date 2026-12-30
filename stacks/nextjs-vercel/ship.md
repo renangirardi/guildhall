@@ -35,7 +35,26 @@ Steps and order: Ops/Infra Guild, "CI/CD pipeline".
 - Coverage ratchet: `vitest.config.mts` sets
   `coverage.thresholds.autoUpdate` to `(n) => Math.floor(n)`. Whole
   points leave room between Node versions.
-- Local hooks are installed with `husky`.
+- Local hooks are installed with `husky`. A GUI client (e.g. GitHub
+  Desktop) may not see Node, and the hook then fails with "command not
+  found": see "Hooks in a GUI client" below.
+
+### Hooks in a GUI client
+Once per machine, the developer creates `~/.config/husky/init.sh`, which
+Husky runs before every hook of every project. It makes Node visible:
+the version manager's startup lines (e.g. nvm's), or, with Node installed
+directly, its folder:
+```sh
+# Windows, default Node installer; use the folder `where node` reports
+export PATH="/c/Program Files/nodejs:$PATH"
+```
+- When scaffolding hooks, Artificer lists this step for the developer. An
+  agent doesn't write the file: it is outside the repo.
+- Never commit a machine's Node path in a hook, and never answer this
+  failure with `--no-verify`, which skips the check.
+- Evidence: calculator-quest (ADR 0003). The fix is Husky's documented
+  one; not yet confirmed on Windows with GitHub Desktop.
+> Enforcement: agent-reviewed.
 
 ## Host
 - Vercel, connected directly to the Quest's GitHub repo (validated in

@@ -19,6 +19,8 @@ Accepted proposals from the review of guildhall's own log.
 - **Stack profile `nextjs-vercel`** — `ship.md`, "Host": creating the
   Vercel project and authorizing GitHub is a one-time manual step of the
   developer; the check only confirms the link. From calculator-quest.
+- **Stack profile `nextjs-vercel`** — `ship.md`, "Hooks in a GUI client":
+  a one-time `~/.config/husky/init.sh` per machine. From calculator-quest.
 
 ## [0.1.59 / agentTemplatesVersion 0.1.30] - 2026-12-30
 
