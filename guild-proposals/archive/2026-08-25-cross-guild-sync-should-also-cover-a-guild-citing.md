@@ -51,9 +51,5 @@ This is the same shape of problem "Cross-guild synchronization" already
 solves for Guild-to-Guild references, just with the master spec as the
 other end of the pointer instead of a sibling Guild.
 
-**Status**: Open — not yet promoted. Whether to extend the existing
-automated check's regex or leave this as an `agent-reviewed` addition to
-the rule's text is a design choice for whoever picks this up; either way,
-the AI/Agents Guild's own "Out of scope" text has already been corrected
-for this specific instance (2026-08-25) — this proposal is about closing
-the general pattern, not the one instance that surfaced it.
+**Status**: accepted 2026-12-30 as an `agent-reviewed` rule —
+`guilds/ai-agents/guild-maintenance.md` (guildhallVersion 0.1.60).

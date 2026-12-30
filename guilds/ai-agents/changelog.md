@@ -7,7 +7,8 @@
 
 - **0.1.34** (2026-12-30) — `guild-maintenance.md`, "Cross-guild
   synchronization": closing a gap leaves a pointer to the closing rule.
-  `agent-reviewed`; the automated check it described never existed.
+  `agent-reviewed`; the automated check it described never existed. A
+  decision made in the master spec updates the Guilds the same way.
 - **0.1.33** (2026-12-30) — new annex `orchestrator-conduct.md`: decisions
   asked as options, one Checkpoint format, commits, pushes and pull
   requests only on the developer's yes. ADR 0017.

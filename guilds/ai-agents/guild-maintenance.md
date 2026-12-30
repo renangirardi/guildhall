@@ -93,5 +93,11 @@ enough: an agent that reads only the origin Guild would never learn that
 the rule exists. Evidence: the Monitoring Guild's "Post-incident
 documentation format" line was removed when the Documentation Guild
 closed it, with no pointer in its place; human review caught it.
+
+The same holds when the master spec closes the gap: whoever records a
+decision in `docs/spec.md` searches the Guilds for text that still calls
+it open, and updates it in the same commit. Evidence: guildhall,
+2026-08-25 — this Guild still listed agent orchestration as undecided a
+day after spec section 5.1 had settled it.
 > Enforcement: agent-reviewed — whoever edits the Guild checks each closed
 > gap for its pointer before committing. No script checks this today.

@@ -23,7 +23,8 @@ Accepted proposals from the review of guildhall's own log.
   a one-time `~/.config/husky/init.sh` per machine. From calculator-quest.
 - **AI/Agents Guild** (`0.1.34`) — "Cross-guild synchronization": closing
   a gap leaves a pointer to the closing rule. Now `agent-reviewed`: the
-  automated check the text described never existed.
+  automated check the text described never existed. A decision made in
+  `docs/spec.md` updates the Guilds that called it open, the same way.
 
 ## [0.1.59 / agentTemplatesVersion 0.1.30] - 2026-12-30
 
